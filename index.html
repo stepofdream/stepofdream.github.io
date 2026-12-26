@@ -438,6 +438,8 @@
   .info--eng dt{ color:var(--green-deep); }
   .info dd{ font-size:15.5px; line-height:1.62; font-weight:500; letter-spacing:-.01em; }
   .info dd a{ font-weight:800; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1.5px; }
+  .info-btns{ margin-top:8px; display:grid; gap:8px; }
+  .info-btns .info-btn{ margin-top:0; }
   .info-btn{ margin-top:8px; width:100%; min-height:54px; font-size:16px; }
 
   /* ═════════ 푸터 ═════════ */
@@ -518,6 +520,84 @@
   .drawer-nav a:active{ transform:scale(.98); }
   .drawer-foot{ margin-top:auto; padding-top:22px; display:grid; gap:10px; }
 
+  /* ═════════ 12. 공지·소식 탭 ═════════ */
+  .newshero{ background:var(--green); color:#fff; padding:34px var(--pad) 36px; }
+  .news-h{
+    margin-top:18px;
+    font-size:clamp(28px, 7.6vw, 44px); line-height:1.22; font-weight:800; letter-spacing:-.04em;
+    text-wrap:balance;
+  }
+  .newshero .lead{ margin-top:16px; }
+  .newssec{ padding-top:28px; }
+  .news-grid{ display:grid; gap:16px; }
+  .ncard{ position:relative; overflow:hidden; padding:26px 20px 20px; display:flex; flex-direction:column; }
+  .nbar{ position:absolute; left:0; right:0; top:0; height:5px; background:var(--orange); }
+  .ncard--green .nbar{ background:var(--green); }
+  .nlabel{
+    display:inline-flex; align-items:center; align-self:flex-start;
+    min-height:30px; padding:0 12px; border-radius:999px;
+    background:var(--orange-tint); color:var(--orange-deep);
+    font-size:12.5px; font-weight:800; letter-spacing:.02em; line-height:1.4;
+  }
+  .ncard--green .nlabel{ background:var(--green-tint); color:var(--green-deep); }
+  .ntitle{ margin-top:12px; font-size:clamp(21px, 5.8vw, 26px); line-height:1.3; font-weight:800; letter-spacing:-.03em; }
+  .nmeta{ margin-top:6px; font-size:14px; font-weight:800; line-height:1.5; letter-spacing:-.01em; color:var(--orange-deep); }
+  .ncard--green .nmeta{ color:var(--green-deep); }
+  .ndesc{ margin-top:10px; font-size:15px; line-height:1.66; font-weight:500; letter-spacing:-.01em; color:var(--sub); }
+  .nthumb{
+    position:relative; display:block; width:100%; margin-top:18px; padding:0;
+    border:0; border-radius:16px; overflow:hidden; cursor:zoom-in;
+    background:#F4EFE7; box-shadow:inset 0 0 0 1px rgba(34,32,29,.08);
+    transition:transform .12s ease-out;
+  }
+  .nthumb:active{ transform:scale(.99); }
+  .nthumb img{ display:block; width:100%; height:auto; aspect-ratio:4 / 5; object-fit:contain; background:#F4EFE7; }
+  .nzoom{
+    position:absolute; right:10px; bottom:10px;
+    display:inline-flex; align-items:center; min-height:32px; padding:0 12px; border-radius:999px;
+    background:rgba(34,32,29,.78); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:-.01em;
+  }
+  .nfoot{ margin-top:16px; padding-top:16px; border-top:1px solid var(--line); display:grid; gap:8px; }
+  .nbtn{ width:100%; min-height:50px; padding:0 14px; font-size:15px; }
+  .news-note{ margin-top:18px; font-size:14px; font-weight:600; color:var(--sub); letter-spacing:-.01em; }
+  .news-note a{ font-weight:800; color:var(--green-deep); text-decoration:underline; text-underline-offset:4px; }
+  .hl-more{ margin-top:6px; }
+  .hl-more .more{ margin-top:0; }
+
+  /* ═════════ 라이트박스 (이미지 크게 보기) ═════════ */
+  .lightbox{ position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:12px; }
+  .lb-scrim{ position:absolute; inset:0; background:rgba(34,32,29,.82); }
+  .lb-panel{
+    position:relative; z-index:1;
+    width:min(720px, 100%); max-height:calc(100dvh - 24px);
+    background:var(--cream); border-radius:22px; overflow:hidden;
+    display:flex; flex-direction:column;
+    box-shadow:0 24px 60px rgba(34,32,29,.35);
+  }
+  .lb-top{ flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 10px 10px 18px; }
+  .lb-title{ font-size:15px; font-weight:800; line-height:1.4; letter-spacing:-.015em; }
+  .lb-close{
+    flex:none; width:44px; height:44px; border-radius:50%; padding:0;
+    border:1.5px solid var(--line); background:var(--card); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lb-close svg{ width:18px; height:18px; display:block; }
+  .lb-body{ flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; background:#EFE9E0; }
+  .lb-body img{ display:block; max-width:100%; max-height:calc(100dvh - 190px); width:auto; height:auto; object-fit:contain; }
+  .lb-foot{ flex:none; display:flex; gap:8px; padding:12px 14px calc(12px + env(safe-area-inset-bottom)); }
+  .lb-foot .btn{ flex:1 1 0; min-width:0; min-height:52px; padding:0 12px; font-size:15.5px; white-space:nowrap; }
+
+  @media (min-width:600px){
+    .news-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+  }
+
+  @media (max-width:520px){
+    .tab{ padding:0 9px; font-size:14.5px; }
+    .tab::after{ left:9px; right:9px; }
+    .tab:first-child{ padding-left:0; }
+    .tab:first-child::after{ left:0; }
+  }
+
   /* ═════════ 와이드 스크린 ═════════ */
   @media (min-width:900px){
     :root{ --pad:40px; --topbar-h:122px; }
@@ -578,6 +658,14 @@
     .chan{ padding:36px 30px 24px; }
     .ctitle{ font-size:40px; }
 
+    .newshero{ padding:60px var(--pad) 58px; }
+    .news-h{ font-size:46px; }
+    .newssec{ padding-top:44px; }
+    .news-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; }
+    .ncard{ padding:32px 24px 24px; }
+    .lb-panel{ width:min(820px, 100%); }
+    .info-btns{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+
     .qa summary{ font-size:17px; padding:20px 24px; }
     .qa .a{ padding:0 24px 22px; }
     .qa .a p{ font-size:15.5px; }
@@ -627,6 +715,7 @@
         <button type="button" class="tab" id="tab-about" role="tab" aria-controls="panel-about" aria-selected="true" tabindex="0">소개</button>
         <button type="button" class="tab" id="tab-math" role="tab" aria-controls="panel-math" aria-selected="false" tabindex="-1">수학</button>
         <button type="button" class="tab" id="tab-eng" role="tab" aria-controls="panel-eng" aria-selected="false" tabindex="-1">영어</button>
+        <button type="button" class="tab" id="tab-news" role="tab" aria-controls="panel-news" aria-selected="false" tabindex="-1">소식</button>
         <button type="button" class="tab" id="tab-visit" role="tab" aria-controls="panel-visit" aria-selected="false" tabindex="-1">상담·오시는 길</button>
       </div>
     </nav>
@@ -725,6 +814,7 @@
               </div>
             </div>
           </div>
+          <p class="hl-more"><a class="more" href="#news" data-go="tab:news">공지·소식 전체 보기 <span class="ar" aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
@@ -882,10 +972,14 @@
             <dl>
               <div><dt>주소</dt><dd>경기도 수원시 권선구 동수원로145번길 23<br>(수원아이파크시티4단지 상가 1층 106·107호)</dd></div>
               <div><dt>운영시간</dt><dd>월·금 14:00~21:00 · 화·목 14:00~21:30 · 수 13:00~20:00 · 토·일·공휴일 탄력 운영</dd></div>
+              <div><dt>주차</dt><dd>무료 주차 가능</dd></div>
               <div><dt>전화</dt><dd><a href="tel:01039450046">010-3945-0046</a></dd></div>
               <div><dt>등록</dt><dd>수원교육지원청 등록 제6950호</dd></div>
             </dl>
-            <a class="btn btn--ghost info-btn" href="https://www.clubhawaii.co.kr/mini/kkumuibalgeoleumhakwon/link_collection?p=cjqsqu">학원 정보·법정 고지 보기 <span class="ar" aria-hidden="true">→</span></a>
+            <div class="info-btns">
+              <a class="btn btn--primary info-btn" href="https://map.naver.com/p/entry/place/1387775103" target="_blank" rel="noopener">네이버 지도 바로가기 <span class="ar" aria-hidden="true">↗</span></a>
+              <a class="btn btn--ghost info-btn" href="https://www.clubhawaii.co.kr/mini/kkumuibalgeoleumhakwon/link_collection?p=cjqsqu">학원 정보·법정 고지 보기 <span class="ar" aria-hidden="true">→</span></a>
+            </div>
           </div>
         </div>
       </section>
@@ -1090,7 +1184,80 @@
       </section>
     </div>
 
-    <!-- ══════════ 탭 4 · 상담·오시는 길 ══════════ -->
+    <!-- ══════════ 탭 4 · 소식 ══════════ -->
+    <div class="panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" tabindex="0" hidden>
+
+      <section class="newshero" id="news" aria-labelledby="news-h">
+        <div class="hero-in">
+          <p class="hero-tag">공지 · 소식</p>
+          <h2 class="news-h" id="news-h">학원의 새 소식을<br>한곳에서.</h2>
+          <p class="lead">특강·소식지·새해 인사 등 가정에 드리는 공지를 모았어요.<br>카드를 눌러 크게 보고, 필요하면 PDF로 저장하세요.</p>
+        </div>
+      </section>
+
+      <!-- 공지·소식 카드: 새 소식을 추가할 때는 아래 article 한 장을 복사해 제목·이미지·버튼(data-lightbox·href)만 바꾸면 됩니다. -->
+      <section class="sec newssec" aria-label="공지·소식 목록">
+        <div class="wrap">
+          <div class="news-grid">
+
+            <!-- 1. 겨울방학 4주 특강 -->
+            <article class="card ncard">
+              <span class="nbar" aria-hidden="true"></span>
+              <p class="nlabel">겨울방학 특강</p>
+              <h3 class="ntitle">겨울방학 4주 특강</h3>
+              <p class="nmeta">1/11(월)~2/5(금) · 접수 1/7(목) 마감</p>
+              <p class="ndesc">주 3회(월·수·금 오전 10:00~13:00) · 4주 36시간, 초·중·고 교실 분리 전과목 올케어반. 휴대폰 보관·자율 계획표·수학 1:1 전교시 질문·전과목 자료·하원 리포트까지 챙깁니다.</p>
+              <button type="button" class="nthumb" data-lightbox="assets/2027-winter-camp.jpg" data-lightbox-title="겨울방학 4주 특강 포스터" aria-label="겨울방학 4주 특강 포스터 크게 보기">
+                <img src="assets/2027-winter-camp.jpg" alt="겨울방학 4주 집중 전과목 올케어반 포스터 — 1월 11일(월) 개강 · 주 3회 · 4주 36시간 · 접수 1월 7일 마감" width="1080" height="1080" loading="lazy" decoding="async">
+                <span class="nzoom" aria-hidden="true">크게 보기 ⤢</span>
+              </button>
+              <div class="nfoot">
+                <button type="button" class="btn btn--primary nbtn" data-lightbox="assets/2027-winter-camp.jpg" data-lightbox-title="겨울방학 4주 특강 포스터">이미지 크게 보기</button>
+                <a class="btn btn--ghost nbtn" href="https://naver.me/55nlo6Qb">네이버 예약 <span class="ar" aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <!-- 2. 2027년 1월 월간 교육 소식지 -->
+            <article class="card ncard ncard--green">
+              <span class="nbar" aria-hidden="true"></span>
+              <p class="nlabel">월간 교육 소식지</p>
+              <h3 class="ntitle">2027년 1월 월간 교육 소식지</h3>
+              <p class="nmeta">2027년 1월호 · 새해 소식 · 학원 일정</p>
+              <p class="ndesc">1월 학원 일정(1/4 정상 등원 · 1/7 특강 접수 마감 · 1/11 특강 개강)과 2027년 학습 포인트 3가지, 겨울방학 특강·무료 학습진단 안내를 한 장에 담았습니다.</p>
+              <button type="button" class="nthumb" data-lightbox="assets/2027-01-newsletter.jpg" data-lightbox-title="2027년 1월 월간 교육 소식지" data-lightbox-pdf="assets/2027-01-newsletter.pdf" aria-label="2027년 1월 월간 교육 소식지 크게 보기">
+                <img src="assets/2027-01-newsletter.jpg" alt="2027년 1월 월간 교육 소식지 — 새해 복 많이 받으세요, 1월 학원 일정, 2027년 학습 포인트 3가지" width="1240" height="1754" loading="lazy" decoding="async">
+                <span class="nzoom" aria-hidden="true">크게 보기 ⤢</span>
+              </button>
+              <div class="nfoot">
+                <button type="button" class="btn btn--primary nbtn" data-lightbox="assets/2027-01-newsletter.jpg" data-lightbox-title="2027년 1월 월간 교육 소식지" data-lightbox-pdf="assets/2027-01-newsletter.pdf">크게 보기</button>
+                <a class="btn btn--ghost nbtn" href="assets/2027-01-newsletter.pdf" target="_blank" rel="noopener">PDF 열람/저장 <span class="ar" aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <!-- 3. 2027 새해 인사 · 학원 일정 -->
+            <article class="card ncard">
+              <span class="nbar" aria-hidden="true"></span>
+              <p class="nlabel">새해 인사</p>
+              <h3 class="ntitle">2027 새해 인사 · 학원 일정</h3>
+              <p class="nmeta">2027년 1월 · 새해 인사 포스터</p>
+              <p class="ndesc">2027년 한 해, 아이들의 진짜 실력을 응원합니다. 새해 인사 포스터를 크게 보거나 PDF로 저장해 가정에서도 함께 볼 수 있습니다.</p>
+              <button type="button" class="nthumb" data-lightbox="assets/2027-01-greeting.jpg" data-lightbox-title="2027 새해 인사 · 학원 일정" data-lightbox-pdf="assets/2027-01-greeting.pdf" aria-label="2027 새해 인사 포스터 크게 보기">
+                <img src="assets/2027-01-greeting.jpg" alt="2027년 새해 복 많이 받으세요 — 올해도 아이들의 진짜 실력을 응원합니다. 꿈의발걸음 · 미래엔영어수학" width="1240" height="1754" loading="lazy" decoding="async">
+                <span class="nzoom" aria-hidden="true">크게 보기 ⤢</span>
+              </button>
+              <div class="nfoot">
+                <button type="button" class="btn btn--primary nbtn" data-lightbox="assets/2027-01-greeting.jpg" data-lightbox-title="2027 새해 인사 · 학원 일정" data-lightbox-pdf="assets/2027-01-greeting.pdf">크게 보기</button>
+                <a class="btn btn--ghost nbtn" href="assets/2027-01-greeting.pdf" target="_blank" rel="noopener">PDF 열람/저장 <span class="ar" aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+          </div>
+          <p class="news-note">새 소식은 매달 업데이트됩니다. 궁금한 점은 <a href="#consult" data-go="tab:visit">상담·오시는 길</a>에서 확인하세요.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════ 탭 5 · 상담·오시는 길 ══════════ -->
     <div class="panel" id="panel-visit" role="tabpanel" aria-labelledby="tab-visit" tabindex="0" hidden>
 
       <!-- 상담 CTA -->
@@ -1148,10 +1315,14 @@
             <dl>
               <div><dt>주소</dt><dd>경기도 수원시 권선구 동수원로145번길 23<br>(수원아이파크시티4단지 상가 1층 106·107호)</dd></div>
               <div><dt>운영시간</dt><dd>월·금 14:00~21:00 · 화·목 14:00~21:30 · 수 13:00~20:00 · 토·일·공휴일 탄력 운영</dd></div>
+              <div><dt>주차</dt><dd>무료 주차 가능</dd></div>
               <div><dt>전화</dt><dd><a href="tel:01039450046">010-3945-0046</a></dd></div>
               <div><dt>등록</dt><dd>수원교육지원청 등록 제6950호</dd></div>
             </dl>
-            <a class="btn btn--ghost info-btn" href="https://www.clubhawaii.co.kr/mini/kkumuibalgeoleumhakwon/link_collection?p=cjqsqu">학원 정보·법정 고지 보기 <span class="ar" aria-hidden="true">→</span></a>
+            <div class="info-btns">
+              <a class="btn btn--primary info-btn" href="https://map.naver.com/p/entry/place/1387775103" target="_blank" rel="noopener">네이버 지도 바로가기 <span class="ar" aria-hidden="true">↗</span></a>
+              <a class="btn btn--ghost info-btn" href="https://www.clubhawaii.co.kr/mini/kkumuibalgeoleumhakwon/link_collection?p=cjqsqu">학원 정보·법정 고지 보기 <span class="ar" aria-hidden="true">→</span></a>
+            </div>
           </div>
         </div>
       </section>
@@ -1190,6 +1361,7 @@
         <a href="#top" data-go="tab:about">소개 <span class="ar" aria-hidden="true">→</span></a>
         <a href="#tracks" data-go="tab:math">수학 <span class="ar" aria-hidden="true">→</span></a>
         <a href="#tracks" data-go="tab:eng">영어 <span class="ar" aria-hidden="true">→</span></a>
+        <a href="#news" data-go="tab:news">소식 <span class="ar" aria-hidden="true">→</span></a>
         <a href="#flow" data-go="sec:flow">수업 동선 <span class="ar" aria-hidden="true">→</span></a>
         <a href="#consult" data-go="tab:visit">상담·오시는 길 <span class="ar" aria-hidden="true">→</span></a>
       </nav>
@@ -1198,6 +1370,26 @@
         <a class="btn btn--ghost" href="tel:01039450046">전화 010-3945-0046</a>
       </div>
     </aside>
+  </div>
+
+  <!-- 이미지 크게 보기 라이트박스 -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lb-scrim" data-lb-close="1"></div>
+    <div class="lb-panel" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="lb-top">
+        <p class="lb-title" id="lb-title">이미지 크게 보기</p>
+        <button type="button" class="lb-close" data-lb-close="1" aria-label="크게 보기 닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="lb-body">
+        <img id="lb-img" alt="" decoding="async">
+      </div>
+      <div class="lb-foot">
+        <a class="btn btn--primary" id="lb-pdf" href="#" target="_blank" rel="noopener" hidden>PDF 열람/저장 <span class="ar" aria-hidden="true">↗</span></a>
+        <button type="button" class="btn btn--ghost" data-lb-close="1">닫기</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1352,6 +1544,57 @@
         });
       }, {passive:true});
       tRender(0);
+    }
+
+    /* ── 라이트박스: 공지·소식 이미지 크게 보기 ── */
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lb-img');
+    var lbTitle = document.getElementById('lb-title');
+    var lbPdf = document.getElementById('lb-pdf');
+    var lbPrev = null;
+    function openLightbox(btn){
+      if(!lb || !lbImg) return;
+      var src = btn.getAttribute('data-lightbox');
+      if(!src) return;
+      var title = btn.getAttribute('data-lightbox-title') || '이미지 크게 보기';
+      var pdf = btn.getAttribute('data-lightbox-pdf');
+      var thumb = btn.querySelector ? btn.querySelector('img') : null;
+      lbImg.setAttribute('src', src);
+      lbImg.setAttribute('alt', (thumb && thumb.getAttribute('alt')) || title);
+      lbTitle.textContent = title;
+      if(pdf){ lbPdf.setAttribute('href', pdf); lbPdf.hidden = false; }
+      else { lbPdf.hidden = true; lbPdf.removeAttribute('href'); }
+      lbPrev = btn;
+      lb.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      var c = lb.querySelector('.lb-close');
+      if(c) c.focus();
+    }
+    function closeLightbox(){
+      if(!lb || lb.hidden) return;
+      lb.hidden = true;
+      lbImg.removeAttribute('src');
+      document.documentElement.style.overflow = '';
+      if(lbPrev && lbPrev.focus) lbPrev.focus();
+      lbPrev = null;
+    }
+    if(lb){
+      document.addEventListener('click', function(e){
+        var opener = e.target.closest ? e.target.closest('[data-lightbox]') : null;
+        if(opener){ e.preventDefault(); openLightbox(opener); return; }
+        var closer = e.target.closest ? e.target.closest('[data-lb-close]') : null;
+        if(closer && !lb.hidden){ closeLightbox(); }
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && !lb.hidden){ closeLightbox(); return; }
+        if(e.key === 'Tab' && !lb.hidden){
+          var f = [].slice.call(lb.querySelectorAll('button,a[href]')).filter(function(el){ return !el.hidden; });
+          if(!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+          else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+        }
+      });
     }
 
     /* ── 위로 가기 버튼 (버튼·링크 위에서는 숨겨 눌림을 막음) ── */
