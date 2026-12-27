@@ -269,7 +269,7 @@
   .prob.is-fresh{ animation:freshGlow 1.5s ease 1; }
   @keyframes freshGlow{ 0%{ background:var(--orange-tint); border-color:var(--orange); box-shadow:0 0 0 4px rgba(200,89,50,.18); } 100%{ background:var(--cream); border-color:var(--line); box-shadow:none; } }
 
-  .sheet-foot{ margin-top:14px; padding-top:10px; border-top:1px dashed var(--line-2); font-size:11px; font-weight:700; color:var(--faint); text-align:center; letter-spacing:.01em; }
+  .sheet-foot{ display:none; margin-top:14px; padding-top:10px; border-top:1px dashed var(--line-2); font-size:11px; font-weight:700; color:var(--faint); text-align:center; letter-spacing:.01em; }
 
   /* ═════════ 정답·풀이 ═════════ */
   .solutions{
@@ -380,7 +380,7 @@
     .print-blank{ display:inline-block !important; width:30mm; height:1.45em; border-bottom:1.6px solid #22201D; vertical-align:-1.5px; }
     .mark{ display:none !important; }
     .prob.is-ok,.prob.is-no{ background:#fff !important; border:none !important; animation:none !important; }
-    .sheet-foot{ border-top:1px solid #22201D !important; margin-top:3.6mm; padding-top:2.4mm; font-size:8.2pt; color:#5C564E !important; }
+    .sheet-foot{ display:block !important; border-top:1px solid #22201D !important; margin-top:3.6mm; padding-top:2.4mm; font-size:8.2pt; color:#5C564E !important; }
 
     .solutions{
       display:block !important;
