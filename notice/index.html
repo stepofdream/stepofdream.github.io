@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFDF7">
-<meta name="description" content="2027년 1월, 마감이 급한 순서로 정리한 교육·입시 알림판. 목록에서 제목을 누르면 핵심 요약·주의사항·날짜 마감표가 펼쳐집니다.">
+<meta name="description" content="2027년 1월, 마감이 급한 순서로 정리한 교육·입시 알림판 17건. 목록에서 제목을 누르면 핵심 요약·주의사항·날짜 마감표가 펼쳐집니다.">
 <title>📅 27.01 급한 순 교육·입시 알림판</title>
 <style>
 :root{
@@ -79,7 +79,9 @@ h1 .hl{color:var(--orange);}
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid #F6EBD9;
 }
-.chips{display:flex;gap:6px;padding:0 2px;}
+.chips{display:flex;gap:6px;padding:0 2px 1px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip .cnt{font-weight:900;opacity:.82;}
 .chip{
   flex:0 0 auto;border-radius:999px;padding:8px 12px;
   font-size:13px;font-weight:800;letter-spacing:-0.3px;white-space:nowrap;
@@ -128,7 +130,7 @@ h1 .hl{color:var(--orange);}
 .badge.orange{background:var(--orange);box-shadow:0 2px 6px rgba(234,88,12,.25);}
 .title{
   flex:1;min-width:0;
-  font-size:16.5px;font-weight:800;letter-spacing:-0.5px;line-height:1.32;
+  font-size:15.5px;font-weight:800;letter-spacing:-0.55px;line-height:1.32;
   color:var(--ink);
 }
 .arrow{
@@ -240,27 +242,27 @@ h1 .hl{color:var(--orange);}
 <div class="wrap">
 
   <header class="hero">
-    <div class="kicker">2027.01.01 기준 · 확인된 공지</div>
+    <div class="kicker">2027.01.01 기준 · 확인된 공지 17건</div>
     <h1><span aria-hidden="true">📅</span> 27.01 급한 순<br><span class="hl">교육·입시 알림판</span></h1>
     <p class="lead">제목을 누르면 <b>핵심 요약 · 주의사항 · 마감표</b>가 펼쳐져요</p>
   </header>
 
   <div class="bar">
     <div class="chips" role="group" aria-label="분류 필터">
-      <button class="chip on" type="button" data-f="all" aria-pressed="true">전체</button>
-      <button class="chip" type="button" data-f="urgent" aria-pressed="false">🚨 이번 주 마감</button>
-      <button class="chip" type="button" data-f="policy" aria-pressed="false">📌 입시·제도</button>
+      <button class="chip on" type="button" data-f="all" aria-pressed="true">전체 (<span class="cnt" data-n="all">17</span>)</button>
+      <button class="chip" type="button" data-f="urgent" aria-pressed="false">🚨 이번 주 마감 (<span class="cnt" data-n="urgent">6</span>)</button>
+      <button class="chip" type="button" data-f="elem" aria-pressed="false">🎒 초·중등 (<span class="cnt" data-n="elem">4</span>)</button>
+      <button class="chip" type="button" data-f="hs" aria-pressed="false">🎓 고등·대입 (<span class="cnt" data-n="hs">13</span>)</button>
     </div>
     <div class="meta">
-      <span id="count" aria-live="polite">8건 · 마감 급한 순</span>
+      <span id="count" aria-live="polite">17건 · 마감 급한 순</span>
       <button id="toggleAll" type="button" aria-pressed="false">모두 펼치기</button>
     </div>
   </div>
 
   <main id="list">
 
-    <!-- 1. 동국대 -->
-    <article class="item" data-cat="urgent">
+    <article class="item" data-cat="hs" data-urgent="1">
       <button class="head" type="button" aria-expanded="false" aria-controls="b1">
         <span class="badge red">🚨 D-3</span>
         <span class="title">동국대 고교생 전공체험</span>
@@ -300,8 +302,88 @@ h1 .hl{color:var(--orange);}
       </div></div></div>
     </article>
 
-    <!-- 2. 2027 정시 진학사 -->
-    <article class="item" data-cat="urgent">
+    <article class="item" data-cat="hs" data-urgent="1">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b8">
+        <span class="badge orange">📌 1/4</span>
+        <span class="title">홍익대 AI대학 공청회</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b8"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k"><b>2027.3.1.</b> AI대학 출범 추진 (아직 확정 전)</div>
+          <div class="k"><b>1/4(월) 15:00</b> 줌 공청회</div>
+          <div class="k">대상: 컴퓨터공학과 · 산업·데이터공학과</div>
+          <div class="k">2027학년도는 공과대학 모집 후 입학 뒤 선택</div>
+          <div class="k"><b>2028학년도</b>부터 AI대학 소속 모집 전환 추진</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>별도 신청 없으면 공과대학 유지 · 한 번 AI대학 확정하면 되돌릴 수 없음</li>
+            <li>전과 아님 — 학과는 그대로, 단과대학만 고르는 것</li>
+            <li>학위·교육과정·등록금 그대로 (공학사 · 추가 학점 없음 · ABEEK 재인증 없음)</li>
+            <li>공청회 의견 1/6(수) 18:00까지 · 학칙 개정안 1주일 이상 공고 → 교내 심의·이사회 의결</li>
+            <li>2028 모집 전환은 2027.5.말까지 한국대학교육협의회 승인 필요</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 날짜·마감표</div>
+          <dl>
+            <div class="row"><dt>1/4(월) 10:00</dt><dd>2027 정시 원서접수 시작</dd></div>
+            <div class="row"><dt>1/4(월) 15:00</dt><dd>줌 공청회</dd></div>
+            <div class="row"><dt>1/6(수) 18:00</dt><dd>공청회 의견 온라인 접수 마감</dd></div>
+            <div class="row"><dt>1/7(목) 18:00</dt><dd>원서접수 마감</dd></div>
+          </dl>
+        </div>
+        <figure class="fig">
+          <img class="v45" src="./images/card_hongik_4x5.png" alt="홍익대 AI대학 출범 추진 · 1/4 공청회 카드" width="1080" height="1350">
+          <figcaption>홍익대 AI대학 출범 추진 카드 (4:5)</figcaption>
+        </figure>
+        <p class="src">자료: 홍익대 공청회 발표자료(2026.12.30)</p>
+      </div></div></div>
+    </article>
+
+    <!-- 9. 2027 정시 결제 유예 0분 대학 -->
+    <article class="item" data-cat="hs" data-urgent="1">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b9">
+        <span class="badge red">🚨 결제주의</span>
+        <span class="title">2027 정시 결제 유예 0분 대학</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b9"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k"><b>건국대·경희대·서울과기대</b>는 원서 마감과 동시에 결제 종료 — <b>유예 0분</b></div>
+          <div class="k">추가 결제 허용: <b>동국 15분</b>(17:15) · <b>명지 20분</b>(17:20) · <b>한양 10분</b>(18:10) · <b>중앙 20분</b>(18:20)</div>
+          <div class="k"><b>1/6 마감</b> 연세대·이화여대 17:00 · 서울대·고려대·서울시립대 18:00</div>
+          <div class="k"><b>1/7 마감</b> 건국·동국·명지·숙명여대·한국외대 17:00 · 경희·서울과기대·성균관·중앙·한양·홍익대 18:00</div>
+          <div class="k">주요 21개 대학 중 5곳은 <b>1/6</b>, 16곳은 <b>1/7</b> 마감 — 서류·결제 시한은 대학별로 따로 확인</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>추가 결제는 <b>마감 전 입력·저장(접속)을 마친 지원자</b>에게만 허용</li>
+            <li><b>건국대</b>는 마감 전 결제까지 완료, <b>경희대·서울과기대</b>는 마감 전 입력·결제를 모두 마쳐야 함</li>
+            <li>결제 뒤 <b>서울대·연세대 등은 학과 변경·지원 취소 불가</b> — 연락처·이메일 오류는 정정 절차로</li>
+            <li>2005.2~2023.2 졸업생은 <b>나이스 인증번호 정시용 재신청</b> 필요(1/7 18:00) · 연세대 지원자는 <b>1/6 17:00</b>까지 원서에 입력</li>
+            <li>경쟁률 갱신은 마감 3시간 전 중단 · 최종 경쟁률은 다음 날 오전 9시 이후 공개</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">💳 대학별 전형료 결제 기한</div>
+          <dl>
+            <div class="row"><dt>동국대</dt><dd>7일 17:00 마감 → 추가 결제 <b>17:15</b> (15분, 17시 전 입력·저장 완료)</dd></div>
+            <div class="row"><dt>명지대</dt><dd>7일 17:00 마감 → 추가 결제 <b>17:20</b> (20분, 17시 전 접속 완료)</dd></div>
+            <div class="row"><dt>한양대</dt><dd>7일 18:00 마감 → 추가 결제 <b>18:10</b> (10분, 마감 전 원서접수 완료)</dd></div>
+            <div class="row"><dt>중앙대</dt><dd>7일 18:00 마감 → 추가 결제 <b>18:20</b> (20분, 18시 전 필수사항 저장)</dd></div>
+            <div class="row"><dt>건국대</dt><dd>7일 17:00 마감 — <b>추가 결제 없음</b> (마감 전 결제까지 완료)</dd></div>
+            <div class="row"><dt>경희·과기대</dt><dd>7일 18:00 마감 — <b>추가 결제 없음</b> (마감 전 입력·결제 완료)</dd></div>
+          </dl>
+        </div>
+        <p class="src">자료: 교육을 비추다(2027.1.1.) · 각 대학 2027학년도 정시 모집요강(2026.12.27. 기준)</p>
+      </div></div></div>
+    </article>
+
+    <article class="item" data-cat="hs" data-urgent="1">
       <button class="head" type="button" aria-expanded="false" aria-controls="b2">
         <span class="badge red">🚨 D-5</span>
         <span class="title">정시 진학사 최종 업데이트</span>
@@ -342,8 +424,7 @@ h1 .hl{color:var(--orange);}
       </div></div></div>
     </article>
 
-    <!-- 3. 국가장학금 -->
-    <article class="item" data-cat="urgent">
+    <article class="item" data-cat="hs" data-urgent="1">
       <button class="head" type="button" aria-expanded="false" aria-controls="b3">
         <span class="badge red">🚨 D-6</span>
         <span class="title">국가장학금 1차 마감</span>
@@ -383,8 +464,7 @@ h1 .hl{color:var(--orange);}
       </div></div></div>
     </article>
 
-    <!-- 4. 중앙대 전공캠프 -->
-    <article class="item" data-cat="urgent">
+    <article class="item" data-cat="hs" data-urgent="1">
       <button class="head" type="button" aria-expanded="false" aria-controls="b4">
         <span class="badge red">🚨 접수중</span>
         <span class="title">중앙대 의학·공학 캠프</span>
@@ -424,8 +504,7 @@ h1 .hl{color:var(--orange);}
       </div></div></div>
     </article>
 
-    <!-- 5. 의대 정시 면접 -->
-    <article class="item" data-cat="policy">
+    <article class="item" data-cat="hs">
       <button class="head" type="button" aria-expanded="false" aria-controls="b5">
         <span class="badge orange">📌 1/16·23</span>
         <span class="title">2027 의대 정시 면접</span>
@@ -466,8 +545,7 @@ h1 .hl{color:var(--orange);}
       </div></div></div>
     </article>
 
-    <!-- 6. 2028 수능 공식 안내서 -->
-    <article class="item" data-cat="policy">
+    <article class="item" data-cat="hs">
       <button class="head" type="button" aria-expanded="false" aria-controls="b6">
         <span class="badge orange">📌 속보</span>
         <span class="title">2028 수능 공식 안내서</span>
@@ -513,8 +591,325 @@ h1 .hl{color:var(--orange);}
       </div></div></div>
     </article>
 
-    <!-- 7. 학교 스마트폰 사용 제한 -->
-    <article class="item" data-cat="policy">
+    <!-- 10. 고교학점제 192학점 졸업유예 -->
+    <article class="item" data-cat="hs">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b10">
+        <span class="badge orange">필수</span>
+        <span class="title">고교학점제 192학점 졸업유예</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b10"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k"><b>현 고2</b>부터 첫 적용 · 2028.2.29까지 192학점을 못 채우면 <b>3/1 졸업유예</b> → 합격 취소 가능</div>
+          <div class="k">졸업 학점 = 교과 필수 84 + 자율 90 + 창의적 체험활동 18학점(288시간), 합계 <b>192학점</b></div>
+          <div class="k">선택과목은 출석률 <b>2/3</b>이면 학점 · 공통과목은 출석 <b>2/3 + 성취율 40%</b> 모두 넘겨야</div>
+          <div class="k">학기 중 보충 <b>8시수</b> vs 학기 후 재이수 <b>43차시</b> (4학점 기준, 부담 5배)</div>
+          <div class="k">경기도교육청 2026.9 미이수 308명 중 <b>57명(18.5%)</b>이 다음 해로 밀려</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>연간 190일 중 127일 등교로 학년은 수료해도 <b>과목별 허용 미참여</b>를 넘으면 학점 미인정</li>
+            <li>2교시 뒤 조퇴하면 <b>3교시 이후 과목</b>에 미참여가 그대로 쌓임</li>
+            <li>2028 대입 등록(수시 12.22~24·정시 2.11~14)이 <b>졸업유예 시작(3/1)보다 먼저 끝남</b></li>
+            <li>질병 결석·조퇴는 환산에서 제외 · 출석률 부족 추가학습은 전부 온라인으로 가능</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">📚 과목 학점별 허용 미참여</div>
+          <dl>
+            <div class="row"><dt>2학점</dt><dd>기준 32회 · 최소 출석 22회 · 허용 미참여 <b>10회</b></dd></div>
+            <div class="row"><dt>3학점</dt><dd>기준 48회 · 최소 출석 32회 · 허용 미참여 <b>16회</b></dd></div>
+            <div class="row"><dt>4학점</dt><dd>기준 64회 · 최소 출석 43회 · 허용 미참여 <b>21회</b></dd></div>
+            <div class="row"><dt>5학점</dt><dd>기준 80회 · 최소 출석 54회 · 허용 미참여 <b>26회</b></dd></div>
+          </dl>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 2028 대입과 졸업유예</div>
+          <dl>
+            <div class="row"><dt>수시 등록</dt><dd>2027.12.22~24 (합격 발표 12.21까지)</dd></div>
+            <div class="row"><dt>정시 등록</dt><dd>2028.2.11~14 (합격 발표 2.10까지)</dd></div>
+            <div class="row"><dt>학년 종료</dt><dd><b>2028.2.29</b> — 192학점·졸업 마감</dd></div>
+            <div class="row"><dt>졸업유예</dt><dd>2028.3.1~2029.2.28 (1년간 추가 이수)</dd></div>
+          </dl>
+        </div>
+        <figure class="fig">
+          <img class="sq" src="./images/card_credit_grades.png" alt="고교학점제 192학점 학년별 적용표 — 현 고2·고1·중3~중1" width="1080" height="984">
+          <figcaption>학년별 적용표 (현 고2 · 고1 · 중3~중1)</figcaption>
+        </figure>
+        <figure class="fig">
+          <img class="sq" src="./images/card_credit_attendance.png" alt="과목별 허용 미참여 횟수와 학기 중 8시수 vs 학기 후 43차시" width="1080" height="984">
+          <figcaption>과목별 허용 미참여 · 8시수 vs 43차시</figcaption>
+        </figure>
+        <p class="src">자료: 교육을 비추다(2026.12.27.) · 경기도교육청 2026 고교학점제 학점 이수 인정 방안</p>
+      </div></div></div>
+    </article>
+
+    <!-- 12. 동국대 다군 내신 5.8 vs 6.1 역전 -->
+    <article class="item" data-cat="hs">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b12">
+        <span class="badge orange">출결</span>
+        <span class="title">동국대 다군 내신 5.8 vs 6.1 역전</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b12"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k">2027학년도부터 동국대 <b>정시 다군 일반전형에 학생부평가 도입</b> — 수능 900점 + 학생부 100점</div>
+          <div class="k">국·수·영 상위 10과목 평균 <b>5.8등급</b> 지원자가 <b>6.1등급</b>보다 학생부 <b>2점 낮음</b></div>
+          <div class="k">① <b>미인정 지각·조퇴 3회 = 결석 1일</b> 환산 → 성실성 20점에서 2점 감점</div>
+          <div class="k">② 학과 관련 <b>탐구역량 20점</b> — 과학 체험 활동은 수학교육과 관련이 적어 B</div>
+          <div class="k">학생부평가 대상 <b>10개 모집단위 · 309명</b> (경영대학·수학교육과 등)</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>기초학업역량(30점): 1~5등급대 A 만점 · 6~7등급대 B(-0.1점) · 8~9등급대 C(-3점)</li>
+            <li>진로역량(30점): 인문 사회 선택 3과목 이상 · 자연 과학 선택 4과목 이상 만점 (수학교육과는 기하·미적분 중 1과목 필수)</li>
+            <li>성실성(20점): 환산 결석 3일 이하 A · 4~9일 B · 10일 이상 C(-2점)</li>
+            <li>다군 특별전형은 기존처럼 <b>수능 성적만</b> 반영</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">📊 학생부 100점 배점</div>
+          <dl>
+            <div class="row"><dt>기초학업</dt><dd>30점 · 국·수·영 상위 10과목 석차등급 평균</dd></div>
+            <div class="row"><dt>진로역량</dt><dd>30점 · 학과 관련 선택과목 이수 수</dd></div>
+            <div class="row"><dt>탐구역량</dt><dd>20점 · 입학사정관이 학생부 기록 평가</dd></div>
+            <div class="row"><dt>성실성</dt><dd>20점 · 미인정 지각·조퇴·결과 3회 = 결석 1일 환산</dd></div>
+          </dl>
+        </div>
+        <p class="src">자료: 교육을 비추다(2026.12.31.) · 동국대 2027학년도 정시 모집요강</p>
+      </div></div></div>
+    </article>
+
+    <!-- 15. 서울대 지역균형 2명 → 3명 확대 -->
+    <article class="item" data-cat="hs">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b15">
+        <span class="badge orange">2028</span>
+        <span class="title">서울대 지역균형 2명 → 3명 확대</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b15"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k">서울대 <b>2028 수시 지역균형</b> 고교별 추천 <b>2명 → 3명</b> · 전국 <b>728명</b>(의학과 43명)</div>
+          <div class="k"><b>수능 최저 폐지</b> · 1단계 서류 3배수 → 2단계 <b>1단계 70% + 면접 30%</b></div>
+          <div class="k">가톨릭대 의예과 학교장추천 <b>1명 → 2명</b> · 35명 · 수능 최저 유지</div>
+          <div class="k">지원 자격: <b>2028년 2월 국내 고교 졸업예정자</b> — 조기졸업·자사고·외고·국제고·과학고·영재학교 제외</div>
+          <div class="k">같은 학과에 몰리면 학교 규정이 갈림 — 세광고 위원회 조율 vs 풍산고 1명만 추천</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>가톨릭대 의예 수능 최저: 6개 영역(통합사회 포함) 모두 응시 · 국·수·영·통합과학 중 3개 합 4 이내 + 한국사 4등급</li>
+            <li>가톨릭대는 학생부 학교폭력 조치 1~9호 기록 시 추천 제외</li>
+            <li>진로선택 B 환산·감점이 학교마다 달라 같은 등급도 순위가 달라짐</li>
+            <li>9월 추가모집 공고까지 확인 (2027년 청주중앙여고 추가 모집 사례)</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🎓 2028 주요 기준</div>
+          <dl>
+            <div class="row"><dt>서울대 지균</dt><dd>고교별 <b>최대 3명</b> · 전국 728명(의학과 43명)</dd></div>
+            <div class="row"><dt>전형 방식</dt><dd>1단계 서류 3배수 → 2단계 <b>1단계 70% + 면접 30%</b></dd></div>
+            <div class="row"><dt>수능 최저</dt><dd>서울대 <b>폐지</b> · 가톨릭대 유지</dd></div>
+            <div class="row"><dt>가톨릭 의예</dt><dd>고교별 <b>최대 2명</b> · 35명 · 국·수·영·통합과학 중 3합 4 · 한국사 4등급</dd></div>
+            <div class="row"><dt>지원 자격</dt><dd>2028년 2월 국내 고교 졸업예정자 (특목·자사·과학고·영재학교 제외)</dd></div>
+          </dl>
+        </div>
+        <p class="src">자료: 교육을 비추다(2026.12.28.) · 서울대·가톨릭대 2028학년도 전형 주요 기준</p>
+      </div></div></div>
+    </article>
+
+    <!-- 17. 가·나·다군 다 쓴 뒤 전문대 전략 -->
+    <article class="item" data-cat="hs">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b17">
+        <span class="badge orange">정시</span>
+        <span class="title">가·나·다군 다 쓴 뒤 전문대 전략</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b17"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k">일반대 <b>가·나·다군 3장을 다 써도</b> 전문대 정시는 <b>3회 제한 없음</b></div>
+          <div class="k">전문대 정시 원서접수 <b>1/4~20</b> — 일반대(1/4~7)보다 13일 긴 접수</div>
+          <div class="k">122개 전문대 정시 일반전형 <b>7,005명</b> 중 수능 미반영 <b>2,874명(41.0%)</b></div>
+          <div class="k">전문대 등록을 유지한 채 <b>일반대 추가모집(2/19 9시~26일)</b> 지원 가능</div>
+          <div class="k">전문대 정시 충원 등록 <b>2/27 22:00</b>까지 — 일반대(2/18 22:00)보다 9일 늦음</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>수시 최초합격·충원합격자(등록 포기 포함)는 정시 지원 불가 · 수시 예비번호 최종 불합격자만 지원 가능</li>
+            <li>같은 대학 안 복수지원·마감 시각은 대학마다 다름 (삼육보건대 최대 2회·20시 / 인하공전·명지전문대 1개 전형·21시)</li>
+            <li>일반대 정시 등록자가 다른 일반대 추가모집에 지원하려면 <b>2/18 16:00</b>까지 등록 포기</li>
+            <li>이중등록·금지된 복수지원은 전산 대조로 입학 취소</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 전문대 vs 일반대 정시 일정</div>
+          <dl>
+            <div class="row"><dt>원서접수</dt><dd>전문대 <b>1/4~20</b> · 일반대 1/4~7</dd></div>
+            <div class="row"><dt>최초 등록</dt><dd>2/10~12 (전문대·일반대 같음)</dd></div>
+            <div class="row"><dt>충원 마감</dt><dd>전문대 <b>2/27 22:00</b> · 일반대 2/18 22:00</dd></div>
+            <div class="row"><dt>추가모집</dt><dd>전문대 1/21~2/27 · 일반대 2/19 9시~26일</dd></div>
+          </dl>
+        </div>
+        <p class="src">자료: 교육을 비추다(2026.12.31.) · 한국전문대학교육협의회 2027 전문대학 입학전형 기본사항</p>
+      </div></div></div>
+    </article>
+
+    <!-- 14. 가방 속 전자기기 0점 인정 -->
+    <article class="item" data-cat="hs">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b14">
+        <span class="badge orange">주의</span>
+        <span class="title">가방 속 전자기기 0점 인정</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b14"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k">가방 속에 <b>안 쓴 블루투스 이어폰</b>도 부정행위 — 90점·100점 받아도 법원이 <b>0점 인정</b></div>
+          <div class="k">교육부 11/24 대책: 전자기기 <b>단순 소지</b>만으로 <b>적발 당일 전 과목 0점</b> 권고 · 고교 최대 퇴학(중학교는 퇴학 제외)</div>
+          <div class="k">전수조사 스마트안경 부정행위 <b>4건</b>(고교 3·중 1) → 시도교육청 <b>금속탐지기 1만 2,000대</b> 추가 구매</div>
+          <div class="k">입실 전 전자기기 전부 수거 · 가방은 시험실 밖 · 개인 필기구는 <b>흑색 연필 원칙</b></div>
+          <div class="k">0점 범위는 학교마다 다름 — <b>해당 과목 0점</b> vs <b>당일 전 과목 0점</b> · 시험 전 <b>가정통신문 확인</b></div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>금속탐지기 반응이 곧 0점 확정은 아님 — 교원 2명 입회 확인·진술서 → 학업성적관리위원회 심의</li>
+            <li>이의 기한: <b>성적 이의는 며칠 안팎</b> · 생활지도 이의 14일 · 고교 퇴학 재심 통보일부터 15일(안 날부터 10일)</li>
+            <li>심장박동기·인공와우·제1형 당뇨병 관리 기기는 진단서·사전 협의로 별도 검사</li>
+            <li>교사 <b>97.7%</b> “감독 부담 커졌다” · 72.5% 민원·법적 분쟁 우려 (전국중등교사노조 2,070명 응답)</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">⚖️ 적발 뒤 처분 순서</div>
+          <dl>
+            <div class="row"><dt>확인</dt><dd>시험 종료 후 교원 2명 입회 · 사실 확인 · 진술서</dd></div>
+            <div class="row"><dt>심의</dt><dd>학업성적관리위원회 → 최종 결정</dd></div>
+            <div class="row"><dt>성적 이의</dt><dd>학교 일정에 따라 며칠 안팎</dd></div>
+            <div class="row"><dt>생활 이의</dt><dd>14일 이내</dd></div>
+            <div class="row"><dt>퇴학 재심</dt><dd>통보받은 날부터 15일(안 날부터 10일) 이내</dd></div>
+          </dl>
+        </div>
+        <p class="src">자료: 교육을 비추다(2026.12.28.) · 교육부 내신 부정행위 대책(2026.11.24.)</p>
+      </div></div></div>
+    </article>
+
+    <!-- 13. 수능·내신 개편 유보 (중2 vs 중1) -->
+    <article class="item" data-cat="elem">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b13">
+        <span class="badge orange">개편</span>
+        <span class="title">수능·내신 개편 유보 (중2 vs 중1)</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b13"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k">국교위 중장기 계획 시안에서 <b>수능 절대평가·고교 내신 절대평가·수능 서·논술형 모두 유보</b></div>
+          <div class="k"><b>2027.3.31</b> 최종안 확정 예정 — 1~2월 의견 수렴 뒤 대입 개편안 반영</div>
+          <div class="k">4년 예고제상 <b>현 중2</b>(2031학년도) 공표 시한은 <b>2027.2.28</b> — 국교위 법정 기한보다 <b>31일 빠름</b></div>
+          <div class="k">별도 공표 없으면 가장 이른 적용은 <b>현 중1</b>(2032학년도) · 경기도교육청 현 중1, 서울시교육청 현 초6 제안</div>
+          <div class="k">당장 바뀌는 것: 초3부터 학생부 성취 도달 수준 문장화 + <b>서·논술형 평가 단계적 확대</b>·복수·다층 채점</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>현 고2부터는 확정된 <b>통합형 수능·내신 5등급제</b> 적용 · 사회·과학 융합 선택 9과목은 석차등급 미기재</li>
+            <li>2027.2.28 전 교육부 별도 공표나 법령 개정·재난 등 예외가 있으면 적용 학년이 달라질 수 있음</li>
+            <li>AI 채점은 교사가 최종 검토하고 자동 성적 반영은 금지</li>
+            <li>학생·학부모 의견은 1~2월 국교위 국민의견플랫폼에서 제출</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 2027 확정까지 일정</div>
+          <dl>
+            <div class="row"><dt>1월</dt><dd>대입 2·3차 토론회·포럼 (대교협·평가원 등)</dd></div>
+            <div class="row"><dt>1월 말</dt><dd>국민 숙의 — 국민 250명 내외 1박 2일</dd></div>
+            <div class="row"><dt>1~2월</dt><dd>공청회 4회 이상 · 온라인 의견 수렴</dd></div>
+            <div class="row"><dt>3.31</dt><dd><b>최종안 수립 법정 기한</b> (대입 개편안 반영)</dd></div>
+            <div class="row"><dt>8.31</dt><dd>시행계획 작성 지침 통보</dd></div>
+          </dl>
+        </div>
+        <p class="src">자료: 교육을 비추다(2026.12.28.) · 국가교육위원회 중장기 국가교육발전계획 시안</p>
+      </div></div></div>
+    </article>
+
+    <!-- 16. 과학고 4곳 영재학교 전환 -->
+    <article class="item" data-cat="elem">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b16">
+        <span class="badge orange">중1~</span>
+        <span class="title">과학고 4곳 영재학교 전환</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b16"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k">과기정통부 확정 — <b>경남·경산·전북·충남과학고</b> 4곳이 과기원 부설 <b>과학영재학교</b>로 전환</div>
+          <div class="k"><b>2029년 3월 개교 목표</b> · <b>현 중1부터 전국 모집</b></div>
+          <div class="k">현 중2는 전환 전 마지막 <b>2028학년도 과학고</b> 모집에 지원</div>
+          <div class="k">4개교 정원은 2027학년도 기본 정원 460명 중 <b>320명(69.6%)</b></div>
+          <div class="k">원서접수 <b>8~9월 → 3~5월</b>로 앞당김 · 서류·문제해결력 검사·캠프로 선발</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>영재학교끼리 중복지원하면 불합격 · 영재학교 지원·합격 뒤에도 과학고 지원 가능</li>
+            <li>경남·경산은 지역인재 우선선발 추진(경산 최대 50%·경남 전형별 50% 이내) — 기준일은 2029 요강에서 확정</li>
+            <li>전북·충남은 기존 과학고가 없어져 새 과학고 추진 (모집 시기·부지 미정)</li>
+            <li>의약학계열 지원 시 장학금·추가 교육비 환수·졸업 유예 등 제재 규정 확인</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 현 중1~중3 고입 일정</div>
+          <dl>
+            <div class="row"><dt>2027.3.31</dt><dd>시도교육청 2028 고입 기본계획 (현 중2 과학고)</dd></div>
+            <div class="row"><dt>2027 하반기</dt><dd>4개 과학고 2028 입학요강</dd></div>
+            <div class="row"><dt>2028 상반기</dt><dd>과기원·영재학교 2029 요강 (현 중1)</dd></div>
+            <div class="row"><dt>2029.3</dt><dd>전환 영재학교 4곳 개교 목표</dd></div>
+          </dl>
+        </div>
+        <p class="src">자료: 교육을 비추다(2026.12.29.) · 과학기술정보통신부(2026.12.28.)</p>
+      </div></div></div>
+    </article>
+
+    <!-- 11. 초5·6 예체능 vs 교과 전환기 -->
+    <article class="item" data-cat="elem">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b11">
+        <span class="badge orange">초등</span>
+        <span class="title">초5·6 예체능 vs 교과 전환기</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b11"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k">초6 <b>예체능 46.8%</b> vs <b>일반교과 56.3%</b> — 초6부터 일반교과가 앞선다</div>
+          <div class="k">예체능·취미교양 수강률은 <b>초2 74.7%</b> 정점 → 초5→6 사이 <b>10.9%p</b> 급감</div>
+          <div class="k">초6 예체능 수강률 2020년 25.8% → 2025년 <b>46.8%</b> · 5년 연속 상승</div>
+          <div class="k">영어 <b>초2→3 +13.6%p</b> · 수학 <b>초4→5 +6.5%p</b> — 증가 폭 최대</div>
+          <div class="k">2027학년도 <b>초3·4 방과후 이용권 연 50만원</b> (현 초2·3 대상, 현 초4는 제외)</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>중1 체육 참여율은 초6보다 <b>14.5%p</b> 줄어 감소 폭 최대</li>
+            <li>미술 초3→4 · 음악 초4→5 · 체육 초5→6 — <b>과목마다 줄어드는 학년이 다름</b></li>
+            <li>비용은 전체 평균이 아니라 <b>수강생 평균</b>으로 비교 (초6 예체능 월 19.9만 vs 전체 9.3만 원)</li>
+            <li>예체능 진학은 실기·내신 반영 학기를 먼저 확인 · 전기고는 전국 1곳만 지원</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">📉 과목별 꺾이는 학년</div>
+          <dl>
+            <div class="row"><dt>미술</dt><dd>초3→초4 <b>-5.0%p</b> — 초등 안에서 감소 폭 최대</dd></div>
+            <div class="row"><dt>음악</dt><dd>초4→초5 <b>-8.2%p</b></dd></div>
+            <div class="row"><dt>체육</dt><dd>초5→초6 <b>-8.3%p</b> · 중1은 초6보다 <b>-14.5%p</b></dd></div>
+            <div class="row"><dt>영어</dt><dd>초2→초3 <b>+13.6%p</b> — 증가 폭 최대</dd></div>
+            <div class="row"><dt>수학</dt><dd>초4→초5 <b>+6.5%p</b></dd></div>
+            <div class="row"><dt>이용권</dt><dd>2027학년도 초3·4 <b>연 50만원</b> 방과후 이용권 (현 초2·3 대상)</dd></div>
+          </dl>
+        </div>
+        <p class="src">자료: 교육을 비추다(2027.1.1.) · 교육부·국가데이터처 「2025년 초중고사교육비조사 결과」</p>
+      </div></div></div>
+    </article>
+
+    <article class="item" data-cat="elem">
       <button class="head" type="button" aria-expanded="false" aria-controls="b7">
         <span class="badge orange">📌 법 개정</span>
         <span class="title">학교 스마트폰 사용 제한</span>
@@ -554,48 +949,7 @@ h1 .hl{color:var(--orange);}
       </div></div></div>
     </article>
 
-    <!-- 8. 홍익대 AI대학 공청회 -->
-    <article class="item" data-cat="policy">
-      <button class="head" type="button" aria-expanded="false" aria-controls="b8">
-        <span class="badge orange">📌 1/4</span>
-        <span class="title">홍익대 AI대학 공청회</span>
-        <span class="arrow" aria-hidden="true">▽</span>
-      </button>
-      <div class="body" id="b8"><div class="inner"><div class="pad">
-        <div class="sum">
-          <div class="k"><b>2027.3.1.</b> AI대학 출범 추진 (아직 확정 전)</div>
-          <div class="k"><b>1/4(월) 15:00</b> 줌 공청회</div>
-          <div class="k">대상: 컴퓨터공학과 · 산업·데이터공학과</div>
-          <div class="k">2027학년도는 공과대학 모집 후 입학 뒤 선택</div>
-          <div class="k"><b>2028학년도</b>부터 AI대학 소속 모집 전환 추진</div>
-        </div>
-        <div class="warn">
-          <div class="warn-h">⚠️ 주의할 점</div>
-          <ul>
-            <li>별도 신청 없으면 공과대학 유지 · 한 번 AI대학 확정하면 되돌릴 수 없음</li>
-            <li>전과 아님 — 학과는 그대로, 단과대학만 고르는 것</li>
-            <li>학위·교육과정·등록금 그대로 (공학사 · 추가 학점 없음 · ABEEK 재인증 없음)</li>
-            <li>공청회 의견 1/6(수) 18:00까지 · 학칙 개정안 1주일 이상 공고 → 교내 심의·이사회 의결</li>
-            <li>2028 모집 전환은 2027.5.말까지 한국대학교육협의회 승인 필요</li>
-          </ul>
-        </div>
-        <div class="tbl">
-          <div class="tbl-h">🗓 날짜·마감표</div>
-          <dl>
-            <div class="row"><dt>1/4(월) 10:00</dt><dd>2027 정시 원서접수 시작</dd></div>
-            <div class="row"><dt>1/4(월) 15:00</dt><dd>줌 공청회</dd></div>
-            <div class="row"><dt>1/6(수) 18:00</dt><dd>공청회 의견 온라인 접수 마감</dd></div>
-            <div class="row"><dt>1/7(목) 18:00</dt><dd>원서접수 마감</dd></div>
-          </dl>
-        </div>
-        <figure class="fig">
-          <img class="v45" src="./images/card_hongik_4x5.png" alt="홍익대 AI대학 출범 추진 · 1/4 공청회 카드" width="1080" height="1350">
-          <figcaption>홍익대 AI대학 출범 추진 카드 (4:5)</figcaption>
-        </figure>
-        <p class="src">자료: 홍익대 공청회 발표자료(2026.12.30)</p>
-      </div></div></div>
-    </article>
-
+  
   </main>
 
   <footer class="foot">📅 2027.01.01 기준 · 확인된 공지만 정리했어요</footer>
@@ -608,6 +962,25 @@ h1 .hl{color:var(--orange);}
   var countEl = document.getElementById('count');
   var toggleAll = document.getElementById('toggleAll');
   var current = 'all';
+  var LABEL = {all:'마감 급한 순', urgent:'이번 주 마감', elem:'초·중등', hs:'고등·대입'};
+
+  function match(it, f){
+    if (f === 'all') return true;
+    if (f === 'urgent') return it.dataset.urgent === '1';
+    return it.dataset.cat === f;
+  }
+  // 칩 개수 동적 계산
+  var counts = {all: items.length, urgent: 0, elem: 0, hs: 0};
+  items.forEach(function(it){
+    if (it.dataset.urgent === '1') counts.urgent++;
+    if (it.dataset.cat === 'elem') counts.elem++;
+    if (it.dataset.cat === 'hs') counts.hs++;
+  });
+  chips.forEach(function(c){
+    var n = counts[c.dataset.f];
+    var el = c.querySelector('.cnt');
+    if (el && typeof n === 'number') el.textContent = n;
+  });
 
   function setOpen(item, open){
     item.classList.toggle('open', open);
@@ -632,13 +1005,12 @@ h1 .hl{color:var(--orange);}
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     items.forEach(function(it){
-      var show = (f === 'all') || (it.dataset.cat === f);
+      var show = match(it, f);
       it.hidden = !show;
       if (!show) setOpen(it, false);
     });
     var n = visibleItems().length;
-    var label = f === 'urgent' ? '이번 주 마감' : (f === 'policy' ? '입시·제도' : '마감 급한 순');
-    countEl.textContent = n + '건 · ' + label;
+    countEl.textContent = n + '건 · ' + (LABEL[f] || '');
     syncToggle();
   }
 
@@ -646,7 +1018,9 @@ h1 .hl{color:var(--orange);}
     c.addEventListener('click', function(){
       if (c.dataset.f === current) return;
       applyFilter(c.dataset.f);
-      window.scrollTo({top: 0, behavior: 'smooth'});
+      var bar = document.querySelector('.bar');
+      var top = bar ? (bar.getBoundingClientRect().top + window.pageYOffset) : 0;
+      window.scrollTo({top: top, behavior: 'smooth'});
     });
   });
 
@@ -666,6 +1040,7 @@ h1 .hl{color:var(--orange);}
   });
 
   applyFilter('all');
+  window.__noticeBoard = {counts: counts, items: items.length};
 })();
 </script>
 </body>
