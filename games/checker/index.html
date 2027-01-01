@@ -171,7 +171,7 @@ footer.foot{padding:6px 4px 0;text-align:center;font-size:13px;font-weight:800;c
   <header class="top">
     <span class="brand-pill">뇌가 속는 수학 · 원장님 전용</span>
     <h1><span class="key">🔑</span> 1초 숙제 인증 코드 확인기</h1>
-    <p class="top-sub">학생이 보낸 공유 문구를 붙여넣으면 <b>진짜 인증 코드</b>인지 1초 만에 판별! 20종 전부 랜덤 salt 없는 해시 검증</p>
+    <p class="top-sub">학생이 보낸 공유 문구를 붙여넣으면 <b>진짜 인증 코드</b>인지 1초 만에 판별! 22종 전부 랜덤 salt 없는 해시 검증</p>
   </header>
 
   <!-- ① 붙여넣기 -->
@@ -252,7 +252,7 @@ footer.foot{padding:6px 4px 0;text-align:center;font-size:13px;font-weight:800;c
       <button type="button" class="btn btn-soft" id="btn-manual-check">이 값으로 판별</button>
       <button type="button" class="btn btn-ghost" id="btn-manual-reset">초기화</button>
     </div>
-    <p class="form-note">※ 20종 모두 랜덤 salt 없이 FNV-1a 해시로 코드를 만들어요. 블록형은 숨은 값(도전 방식·맞힌 수·총 문제수)을 되계산하고, 1줄 인라인형 연습 5문제는 오늘 00:00~현재 시각 × 1~3단계 × 보너스를 되계산해 대조합니다. 1줄 30초 도전 문구는 문구에 적힌 시각(YYYY-MM-DD HH:MM)으로 시각 입력 없이 자동 대조합니다.</p>
+    <p class="form-note">※ 22종 모두 랜덤 salt 없이 FNV-1a 해시로 코드를 만들어요. 블록형은 숨은 값(도전 방식·맞힌 수·총 문제수)을 되계산하고, 1줄 인라인형 연습 5문제는 오늘 00:00~현재 시각 × 1~3단계 × 보너스를 되계산해 대조합니다. 1줄 30초 도전 문구는 문구에 적힌 시각(YYYY-MM-DD HH:MM)으로 시각 입력 없이 자동 대조합니다.</p>
   </section>
 
   <!-- ④ 오늘 확인한 학생 -->
@@ -271,7 +271,7 @@ footer.foot{padding:6px 4px 0;text-align:center;font-size:13px;font-weight:800;c
 
   <!-- 게임별 규칙 -->
   <details class="rules" id="rules-card">
-    <summary>📚 게임별 인증 코드 규칙 20종<span class="arrow">▼</span></summary>
+    <summary>📚 게임별 인증 코드 규칙 22종<span class="arrow">▼</span></summary>
     <div class="rules-body">
       <p class="rules-intro" id="rules-intro"></p>
       <div id="rules-list"></div>
@@ -388,14 +388,24 @@ footer.foot{padding:6px 4px 0;text-align:center;font-size:13px;font-weight:800;c
       fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:true, stageInShare:true, prefix:'',
       th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
       seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
-      stages:['각기둥 vs 각뿔 이름·특징','면·모서리·꼭짓점 공식','전개도 판별']}
+      stages:['각기둥 vs 각뿔 이름·특징','면·모서리·꼭짓점 공식','전개도 판별']},
+    {id:'mul', folder:'mini_game_mul', emoji:'✖️', name:'곱셈 1초 암산', keys:['곱셈 1초 암산'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['1초 곱셈','4칸 넓이','제곱과 합차']},
+    {id:'div', folder:'mini_game_div', emoji:'➗', name:'나눗셈 몫·나머지', keys:['나눗셈 몫·나머지'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['곱셈 빈칸','몫과 나머지','1초 나누기']}
   ];
   var GMAP = {};
   for (var gi = 0; gi < GAMES.length; gi++){
     GAMES[gi].kind = GAMES[gi].shareFmt === 'inline' ? 'inline' : 'block';
     GMAP[GAMES[gi].id] = GAMES[gi];
   }
-  var PRACTICE_N = 5;      // 연습 5문제 (19종 공통)
+  var PRACTICE_N = 5;      // 연습 5문제 (21종 공통)
   var MAX_TA30 = 120;      // 30초 도전에서 가능한 최대 총 문제수 (10초 게임 30초 상한과 동일)
   var MAX_SCORE = 300;     // 점수 상한 (검증용)
   var ALNUM_SPACE = 1048576; // 32^4 (I·O·0·1 제외 영숫자 4자리 코드 공간)
@@ -421,7 +431,7 @@ footer.foot{padding:6px 4px 0;text-align:center;font-size:13px;font-weight:800;c
     return '#' + s;
   }
 
-  /* ───────── 해시 (20종 공통 FNV-1a 32bit · 랜덤 salt 없음) ───────── */
+  /* ───────── 해시 (22종 공통 FNV-1a 32bit · 랜덤 salt 없음) ───────── */
   function fnv1a(seed){
     var h = 2166136261 >>> 0;
     for (var i = 0; i < seed.length; i++){
@@ -440,7 +450,7 @@ footer.foot{padding:6px 4px 0;text-align:center;font-size:13px;font-weight:800;c
   function cert10s(stamp, stage, time, score, acc, correct, total){
     return codeFromHash(fnv1a(stamp + '|' + stage + '|' + time + '|' + score + '|' + acc + '|' + correct + '|' + total), 'num4');
   }
-  // 나머지 19종 씨드: [(exp|eli|)]시각|단계|모드|점수|맞힌수|총문제수|정답률 — 각 게임 makeStampCode 와 같은 순서
+  // 나머지 21종 씨드: [(exp|eli|)]시각|단계|모드|점수|맞힌수|총문제수|정답률 — 각 게임 makeStampCode 와 같은 순서
   function makeFixedCode(g, stamp, stage, mode, score, correct, total, acc){
     if (g.id === '10s') return cert10s(stamp, stage, mode, score, acc, correct, total);
     var parts = [];
@@ -552,7 +562,7 @@ footer.foot{padding:6px 4px 0;text-align:center;font-size:13px;font-weight:800;c
     return matches;
   }
 
-  /* ───────── 19종 결정적 해시 역검증 ───────── */
+  /* ───────── 21종 결정적 해시 역검증 ───────── */
   // 연습 5문제(3연속 콤보마다 +1)에서 맞힌 수별로 실제 나올 수 있는 보너스 (5문제 전체 32가지 패턴 전수 계산값)
   var PRACTICE_BONUS = { 0:[0], 1:[0], 2:[0], 3:[0,1], 4:[0,1], 5:[1] };
 
@@ -770,7 +780,7 @@ footer.foot{padding:6px 4px 0;text-align:center;font-size:13px;font-weight:800;c
       return res;
     }
 
-    // ── 20종 공통: 랜덤 salt 없음 · FNV-1a 해시 역검증 ──
+    // ── 22종 공통: 랜덤 salt 없음 · FNV-1a 해시 역검증 ──
     if (g.id === '10s'){
       // ── 10초 암산 챌린지: 해시 역검증 ──
       var miss = [];
@@ -1132,10 +1142,12 @@ footer.foot{padding:6px 4px 0;text-align:center;font-size:13px;font-weight:800;c
   }
 
   function buildRules(){
+    var nBlock = 0, nInline = 0;
+    for (var bi = 0; bi < GAMES.length; bi++){ if (GAMES[bi].kind === 'inline') nInline++; else nBlock++; }
     $('#rules-intro').innerHTML = '전체 <b>' + GAMES.length + '종</b> 모두 <b>FNV-1a 해시 자동 검증</b> — 랜덤 salt 를 없애서 같은 기록이면 언제나 같은 코드가 나옵니다.<br>'
-      + '· <b>블록형 12종</b>(10초 포함): 문구의 시각·단계·점수·정답률로 숨은 값(도전 방식·맞힌 수·총 문제수)을 되계산해 코드를 대조합니다.<br>'
-      + '· <b>1줄 인라인형 8종 · 연습 5문제</b>: 문구에 시각·단계가 없어 오늘 00:00~현재 시각 × 1~3단계 × 보너스를 되계산해 대조합니다.<br>'
-      + '· <b>1줄 인라인형 8종 · 30초 도전</b>: 문구에 적힌 시각(YYYY-MM-DD HH:MM)을 그대로 읽어 시각 입력 없이, 그 시각 × 1~3단계(poly는 문구의 단계) × 맞힌 수·총 문제수 조합을 대조합니다.';
+      + '· <b>블록형 ' + nBlock + '종</b>(10초 포함): 문구의 시각·단계·점수·정답률로 숨은 값(도전 방식·맞힌 수·총 문제수)을 되계산해 코드를 대조합니다.<br>'
+      + '· <b>1줄 인라인형 ' + nInline + '종 · 연습 5문제</b>: 문구에 시각·단계가 없어 오늘 00:00~현재 시각 × 1~3단계 × 보너스를 되계산해 대조합니다.<br>'
+      + '· <b>1줄 인라인형 ' + nInline + '종 · 30초 도전</b>: 문구에 적힌 시각(YYYY-MM-DD HH:MM)을 그대로 읽어 시각 입력 없이, 그 시각 × 1~3단계(poly는 문구의 단계) × 맞힌 수·총 문제수 조합을 대조합니다.';
     var html = '';
     for (var j = 0; j < GAMES.length; j++){
       var g = GAMES[j];
