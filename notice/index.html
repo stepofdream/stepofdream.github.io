@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF7">
+<meta name="description" content="2027년 1월, 마감이 급한 순서로 정리한 교육·입시 알림판. 목록에서 제목을 누르면 핵심 요약·주의사항·날짜 마감표가 펼쳐집니다.">
+<title>📅 27.01 급한 순 교육·입시 알림판</title>
+<style>
+:root{
+  --bg:#FFFDF7;
+  --card:#FFFFFF;
+  --orange:#EA580C;
+  --orange-d:#C2410C;
+  --orange-dd:#9A3412;
+  --orange-l:#FB923C;
+  --orange-soft:#FFEDD5;
+  --orange-tint:#FFF7EC;
+  --sum-bg:#FFFBF4;
+  --sum-bd:#FFE4C7;
+  --warn-bg:#FFF3E8;
+  --red:#DC2626;
+  --ink:#1C1917;
+  --ink2:#44403C;
+  --ink3:#78716C;
+  --ink4:#A8A29E;
+  --line:#F3E7D4;
+  --line2:#F1E2CC;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:radial-gradient(circle 300px at 92% -60px, rgba(255,220,180,.8) 0, rgba(255,220,180,0) 100%);
+  background-repeat:no-repeat;
+  color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-weight:600;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  word-break:keep-all;
+}
+button{
+  font-family:inherit;color:inherit;cursor:pointer;border:none;background:none;
+  padding:0;margin:0;-webkit-appearance:none;appearance:none;touch-action:manipulation;
+}
+button:focus-visible{outline:3px solid #FDBA74;outline-offset:2px;}
+[hidden]{display:none !important;}
+
+.wrap{width:100%;max-width:430px;margin:0 auto;padding:0 12px 24px;}
+
+/* ───────── header ───────── */
+.hero{
+  padding:18px 6px 12px;
+}
+.kicker{
+  display:inline-block;background:var(--orange-soft);color:var(--orange-d);
+  font-size:12px;font-weight:800;letter-spacing:-0.1px;
+  padding:4px 11px;border-radius:999px;
+}
+h1{
+  margin:8px 0 0;
+  font-size:27px;line-height:1.22;font-weight:900;letter-spacing:-1.1px;
+  color:var(--ink);
+}
+h1 .hl{color:var(--orange);}
+.lead{
+  margin:7px 0 0;
+  font-size:13px;font-weight:600;letter-spacing:-0.2px;color:var(--ink3);
+}
+.lead b{color:var(--orange-d);font-weight:800;}
+
+/* ───────── sticky filter bar ───────── */
+.bar{
+  position:sticky;top:0;z-index:30;
+  margin:0 -12px;padding:8px 12px 8px;
+  background:rgba(255,253,247,.95);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid #F6EBD9;
+}
+.chips{display:flex;gap:6px;padding:0 2px;}
+.chip{
+  flex:0 0 auto;border-radius:999px;padding:8px 12px;
+  font-size:13px;font-weight:800;letter-spacing:-0.3px;white-space:nowrap;
+  color:#7C6A58;background:#FFFFFF;border:1.5px solid #EFE2CE;
+  transition:background .18s,color .18s,border-color .18s,box-shadow .18s;
+}
+.chip.on{
+  background:var(--orange);border-color:var(--orange);color:#FFFFFF;
+  box-shadow:0 3px 8px rgba(234,88,12,.28);
+}
+.meta{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 0;}
+#count{font-size:12.5px;font-weight:800;color:#9A8B7B;letter-spacing:-0.1px;}
+#toggleAll{
+  border:1.5px solid #FDBA74;background:var(--orange-tint);color:var(--orange-d);
+  font-size:12.5px;font-weight:900;letter-spacing:-0.2px;
+  padding:5px 12px;border-radius:999px;
+  transition:transform .12s,background .18s;
+}
+#toggleAll:active{transform:scale(.96);}
+
+/* ───────── accordion list ───────── */
+#list{display:flex;flex-direction:column;gap:9px;padding-top:10px;}
+.item{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 2px 10px rgba(170,100,40,.06);
+  transition:border-color .25s,box-shadow .25s;
+  overflow:hidden;
+}
+.item.open{
+  border-color:#FDBA74;
+  box-shadow:0 8px 22px rgba(234,88,12,.13);
+}
+.head{
+  display:flex;align-items:center;gap:9px;width:100%;
+  padding:14px 13px 14px 12px;
+  text-align:left;
+}
+.badge{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;letter-spacing:-0.2px;line-height:1.1;
+  color:#FFFFFF;padding:5px 8px;border-radius:999px;white-space:nowrap;
+}
+.badge.red{background:var(--red);box-shadow:0 2px 6px rgba(220,38,38,.25);}
+.badge.orange{background:var(--orange);box-shadow:0 2px 6px rgba(234,88,12,.25);}
+.title{
+  flex:1;min-width:0;
+  font-size:16.5px;font-weight:800;letter-spacing:-0.5px;line-height:1.32;
+  color:var(--ink);
+}
+.arrow{
+  flex:0 0 auto;font-size:15px;font-weight:900;line-height:1;color:var(--orange);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.item.open .arrow{transform:rotate(180deg);}
+
+.body{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .34s cubic-bezier(.2,.7,.2,1);
+}
+.item.open .body{grid-template-rows:1fr;}
+.inner{overflow:hidden;min-height:0;}
+.pad{padding:10px 13px 14px;border-top:1px dashed var(--line2);}
+
+/* 핵심 숫자 요약 */
+.sum{
+  background:var(--sum-bg);border:1px solid var(--sum-bd);border-radius:12px;
+  padding:10px 12px;
+}
+.k{
+  position:relative;padding-left:14px;
+  font-size:13.5px;line-height:1.47;font-weight:600;letter-spacing:-0.2px;color:#3F342B;
+}
+.k + .k{margin-top:4px;}
+.k::before{
+  content:"";position:absolute;left:2px;top:7px;
+  width:6px;height:6px;border-radius:50%;background:var(--orange-l);
+}
+.k b{color:var(--orange-d);font-weight:900;letter-spacing:-0.3px;}
+
+/* 주의할 점 */
+.warn{
+  margin-top:9px;background:var(--warn-bg);
+  border-left:4px solid var(--orange);border-radius:10px;
+  padding:9px 12px 10px;
+}
+.warn-h{
+  font-size:13.2px;font-weight:900;letter-spacing:-0.2px;
+  color:var(--orange-d);margin-bottom:4px;
+}
+.warn ul{margin:0;padding:0;list-style:none;}
+.warn li{
+  position:relative;padding-left:11px;
+  font-size:13.2px;line-height:1.5;font-weight:600;letter-spacing:-0.15px;color:var(--ink2);
+}
+.warn li + li{margin-top:2px;}
+.warn li::before{
+  content:"·";position:absolute;left:1px;top:-2px;
+  font-size:15px;font-weight:900;line-height:1.55;color:var(--orange);
+}
+.warn li b{color:var(--orange-d);font-weight:900;}
+
+/* 날짜·마감표 */
+.tbl{
+  margin-top:9px;background:#FFFEFB;
+  border:1px solid #F3E6D3;border-radius:12px;
+  padding:9px 12px 10px;
+}
+.tbl-h{
+  font-size:13.2px;font-weight:900;letter-spacing:-0.2px;
+  color:var(--orange-dd);margin-bottom:3px;
+}
+.tbl .row{display:flex;gap:10px;align-items:flex-start;padding:5px 0;}
+.tbl .row + .row{border-top:1px dashed #F1E3CE;}
+.tbl dt{
+  flex:0 0 96px;
+  font-size:12.3px;font-weight:800;letter-spacing:-0.25px;line-height:1.42;
+  color:var(--orange-d);padding-top:1px;
+}
+.tbl dd{
+  margin:0;flex:1;
+  font-size:13.2px;font-weight:600;letter-spacing:-0.15px;line-height:1.42;color:#292524;
+}
+.tbl dd b{color:var(--orange-d);font-weight:900;}
+
+/* 카드 이미지 */
+.fig{margin:12px 0 0;}
+.fig + .fig{margin-top:12px;}
+.fig img{
+  display:block;height:auto;background:#FFFFFF;
+  border-radius:14px;border:1px solid #F1E4D0;
+  box-shadow:0 5px 16px rgba(160,90,30,.13);
+}
+.fig img.v45{width:100%;max-width:300px;margin:0 auto;}
+.fig img.sq{width:100%;max-width:334px;margin:0 auto;}
+.fig figcaption{
+  margin-top:6px;text-align:center;
+  font-size:11.5px;font-weight:700;letter-spacing:-0.1px;color:#8A7F73;line-height:1.45;
+}
+.src{
+  margin:12px 0 0;
+  font-size:11.5px;font-weight:600;letter-spacing:-0.1px;line-height:1.5;color:var(--ink4);
+}
+
+/* footer */
+.foot{
+  margin-top:14px;text-align:center;
+  font-size:11.5px;font-weight:700;letter-spacing:-0.1px;line-height:1.5;color:#B0A294;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .body,.arrow,.item,.chip,#toggleAll{transition:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">2027.01.01 기준 · 확인된 공지</div>
+    <h1><span aria-hidden="true">📅</span> 27.01 급한 순<br><span class="hl">교육·입시 알림판</span></h1>
+    <p class="lead">제목을 누르면 <b>핵심 요약 · 주의사항 · 마감표</b>가 펼쳐져요</p>
+  </header>
+
+  <div class="bar">
+    <div class="chips" role="group" aria-label="분류 필터">
+      <button class="chip on" type="button" data-f="all" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-f="urgent" aria-pressed="false">🚨 이번 주 마감</button>
+      <button class="chip" type="button" data-f="policy" aria-pressed="false">📌 입시·제도</button>
+    </div>
+    <div class="meta">
+      <span id="count" aria-live="polite">8건 · 마감 급한 순</span>
+      <button id="toggleAll" type="button" aria-pressed="false">모두 펼치기</button>
+    </div>
+  </div>
+
+  <main id="list">
+
+    <!-- 1. 동국대 -->
+    <article class="item" data-cat="urgent">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b1">
+        <span class="badge red">🚨 D-3</span>
+        <span class="title">동국대 고교생 전공체험</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b1"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k"><b>1/4(월) 17:00</b> 신청 마감 · <b>1/14(목)</b> 12:30~17:30 개최</div>
+          <div class="k">9개 전공 · 약 <b>180명</b> (전공당 약 20명)</div>
+          <div class="k">선착순 아님 — <b>신청동기 150자</b> 평가</div>
+          <div class="k"><b>1순위</b> 우선 선발 · 2순위는 남은 인원 고려 배정</div>
+          <div class="k">선발 발표 <b>1/5(화) 16:00</b> 이후</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>희망 전공 1·2순위 선택 + 신청동기 150자 이내</li>
+            <li>신청 시 개인정보 수집·이용과 행사 사진 촬영에 동의해야 함</li>
+            <li>선착순이 아니므로 마감 전 신청동기를 다듬어 제출</li>
+            <li>대상 전국 고교생 · 장소 동국대 서울캠퍼스(본관 3층 남산홀 등록)</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 날짜·마감표</div>
+          <dl>
+            <div class="row"><dt>1/4(월) 17:00</dt><dd>신청 마감</dd></div>
+            <div class="row"><dt>1/5(화) 16:00</dt><dd>선발 발표 (입학처 홈페이지 + 문자)</dd></div>
+            <div class="row"><dt>1/14(목) 12:30</dt><dd>등록 시작 (서울캠퍼스 본관 3층 남산홀)</dd></div>
+            <div class="row"><dt>1/14(목) 17:30</dt><dd>행사 종료</dd></div>
+          </dl>
+        </div>
+        <figure class="fig">
+          <img class="v45" src="./images/card_dongguk_4x5.png" alt="동국대 고교생 전공체험 Dream Major 카드" width="1080" height="1350">
+          <figcaption>동국대 고교생 전공체험 카드 (4:5)</figcaption>
+        </figure>
+        <p class="src">자료: 동국대 입학처 공지</p>
+      </div></div></div>
+    </article>
+
+    <!-- 2. 2027 정시 진학사 -->
+    <article class="item" data-cat="urgent">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b2">
+        <span class="badge red">🚨 D-5</span>
+        <span class="title">정시 진학사 최종 업데이트</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b2"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k"><b>1/6(수) 오전</b> 진학사 칸수 마지막 업데이트</div>
+          <div class="k">실시간 통계 <b>1/7(목) 18:00</b>까지 (합격예측 상품 사용 마감)</div>
+          <div class="k"><b>내 앞 인원 = 내 등수 − 1</b> (실제지원자 통계로 두 시점 비교)</div>
+          <div class="k">5칸 평균 최종 합격률 <b>77.1%</b> (2024~2026 전체 대학)</div>
+          <div class="k">연세대 <b>1/6 17:00</b> · 서울대 <b>1/6 18:00</b> · 건국대 <b>1/7 17:00</b> · 성균관대 <b>1/7 18:00</b></div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li><b>결제 완료 = 접수 완료</b> · 결제 뒤 연세대 서울·서울대 모두 취소·지원사항 변경 불가</li>
+            <li>진학사 권장: 마감 1~2시간 전까지 결제 완료</li>
+            <li>마감 3시간 전 마지막 경쟁률 갱신 · 최종 경쟁률은 다음 날 오전 9시 이후 공개</li>
+            <li>실제지원자 통계는 회원이 표시한 지원 의사만 모은 자료 · 모의지원과 실제 원서접수는 별개</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 날짜·마감표</div>
+          <dl>
+            <div class="row"><dt>1/6(수) 오전</dt><dd>진학사 칸수 마지막 업데이트</dd></div>
+            <div class="row"><dt>1/6(수) 17:00</dt><dd>연세대 서울 마감</dd></div>
+            <div class="row"><dt>1/6(수) 18:00</dt><dd>서울대 마감</dd></div>
+            <div class="row"><dt>1/7(목) 17:00</dt><dd>건국대 서울 마감</dd></div>
+            <div class="row"><dt>1/7(목) 18:00</dt><dd>성균관대 마감 · 진학사 합격예측 상품 사용 마감</dd></div>
+          </dl>
+        </div>
+        <figure class="fig">
+          <img class="v45" src="./images/card_jungsi_4x5.png" alt="2027 정시 진학사 최종 업데이트 카드" width="1080" height="1350">
+          <figcaption>2027 정시 · 진학사 최종 업데이트 카드 (4:5)</figcaption>
+        </figure>
+        <p class="src">자료: 진학사 정시 합격예측 이용가이드·고객센터 FAQ, 교육을 비추다(2027.1.1.)</p>
+      </div></div></div>
+    </article>
+
+    <!-- 3. 국가장학금 -->
+    <article class="item" data-cat="urgent">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b3">
+        <span class="badge red">🚨 D-6</span>
+        <span class="title">국가장학금 1차 마감</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b3"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k"><b>1/7(목) 18:00</b> 2027-1 국가장학금 1차 마감</div>
+          <div class="k">고3·재수생도 합격 전 <b>학교미등록</b>으로 신청 가능</div>
+          <div class="k">지원구간 <b>10 → 5구간</b>(가~마) 개편</div>
+          <div class="k">1유형 연간: 가 <b>600</b> · 나 <b>440</b> · 다 <b>360</b> · 라 <b>100</b>만 원</div>
+          <div class="k">비수도권 국립대 <b>29개교</b> 신입생 소득 무관 전액</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>가구원 동의·서류 제출은 <b>1/14(목) 18:00</b>까지</li>
+            <li>국립대 전액은 추가지원금 선택약정 동의 필수 · 미동의 시 기본지원금만</li>
+            <li>약정 후 자퇴·제적하면 추가지원금 반환 · 미반환자는 2027-1부터 대출 제한</li>
+            <li>재학생은 1차가 원칙 · 2차(2/2~3/16)는 재학 중 2회까지 자동 구제(복학생·초과학기 제외)</li>
+            <li>의·약대 등 의약·수의 계열 5개 학과는 국립대 전액 지원 제외</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 날짜·마감표</div>
+          <dl>
+            <div class="row"><dt>1/7(목) 18:00</dt><dd>1차 신청 마감</dd></div>
+            <div class="row"><dt>1/14(목) 18:00</dt><dd>가구원 동의·서류 제출 마감</dd></div>
+            <div class="row"><dt>2/2~3/16</dt><dd>재학생 2차 신청</dd></div>
+          </dl>
+        </div>
+        <figure class="fig">
+          <img class="v45" src="./images/card_scholarship_4x5.png" alt="2027-1 국가장학금 1차 신청 마감 카드" width="1080" height="1350">
+          <figcaption>2027-1 국가장학금 카드 (4:5)</figcaption>
+        </figure>
+        <p class="src">자료: 한국장학재단·교육부 안내(2026.12)</p>
+      </div></div></div>
+    </article>
+
+    <!-- 4. 중앙대 전공캠프 -->
+    <article class="item" data-cat="urgent">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b4">
+        <span class="badge red">🚨 접수중</span>
+        <span class="title">중앙대 의학·공학 캠프</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b4"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k">전국 고1·2 <b>300명</b> 선착순</div>
+          <div class="k"><b>추가 접수 중</b> (1/1 10:05 입학처 공지 확인)</div>
+          <div class="k"><b>1/26(화) 13:00~17:00</b> · 서울캠퍼스 310관 지하 5층 B501호</div>
+          <div class="k">교수 3인 릴레이 강연 (교시당 60분 · 강의 + 질의응답)</div>
+          <div class="k">세 강좌 모두 이수해야 이수증 배부 (2월 중)</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>한 강좌만 골라 들을 수 없음 — 세 강좌 모두 수강</li>
+            <li>주차 미지원 · 대중교통 이용</li>
+            <li>선착순 300명이라 조기 마감 가능 — 신청 전 입학처 잔여 인원 확인</li>
+            <li>문의: 중앙대 입학처</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 날짜·마감표</div>
+          <dl>
+            <div class="row"><dt>12/30(수) 15:00</dt><dd>온라인 접수 시작 (구글 설문지)</dd></div>
+            <div class="row"><dt>지금</dt><dd>추가 접수 중</dd></div>
+            <div class="row"><dt>1/26(화) 13:00</dt><dd>캠프 시작</dd></div>
+            <div class="row"><dt>1/26(화) 17:00</dt><dd>종료</dd></div>
+          </dl>
+        </div>
+        <figure class="fig">
+          <img class="v45" src="./images/card_cau_camp_4x5.png" alt="중앙대 의학·공학 전공캠프 1/26 카드" width="1080" height="1350">
+          <figcaption>※ 12/30 제작 카드 · 1/1 10:05 확인 결과 추가 접수 중</figcaption>
+        </figure>
+        <p class="src">자료: 중앙대 입학처 공지(2026.12.30) · 2027.1.1. 10:05 재확인</p>
+      </div></div></div>
+    </article>
+
+    <!-- 5. 의대 정시 면접 -->
+    <article class="item" data-cat="policy">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b5">
+        <span class="badge orange">📌 1/16·23</span>
+        <span class="title">2027 의대 정시 면접</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b5"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k"><b>모바일 신분증 불인정</b> → 실물 신분증 필수</div>
+          <div class="k">재발급 <b>14일</b>(토·공휴일 제외) · 발급신청 확인서 <b>30일</b></div>
+          <div class="k">성균관대 <b>1/16(토)</b> 자연과학캠퍼스 · 장소 <b>1/8(금)</b> 발표</div>
+          <div class="k">아주대 <b>1/23(토)</b> · 2026학년도 율곡관→송재관 변경</div>
+          <div class="k">서울대 2단계 전형료 <b>15,000원</b> · <b>1/16 10시~1/18 16시</b></div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>전자기기 소지·사용: 고려대·가톨릭대는 소지만으로 부정행위 처리 · 한림대는 대기실 일괄 회수</li>
+            <li>스마트안경·반지형 기기 금지 · 전파탐지 검사 (서울대·한림대)</li>
+            <li>연세대 교복 금지 · 질문과 무관한 자기소개·지원 동기 발언 시 불합격 처리 가능</li>
+            <li>한림대 교외대회 수상실적 언급 시 0점 불합격</li>
+            <li>서울대 2단계 전형료 미납 시 응시 불가 · 현장 납부 불가</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 날짜·마감표</div>
+          <dl>
+            <div class="row"><dt>1/8(금)</dt><dd>성균관대 면접 장소 발표 (변경 불가)</dd></div>
+            <div class="row"><dt>1/16(토)</dt><dd>성균관대 자연과학캠퍼스 면접</dd></div>
+            <div class="row"><dt>1/16(토)~1/18(월)</dt><dd>서울대 2단계 전형료 15,000원 (1/16 10:00~1/18 16:00)</dd></div>
+            <div class="row"><dt>1/23(토)</dt><dd>아주대 면접 · 서울대 면접</dd></div>
+          </dl>
+        </div>
+        <figure class="fig">
+          <img class="v45" src="./images/card_medinterview_4x5.png" alt="2027 의대 정시 면접 필수 체크 카드" width="1080" height="1350">
+          <figcaption>2027 의대 정시 면접 필수 체크 카드 (4:5)</figcaption>
+        </figure>
+        <p class="src">자료: 11개 대학 2027 정시모집요강(2026.12.28 기준), 행정안전부·정부24</p>
+      </div></div></div>
+    </article>
+
+    <!-- 6. 2028 수능 공식 안내서 -->
+    <article class="item" data-cat="policy">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b6">
+        <span class="badge orange">📌 속보</span>
+        <span class="title">2028 수능 공식 안내서</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b6"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k">선택과목 <b>완전 폐지</b> (제2외국어·한문 제외)</div>
+          <div class="k">통합사회·통합과학 각 <b>25문항·40분</b> · 분리 산출</div>
+          <div class="k">4교시 종료 <b>17:10</b> · 전체 종료 <b>18:05</b></div>
+          <div class="k"><b>8월 모의평가</b> 신설</div>
+          <div class="k">본 수능 <b>2027-11-18(목)</b> · 성적 통지 <b>12/10(금)</b></div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>현 고2부터 첫 적용 · 현 고1의 2029 수능부터 초등까지 이어짐</li>
+            <li>통합사회(1·2)와 통합과학(1·2) 두 과목 모두 필수</li>
+            <li>수학은 대수·미적분Ⅰ·확률과 통계 · 공통수학1·2 간접 출제</li>
+            <li>EBS 연계율 50% · 9등급제·표준점수 체계 유지</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 2027년 일정표</div>
+          <dl>
+            <div class="row"><dt>3월</dt><dd>시행기본계획</dd></div>
+            <div class="row"><dt>6월</dt><dd>모의평가</dd></div>
+            <div class="row"><dt>7월</dt><dd>시행세부계획</dd></div>
+            <div class="row"><dt>8월</dt><dd>응시원서 접수 + <b>8월 모의평가 신설</b></dd></div>
+            <div class="row"><dt>11/18(목)</dt><dd>본 수능</dd></div>
+            <div class="row"><dt>12/10(금)</dt><dd>성적 통지</dd></div>
+          </dl>
+        </div>
+        <figure class="fig">
+          <img class="sq" src="./images/card_csat2028_subjects_1x1.png" alt="2028 수능 과목표 — 국어·수학·영어·한국사·탐구 핵심 요약" width="1080" height="1080">
+          <figcaption>2028 수능 과목표 (1:1)</figcaption>
+        </figure>
+        <figure class="fig">
+          <img class="sq" src="./images/card_csat2028_timetable_1x1.png" alt="2028 수능 시험 시간표와 2027 일정" width="1080" height="1080">
+          <figcaption>시험 시간표 · 2027 일정 (1:1)</figcaption>
+        </figure>
+        <p class="src">자료: 한국교육과정평가원 2028학년도 대수능 공식 안내서(2026.12.31.)</p>
+      </div></div></div>
+    </article>
+
+    <!-- 7. 학교 스마트폰 사용 제한 -->
+    <article class="item" data-cat="policy">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b7">
+        <span class="badge orange">📌 법 개정</span>
+        <span class="title">학교 스마트폰 사용 제한</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b7"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k">초·중등교육법 <b>제20조의5</b> 신설</div>
+          <div class="k">수업 중 스마트폰·스마트기기 사용 원칙 금지</div>
+          <div class="k">예외: 교육 목적 · 긴급 상황 · 장애·특수교육 · 학교장·교원 허용</div>
+          <div class="k">집에서는 <b>엇갈린 부모 기준</b>이 갈등의 원인</div>
+          <div class="k">부모 합의 → 기록 → 스스로 조절 → 가족 약속</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>아빠는 허용, 엄마는 통제라면 아이는 규칙을 말하는 쪽 부모만 공격</li>
+            <li>빼앗기보다 관찰 → 스스로 조절 → 가족 공동 약속 순서</li>
+            <li>부모도 함께 지켜야 약속이 설득력을 얻음</li>
+            <li>휴대전화를 대신할 활동(보드게임·요리·청소년센터 등)도 함께 찾기</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🏠 집에서의 4단계 약속표</div>
+          <dl>
+            <div class="row"><dt>1단계</dt><dd>부부가 먼저 한 목소리로 합의 (아이 없는 자리에서 충분히)</dd></div>
+            <div class="row"><dt>2단계</dt><dd>무엇을 언제 얼마나 쓰는지 함께 기록</dd></div>
+            <div class="row"><dt>3단계</dt><dd>아이가 스스로 조절 (타이머 앱 직접 설정)</dd></div>
+            <div class="row"><dt>4단계</dt><dd>가족 공동 약속 (하루 총사용 시간 · 잠들기 1시간 전 종료 · 거실에서 모아 충전)</dd></div>
+          </dl>
+        </div>
+        <figure class="fig">
+          <img class="v45" src="./images/card_smartphone_4x5.png" alt="수업 중 스마트폰 원칙 금지 · 가정 약속 카드" width="1080" height="1350">
+          <figcaption>수업 중 스마트폰 원칙 금지 카드 (4:5)</figcaption>
+        </figure>
+        <p class="src">자료: 초·중등교육법 제20조의5, 경기도교육청 「2025 학부모상담 사례집」</p>
+      </div></div></div>
+    </article>
+
+    <!-- 8. 홍익대 AI대학 공청회 -->
+    <article class="item" data-cat="policy">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b8">
+        <span class="badge orange">📌 1/4</span>
+        <span class="title">홍익대 AI대학 공청회</span>
+        <span class="arrow" aria-hidden="true">▽</span>
+      </button>
+      <div class="body" id="b8"><div class="inner"><div class="pad">
+        <div class="sum">
+          <div class="k"><b>2027.3.1.</b> AI대학 출범 추진 (아직 확정 전)</div>
+          <div class="k"><b>1/4(월) 15:00</b> 줌 공청회</div>
+          <div class="k">대상: 컴퓨터공학과 · 산업·데이터공학과</div>
+          <div class="k">2027학년도는 공과대학 모집 후 입학 뒤 선택</div>
+          <div class="k"><b>2028학년도</b>부터 AI대학 소속 모집 전환 추진</div>
+        </div>
+        <div class="warn">
+          <div class="warn-h">⚠️ 주의할 점</div>
+          <ul>
+            <li>별도 신청 없으면 공과대학 유지 · 한 번 AI대학 확정하면 되돌릴 수 없음</li>
+            <li>전과 아님 — 학과는 그대로, 단과대학만 고르는 것</li>
+            <li>학위·교육과정·등록금 그대로 (공학사 · 추가 학점 없음 · ABEEK 재인증 없음)</li>
+            <li>공청회 의견 1/6(수) 18:00까지 · 학칙 개정안 1주일 이상 공고 → 교내 심의·이사회 의결</li>
+            <li>2028 모집 전환은 2027.5.말까지 한국대학교육협의회 승인 필요</li>
+          </ul>
+        </div>
+        <div class="tbl">
+          <div class="tbl-h">🗓 날짜·마감표</div>
+          <dl>
+            <div class="row"><dt>1/4(월) 10:00</dt><dd>2027 정시 원서접수 시작</dd></div>
+            <div class="row"><dt>1/4(월) 15:00</dt><dd>줌 공청회</dd></div>
+            <div class="row"><dt>1/6(수) 18:00</dt><dd>공청회 의견 온라인 접수 마감</dd></div>
+            <div class="row"><dt>1/7(목) 18:00</dt><dd>원서접수 마감</dd></div>
+          </dl>
+        </div>
+        <figure class="fig">
+          <img class="v45" src="./images/card_hongik_4x5.png" alt="홍익대 AI대학 출범 추진 · 1/4 공청회 카드" width="1080" height="1350">
+          <figcaption>홍익대 AI대학 출범 추진 카드 (4:5)</figcaption>
+        </figure>
+        <p class="src">자료: 홍익대 공청회 발표자료(2026.12.30)</p>
+      </div></div></div>
+    </article>
+
+  </main>
+
+  <footer class="foot">📅 2027.01.01 기준 · 확인된 공지만 정리했어요</footer>
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var countEl = document.getElementById('count');
+  var toggleAll = document.getElementById('toggleAll');
+  var current = 'all';
+
+  function setOpen(item, open){
+    item.classList.toggle('open', open);
+    var head = item.querySelector('.head');
+    if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function isOpen(item){ return item.classList.contains('open'); }
+  function visibleItems(){
+    return items.filter(function(it){ return !it.hidden; });
+  }
+  function syncToggle(){
+    var vis = visibleItems();
+    var allOpen = vis.length > 0 && vis.every(isOpen);
+    toggleAll.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+    toggleAll.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+  }
+  function applyFilter(f){
+    current = f;
+    chips.forEach(function(c){
+      var on = c.dataset.f === f;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    items.forEach(function(it){
+      var show = (f === 'all') || (it.dataset.cat === f);
+      it.hidden = !show;
+      if (!show) setOpen(it, false);
+    });
+    var n = visibleItems().length;
+    var label = f === 'urgent' ? '이번 주 마감' : (f === 'policy' ? '입시·제도' : '마감 급한 순');
+    countEl.textContent = n + '건 · ' + label;
+    syncToggle();
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      if (c.dataset.f === current) return;
+      applyFilter(c.dataset.f);
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+
+  items.forEach(function(it){
+    var head = it.querySelector('.head');
+    head.addEventListener('click', function(){
+      setOpen(it, !isOpen(it));
+      syncToggle();
+    });
+  });
+
+  toggleAll.addEventListener('click', function(){
+    var vis = visibleItems();
+    var allOpen = vis.length > 0 && vis.every(isOpen);
+    vis.forEach(function(it){ setOpen(it, !allOpen); });
+    syncToggle();
+  });
+
+  applyFilter('all');
+})();
+</script>
+</body>
+</html>
