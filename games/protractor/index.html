@@ -1,0 +1,2152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8EE">
+<meta name="description" content="가입 없는 무료 각도기 마스터 게임. 초4-1 2단원 각도 — 예각·직각·둔각 가리기, 각도기 안쪽·바깥쪽 눈금 읽기, 삼각형 180°·사각형 360°로 빈 각 찾기 3단계로 각도를 익혀요.">
+<title>📐 각도기 마스터 (초4-1 2단원 · 각도)</title>
+<style>
+:root{
+  --cream:#FFF8EE;
+  --orange:#EA580C;
+  --orange-d:#C2410C;
+  --orange-text:#B23A06;
+  --orange-l:#FB923C;
+  --orange-soft:#FFEDD5;
+  --yellow:#FACC15;
+  --yellow-d:#EAB308;
+  --yellow-soft:#FEF9C3;
+  --ink:#3B1D0A;
+  --ink2:#7C4A21;
+  --ink3:#9A5B2A;
+  --green:#16A34A;
+  --green-d:#15803D;
+  --red:#DC2626;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{height:100%;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;padding:0;min-height:100%;
+  background-color:var(--cream);
+  background-image:radial-gradient(#FFE3C4 1.3px, transparent 1.4px);
+  background-size:20px 20px;
+  color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-weight:600;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  word-break:keep-all;
+}
+button{
+  font-family:inherit;color:inherit;cursor:pointer;border:none;background:none;
+  padding:0;margin:0;-webkit-appearance:none;appearance:none;touch-action:manipulation;
+}
+button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.app{width:100%;max-width:430px;margin:0 auto;position:relative;}
+.screen{
+  display:none;flex-direction:column;
+  min-height:100vh;min-height:100dvh;
+  padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));
+}
+.screen.active{display:flex;}
+
+/* ---------- shared top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;}
+.brand{
+  display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;
+  background:var(--orange-soft);color:var(--orange-text);
+  font-size:13.5px;font-weight:800;letter-spacing:-0.2px;white-space:nowrap;
+}
+.icon-btn{
+  flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:#fff;
+  border:2.5px solid #FDE0C2;box-shadow:0 2px 0 #FDE0C2;color:var(--orange-text);
+  display:flex;align-items:center;justify-content:center;transition:transform .07s, box-shadow .07s;
+}
+.icon-btn:active{transform:translateY(2px);box-shadow:none;}
+.mute-btn .xline{display:none;}
+.mute-btn[aria-pressed="true"] .wave1,
+.mute-btn[aria-pressed="true"] .wave2{display:none;}
+.mute-btn[aria-pressed="true"] .xline{display:block;}
+
+/* ---------- start screen ---------- */
+.hero{margin-top:12px;text-align:center;}
+.hero-icon{font-size:60px;line-height:1;margin-bottom:2px;filter:drop-shadow(0 4px 0 rgba(234,88,12,.14));}
+.hero-title{
+  margin:0;font-size:48px;line-height:1.06;font-weight:900;letter-spacing:-2.4px;color:var(--ink);
+}
+.hero-title .hl{
+  background:linear-gradient(180deg,transparent 62%,var(--yellow) 62%,var(--yellow) 90%,transparent 90%);
+  padding:0 4px;
+}
+.hero-sub{margin:8px 0 0;font-size:15px;font-weight:800;color:var(--ink2);letter-spacing:-0.3px;}
+.stages{margin-top:16px;display:flex;flex-direction:column;gap:10px;}
+.stage-card{
+  display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:20px;
+  background:#fff;border:3px solid #FDE0C2;box-shadow:0 3px 0 #FDE0C2;text-align:left;
+  transition:transform .08s, border-color .12s, background .12s, box-shadow .12s;
+}
+.stage-card:active{transform:translateY(2px);}
+.stage-card.selected{border-color:var(--orange);background:#FFF4E6;box-shadow:0 3px 0 #FDBA74;}
+.stage-num{
+  flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:var(--orange-soft);
+  color:var(--orange-text);font-size:21px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+.stage-card.selected .stage-num{background:linear-gradient(180deg,var(--orange-l),var(--orange));color:#fff;box-shadow:0 2px 0 var(--orange-d);}
+.stage-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.stage-name{font-size:18px;font-weight:900;letter-spacing:-0.5px;color:var(--ink);line-height:1.25;}
+.stage-desc{font-size:13px;font-weight:700;color:var(--ink3);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stage-best{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--orange);white-space:nowrap;text-align:right;line-height:1.25;}
+.stage-best:empty{display:none;}
+.time-seg{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#FFE7CC;border-radius:20px;}
+.seg-btn{
+  height:48px;border-radius:15px;font-size:17px;font-weight:900;color:#A85308;letter-spacing:-0.3px;
+  display:flex;align-items:center;justify-content:center;transition:background .12s,color .12s,box-shadow .12s;
+}
+.seg-btn.active{background:#fff;color:var(--orange);box-shadow:0 2px 0 #F6C38E;}
+.cta{
+  margin-top:14px;width:100%;height:64px;border-radius:22px;
+  background:linear-gradient(180deg,var(--orange-l),var(--orange));color:#fff;
+  font-size:26px;font-weight:900;letter-spacing:-0.8px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 6px 0 var(--orange-d);transition:transform .07s, box-shadow .07s;
+}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--orange-d);}
+.start-foot{margin-top:auto;padding-top:12px;text-align:center;font-size:13px;font-weight:800;color:#B98A5E;letter-spacing:-0.2px;}
+
+/* ---------- game screen ---------- */
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;}
+.g-pill{
+  padding:8px 14px;border-radius:999px;background:var(--orange-soft);color:var(--orange-text);
+  font-size:14px;font-weight:900;letter-spacing:-0.3px;white-space:nowrap;
+}
+.timer{margin-top:8px;}
+.timer-row{display:flex;align-items:baseline;justify-content:space-between;}
+.timer-label{font-size:13px;font-weight:800;color:#A85308;letter-spacing:-0.2px;}
+.timer-num{font-size:20px;font-weight:900;color:var(--orange);font-variant-numeric:tabular-nums;letter-spacing:-0.5px;}
+.timer-num.low{color:var(--red);}
+.timer-num.paused{color:var(--ink3);}
+.timer-bar{margin-top:4px;height:16px;border-radius:999px;background:#FFE2C2;overflow:hidden;box-shadow:inset 0 2px 0 rgba(194,65,12,.08);}
+.timer-fill{
+  width:100%;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--yellow) 0%,var(--orange-l) 35%,var(--orange) 100%);
+  transform-origin:left center;transform:scaleX(1);will-change:transform;
+}
+.timer.practice .timer-fill{transition:transform .3s ease;}
+.timer-fill.low{background:var(--red);}
+.hud{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.chip{
+  position:relative;display:inline-flex;align-items:baseline;gap:6px;padding:7px 16px;border-radius:999px;
+  background:#fff;border:2.5px solid #FDE0C2;font-size:15px;font-weight:800;color:var(--ink2);white-space:nowrap;
+}
+.chip.score{z-index:2;}
+.chip b{font-size:23px;font-weight:900;color:var(--orange);line-height:1;font-variant-numeric:tabular-nums;}
+.chip.combo{transition:background .15s,border-color .15s,color .15s;}
+.chip.combo.hot{background:var(--yellow);border-color:var(--yellow-d);color:#713F12;}
+.chip.combo.hot b{color:#9A3412;}
+.chip.combo.pulse{animation:chipPulse .32s ease-out;}
+@keyframes chipPulse{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.pop{
+  position:absolute;left:calc(100% + 8px);top:8px;font-size:20px;font-weight:900;color:var(--orange);
+  opacity:0;pointer-events:none;white-space:nowrap;text-shadow:0 1px 0 #fff,0 0 4px #fff;
+}
+.pop.show{animation:popUp .75s ease-out forwards;}
+.pop.big{font-size:16px;color:#B45309;top:10px;}
+@keyframes popUp{0%{opacity:0;transform:translateY(8px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:0;transform:translateY(-14px) scale(1)}}
+
+.qcard{
+  position:relative;margin-top:10px;padding:10px 12px 12px;border-radius:26px;background:#fff;
+  border:3px solid #FFE1C2;box-shadow:0 5px 0 #FFE6CC;
+  display:flex;flex-direction:column;align-items:center;
+}
+.qtag{
+  padding:4px 12px;border-radius:999px;background:var(--orange-soft);color:var(--orange-text);
+  font-size:13px;font-weight:800;letter-spacing:-0.2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+.qtext{
+  margin-top:4px;width:100%;text-align:center;font-size:19px;line-height:1.24;font-weight:900;
+  letter-spacing:-0.5px;color:var(--ink);
+}
+
+/* ---------- 그림 영역 ---------- */
+.picarea{
+  margin-top:5px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;min-height:0;
+}
+.piccap{font-size:17.5px;font-weight:900;color:var(--ink2);letter-spacing:-0.3px;line-height:1.1;}
+.objsvg{display:block;height:198px;width:auto;max-width:100%;}
+.picarea.hinting .objsvg{height:106px;}
+.picarea.hinting .piccap{font-size:14.5px;margin-top:-2px;}
+#screen-game.explaining #picarea .objsvg{height:116px;}
+#screen-game.explaining #picarea .piccap{font-size:15px;margin-top:-2px;}
+.picarea.hinting .targetrow{padding:0;}
+.picarea.hinting .targetrow svg{width:58px;height:58px;flex-basis:58px;}
+.targetrow{display:flex;align-items:center;justify-content:center;gap:10px;padding:5px 0 3px;}
+.targetrow svg{width:78px;height:78px;display:block;flex:0 0 78px;}
+.targetcap{font-size:17px;font-weight:900;color:var(--orange-text);letter-spacing:-0.3px;white-space:nowrap;}
+.scenesvg{display:block;width:100%;height:auto;max-height:238px;}
+.scenesvg .shp.dim{opacity:.2;}
+.scenesvg .shp.hl{filter:drop-shadow(0 0 3px rgba(234,88,12,.45));}
+.snum text{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;}
+
+/* 2단계 모양 비교 줄 */
+.s2row{margin-top:2px;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+.s2col{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:4px 2px 5px;border-radius:16px;border:2.5px solid transparent;
+}
+.s2col svg{width:62px;height:62px;display:block;}
+.s2name{font-size:13.5px;font-weight:900;color:var(--ink2);letter-spacing:-0.4px;white-space:nowrap;line-height:1.15;}
+.s2cap{display:none;font-size:12px;font-weight:800;color:#9A3412;line-height:1.15;text-align:center;letter-spacing:-0.3px;word-break:keep-all;min-height:0;}
+.s2row.hinting .s2cap{display:block;}
+.s2col.win{background:#FFF4E6;border-color:var(--orange);}
+.s2col.win .s2name{color:var(--orange-text);}
+.s2col.win .s2cap{color:#C2410C;font-weight:900;}
+.winmark{
+  position:absolute;right:1px;top:1px;width:21px;height:21px;border-radius:50%;background:var(--green);
+  color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;
+}
+
+.fx{
+  position:absolute;left:50%;top:44%;width:120px;height:120px;margin:-60px 0 0 -60px;z-index:6;
+  display:flex;align-items:center;justify-content:center;
+  font-size:104px;font-weight:900;line-height:1;pointer-events:none;opacity:0;
+}
+.fx.ok{color:var(--green);text-shadow:0 4px 0 rgba(21,128,61,.25),0 0 0 9px rgba(255,255,255,.72);}
+.fx.no{color:var(--red);text-shadow:0 4px 0 rgba(185,28,28,.25),0 0 0 9px rgba(255,255,255,.72);}
+.fx.show{animation:fxBurst .5s ease-out forwards;}
+@keyframes fxBurst{0%{opacity:0;transform:scale(.4) rotate(-8deg)}25%{opacity:1;transform:scale(1.1) rotate(0)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+
+.hintbox{
+  margin-top:6px;width:100%;padding:8px 12px;border-radius:16px;background:var(--yellow-soft);
+  border:2.5px solid #FDE047;color:#854D0E;font-size:16px;font-weight:900;text-align:center;
+  letter-spacing:-0.2px;line-height:1.34;
+}
+.hintbox[hidden]{display:none;}
+.hintbox.good{background:#DCFCE7;border-color:#4ADE80;color:#166534;animation:hintIn .25s ease-out;}
+.hintbox.bad{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B;}
+.hintbox .hv0{display:block;font-size:13px;font-weight:800;color:#A16207;}
+.hintbox .hv1{display:block;margin-top:3px;font-size:16px;font-weight:900;color:#854D0E;}
+.hintbox .hv1 b{color:#713F12;}
+.hintbox.good .hv1,.hintbox.good .hv0{color:#166534;}
+@keyframes hintIn{0%{transform:scale(.94);opacity:.4}100%{transform:scale(1);opacity:1}}
+.chks{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:5px;}
+.chk{
+  display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;
+  font-size:12.5px;font-weight:900;letter-spacing:-0.2px;white-space:nowrap;line-height:1.25;
+}
+.chk i{font-style:normal;font-size:11.5px;margin-right:1px;}
+.chk.yes{background:#DCFCE7;border:2px solid #4ADE80;color:#166534;}
+.chk.no{background:#FEE2E2;border:2px solid #FCA5A5;color:#991B1B;}
+
+.prompt{
+  margin-top:6px;width:100%;padding:7px 10px;border-radius:14px;background:var(--orange-soft);
+  border:2.5px solid #FDBA74;color:#9A3412;font-size:14.5px;font-weight:900;text-align:center;
+  letter-spacing:-0.2px;line-height:1.3;
+}
+.prompt[hidden]{display:none;}
+.prompt b{color:#C2410C;}
+.prompt.shake{animation:shake .3s;}
+.away{
+  position:absolute;inset:-3px;border-radius:26px;z-index:30;
+  background-color:#FFF8EE;background-image:radial-gradient(#FFE3C4 1.3px, transparent 1.4px);background-size:20px 20px;
+  border:3px solid #FDBA74;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  text-align:center;padding:16px;
+}
+.away[hidden]{display:none;}
+.away.show{animation:hintIn .18s ease-out;}
+.away-emoji{font-size:56px;line-height:1;}
+.screen.away-on .options,.screen.away-on .hint-btn{visibility:hidden;}
+.away-msg{margin-top:8px;font-size:25px;font-weight:900;color:var(--ink);letter-spacing:-0.7px;}
+.away-sub{margin-top:3px;font-size:16.5px;font-weight:800;color:var(--ink2);letter-spacing:-0.2px;}
+
+.options{margin-top:9px;flex:1;display:grid;gap:10px;min-height:0;}
+.options.list3{grid-template-columns:1fr;grid-auto-rows:1fr;gap:10px;}
+.options.pick3{grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,208px);gap:8px;align-content:center;}
+.options.nums{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;}
+.opt{
+  position:relative;border-radius:22px;background:#fff;border:3.5px solid #FDBA74;box-shadow:0 5px 0 #FCD9B0;
+  display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:4px 8px;
+  transition:transform .07s, box-shadow .07s, background .1s, border-color .1s, color .1s;
+}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 #FCD9B0;background:#FFF4E6;}
+.options.locked .opt{pointer-events:none;}
+.opt.correct{background:var(--green);border-color:var(--green-d);color:#fff;box-shadow:0 5px 0 #166534;}
+.opt.correct::after{content:'✓';position:absolute;right:9px;top:5px;font-size:20px;color:#fff;}
+.opt.wrong{background:var(--red);border-color:#B91C1C;color:#fff;box-shadow:0 5px 0 #991B1B;animation:shake .3s;}
+.opt.wrong::after{content:'✕';position:absolute;right:9px;top:5px;font-size:18px;color:#fff;}
+.opt.reveal{background:#DCFCE7;border-color:var(--green);color:#166534;box-shadow:0 5px 0 #86EFAC;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opt .obadge{position:absolute;left:9px;top:6px;font-size:15px;font-weight:900;color:var(--orange-text);}
+.opt.correct .obadge,.opt.wrong .obadge{color:#fff;}
+
+.opt.word3{justify-content:flex-start;gap:10px;padding:6px 12px;}
+.opt.word3 .wicon{flex:0 0 54px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;}
+.opt.word3 .wicon svg{width:54px;height:54px;display:block;}
+.opt.word3 .wtxt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;}
+.opt.word3 .wmain{font-size:27px;font-weight:900;letter-spacing:-0.8px;line-height:1.1;color:inherit;white-space:nowrap;}
+.opt.word3 .wsub{font-size:12.5px;font-weight:800;color:#B45309;letter-spacing:-0.3px;line-height:1.15;white-space:nowrap;}
+.opt.correct .wsub,.opt.wrong .wsub,.opt.reveal .wsub{color:inherit;opacity:.94;}
+
+.opt.picopt{flex-direction:column;gap:2px;padding:6px 4px 7px;justify-content:center;}
+.opt.picopt .picon{display:flex;align-items:center;justify-content:center;width:100%;height:120px;}
+.opt.picopt .picon svg{height:120px;width:auto;max-width:100%;}
+.opt.picopt .picname{font-size:15.5px;font-weight:900;letter-spacing:-0.3px;color:var(--ink);line-height:1.1;white-space:nowrap;}
+.opt.picopt.correct .picname,.opt.picopt.wrong .picname{color:#fff;}
+
+.opt.numopt .otxt{font-size:46px;font-weight:900;letter-spacing:-1px;color:inherit;line-height:1;font-variant-numeric:tabular-nums;}
+
+.hint-btn{
+  margin-top:11px;width:100%;height:52px;border-radius:18px;border:3px solid #FCD34D;background:#FEF3C7;
+  color:#92400E;font-size:17px;font-weight:900;letter-spacing:-0.3px;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:background .12s, transform .07s;
+}
+.hint-btn:active{transform:translateY(2px);}
+.hint-btn.on{background:var(--yellow);border-color:var(--yellow-d);color:#713F12;}
+
+/* ---------- result screen ---------- */
+.result-body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6px;flex:1;}
+.r-sub{font-size:14.5px;font-weight:800;color:var(--ink3);letter-spacing:-0.2px;text-align:center;}
+.badge{
+  margin-top:10px;padding:12px 26px;border-radius:999px;font-size:30px;font-weight:900;letter-spacing:-0.8px;
+  border:4px solid var(--yellow-d);background:linear-gradient(180deg,#FDE047,var(--yellow));
+  color:#713F12;box-shadow:0 5px 0 #CA8A04;white-space:nowrap;
+}
+.badge.tier-4{background:linear-gradient(180deg,var(--orange-l),var(--orange));border-color:var(--orange-d);color:#fff;box-shadow:0 5px 0 #9A3412;}
+.badge.tier-2{background:var(--orange-soft);border-color:var(--orange-l);color:var(--orange-text);box-shadow:0 5px 0 #FDBA74;}
+.badge.tier-1{background:#fff;border-color:#FDBA74;color:#9A3412;box-shadow:0 4px 0 #FDE0C2;}
+.badge.tier-0{background:#fff;border-color:#FDE0C2;color:var(--ink2);box-shadow:0 4px 0 #FDE0C2;}
+.r-msg{margin-top:10px;font-size:15.5px;font-weight:800;color:var(--ink2);text-align:center;letter-spacing:-0.2px;}
+.score-label{margin-top:12px;font-size:14px;font-weight:800;color:#A85308;}
+.score-big{
+  display:flex;align-items:baseline;justify-content:center;gap:4px;
+  font-size:104px;line-height:1;font-weight:900;color:var(--orange);letter-spacing:-5px;font-variant-numeric:tabular-nums;
+}
+.score-big .unit{font-size:34px;font-weight:900;color:var(--ink);letter-spacing:-1px;margin-left:4px;}
+.stats{margin-top:10px;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.stat{
+  background:#fff;border:3px solid #FFE1C2;border-radius:18px;padding:9px 4px 8px;
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.stat b{font-size:24px;font-weight:900;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-0.5px;}
+.stat span{font-size:12.5px;font-weight:800;color:var(--ink3);}
+.r-bonus{margin-top:8px;font-size:14px;font-weight:800;color:#A16207;letter-spacing:-0.2px;text-align:center;}
+.stamp{
+  margin-top:9px;width:100%;border-radius:18px;padding:9px 11px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+  border:3px solid var(--green);background:#F0FDF4;box-shadow:0 3px 0 #86EFAC;
+}
+.stamp[hidden]{display:none;}
+.stamp-left{min-width:0;display:flex;flex-direction:column;gap:1px;}
+.stamp-title{font-size:12.5px;font-weight:900;color:var(--green-d);letter-spacing:-0.2px;white-space:nowrap;}
+.stamp-line{font-size:15.5px;font-weight:900;color:#14532D;letter-spacing:-0.3px;white-space:nowrap;}
+.stamp-date{font-size:12.5px;font-weight:800;color:#15803D;font-variant-numeric:tabular-nums;letter-spacing:0;}
+.stamp-code{
+  flex:0 0 auto;padding:5px 10px;border-radius:12px;border:2.5px dashed var(--green-d);
+  background:#fff;color:var(--green-d);font-size:25px;font-weight:900;letter-spacing:0.5px;
+  transform:rotate(-3deg);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.stamp.fail{display:block;border:3px dashed #FDBA74;background:#FFF8EE;box-shadow:none;text-align:center;}
+.stamp-fail-msg{font-size:15.5px;font-weight:900;color:#B23A06;letter-spacing:-0.3px;line-height:1.35;}
+.stamp-sub{margin-top:3px;font-size:12.5px;font-weight:800;color:var(--ink3);letter-spacing:-0.2px;}
+.share-text{
+  margin-top:8px;width:100%;padding:9px 12px;border-radius:14px;background:#FFF8EE;
+  border:2px dashed #FDBA74;font-size:14.5px;font-weight:800;color:var(--ink2);text-align:center;
+  letter-spacing:-0.2px;user-select:all;-webkit-user-select:all;
+}
+.share-btn{
+  margin-top:9px;width:100%;height:54px;border-radius:18px;background:var(--yellow);
+  border:3px solid var(--yellow-d);box-shadow:0 4px 0 #CA8A04;color:#713F12;
+  font-size:19px;font-weight:900;letter-spacing:-0.4px;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .07s, box-shadow .07s;
+}
+.share-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #CA8A04;}
+.share-btn.copied{background:#DCFCE7;border-color:var(--green);color:#166534;box-shadow:0 4px 0 #86EFAC;}
+.result-body .cta{margin-top:10px;height:60px;font-size:24px;}
+.ghost-btn{
+  margin-top:9px;width:100%;height:46px;border-radius:16px;border:2.5px solid #FDBA74;background:#fff;
+  color:var(--orange-text);font-size:16px;font-weight:900;letter-spacing:-0.3px;transition:transform .07s;
+}
+.ghost-btn:active{transform:translateY(2px);}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:800;
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;white-space:nowrap;max-width:92vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+@media (max-width:370px){
+  .hero-title{font-size:43px;letter-spacing:-2px;}
+  .stage-name{font-size:17px;}
+  .stage-desc{font-size:12.5px;}
+  .opt.word3 .wmain{font-size:24px;}
+  .options.pick3{gap:6px;}
+  .opt.picopt .picon,.opt.picopt .picon svg{height:110px;}
+  .options.list3{gap:8px;}
+}
+@media (max-height:740px){
+  .screen{padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));}
+  .hero{margin-top:6px;}
+  .hero-icon{font-size:48px;}
+  .hero-title{font-size:42px;}
+  .hero-sub{font-size:14px;margin-top:5px;}
+  .stages{margin-top:10px;gap:8px;}
+  .stage-card{padding:9px 12px;}
+  .stage-name{font-size:17px;}
+  .time-seg{margin-top:10px;}
+  .seg-btn{height:44px;font-size:16px;}
+  .cta{height:56px;font-size:23px;margin-top:10px;}
+  .timer{margin-top:5px;}
+  .timer-bar{height:13px;}
+  .timer-num{font-size:18px;}
+  .hud{margin-top:7px;}
+  .chip{padding:5px 14px;font-size:14px;}
+  .chip b{font-size:20px;}
+  .qcard{margin-top:8px;padding:8px 10px 10px;}
+  .qtag{padding:3px 10px;font-size:12px;}
+  .qtext{margin-top:3px;font-size:17px;}
+  .objsvg{height:170px;}
+  #screen-game.explaining #picarea .objsvg{height:98px;}
+  .picarea.hinting .objsvg{height:88px;}
+  .scenesvg{max-height:206px;}
+  .s2col svg{width:54px;height:54px;}
+  .s2name{font-size:12.5px;}
+  .s2cap{font-size:11.5px;}
+  .hintbox{margin-top:5px;padding:6px 10px;font-size:15px;}
+  .hintbox .hv0{font-size:12.5px;}
+  .hintbox .hv1{font-size:15px;}
+  .chk{font-size:13px;padding:2px 8px;}
+  .prompt{margin-top:5px;font-size:13px;padding:5px 8px;}
+  .options{margin-top:8px;gap:8px;}
+  .options.pick3{gap:8px;grid-template-rows:minmax(0,176px);}
+  .opt.picopt .picon,.opt.picopt .picon svg{height:112px;}
+  .opt{border-radius:18px;border-width:3px;box-shadow:0 4px 0 #FCD9B0;}
+  .opt.word3 .wicon,.opt.word3 .wicon svg{width:48px;height:48px;}
+  .opt.word3 .wicon{flex-basis:48px;}
+  .opt.word3 .wmain{font-size:24px;}
+  .opt.numopt .otxt{font-size:40px;}
+  .hint-btn{margin-top:8px;height:46px;font-size:16px;}
+  .score-big{font-size:86px;}
+  .badge{font-size:26px;padding:10px 22px;}
+  .away-msg{font-size:22px;}
+  .away-sub{font-size:15px;}
+  .stamp{padding:7px 9px;margin-top:7px;}
+  .stamp-line{font-size:14px;}
+  .stamp-code{font-size:22px;padding:4px 8px;}
+  .share-text{font-size:13px;padding:7px 10px;margin-top:7px;}
+  .share-btn{height:48px;font-size:17px;margin-top:7px;}
+  .result-body .cta{height:54px;font-size:22px;margin-top:8px;}
+  .ghost-btn{height:42px;font-size:15px;margin-top:7px;}
+}
+@media (max-height:640px){
+  .screen{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));}
+  .hero-icon{font-size:40px;}
+  .hero-title{font-size:37px;}
+  .hero-sub{font-size:13px;}
+  .stages{margin-top:8px;gap:6px;}
+  .stage-card{padding:7px 11px;}
+  .stage-name{font-size:16px;}
+  .stage-desc{font-size:12px;}
+  .seg-btn{height:40px;font-size:15px;}
+  .cta{height:50px;font-size:21px;}
+  .qcard{padding:7px 9px 9px;}
+  .qtext{font-size:15.5px;}
+  .objsvg{height:136px;}
+  #screen-game.explaining #picarea .objsvg{height:76px;}
+  .picarea.hinting .objsvg{height:76px;}
+  .picarea.hinting .piccap{font-size:13px;}
+  .scenesvg{max-height:176px;}
+  .s2col svg{width:44px;height:44px;}
+  .s2name{font-size:11.5px;}
+  .s2cap{font-size:10.5px;}
+  .options{margin-top:5px;gap:6px;}
+  .options.pick3{gap:6px;grid-template-rows:minmax(0,136px);}
+  .opt.picopt .picon,.opt.picopt .picon svg{height:86px;}
+  .opt.picopt .picname{font-size:12.5px;}
+  .opt{border-radius:16px;}
+  .opt.word3{gap:7px;padding:4px 9px;}
+  .opt.word3 .wicon,.opt.word3 .wicon svg{width:40px;height:40px;}
+  .opt.word3 .wicon{flex-basis:40px;}
+  .opt.word3 .wmain{font-size:21px;}
+  .opt.word3 .wsub{font-size:11px;}
+  .opt.numopt .otxt{font-size:34px;}
+  .hint-btn{margin-top:5px;height:38px;font-size:15px;}
+  .hintbox{margin-top:4px;font-size:14px;padding:4px 9px;}
+  .hintbox .hv1{font-size:13.5px;}
+  .chk{font-size:12px;padding:2px 7px;}
+  .timer{margin-top:3px;}
+  .hud{margin-top:5px;}
+  .result-body{padding-top:0;}
+  .r-sub{font-size:13px;}
+  .badge{font-size:22px;padding:7px 18px;margin-top:6px;border-width:3px;}
+  .r-msg{margin-top:6px;font-size:14px;}
+  .score-label{margin-top:5px;font-size:13px;}
+  .score-big{font-size:66px;}
+  .score-big .unit{font-size:26px;}
+  .stats{margin-top:6px;gap:6px;}
+  .stat{padding:6px 3px 5px;border-width:2.5px;}
+  .stat b{font-size:20px;}
+  .stat span{font-size:11.5px;}
+  .r-bonus{margin-top:4px;font-size:13px;}
+  .stamp-code{font-size:19px;padding:3px 6px;}
+  .stamp-title{font-size:11.5px;}
+  .stamp-line{font-size:13px;}
+  .stamp-date{font-size:11.5px;}
+  .stamp-sub{font-size:11.5px;}
+  .stamp-fail-msg{font-size:14px;}
+}
+/* ───────── 📐 각도기 마스터 추가 스타일 ───────── */
+.figsvg{display:block;height:186px;width:auto;max-width:100%;flex:0 0 auto;}
+.figsvg.psvg{height:214px;}
+.figsvg.prot{height:214px;}
+.figsvg text,.sumsvg text{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;}
+.sumwrap{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:2px;}
+.sumwrap[hidden]{display:none;}
+.sumwrap{flex:0 0 auto;}
+.sumsvg{display:block;height:74px;width:44%;max-width:100%;}
+.picarea.hinting .figsvg{height:172px;}
+.picarea.hinting .figsvg.psvg{height:130px;}
+.picarea.hinting .figsvg.prot{height:176px;}
+#screen-game.explaining #picarea .figsvg{height:158px;}
+#screen-game.explaining #picarea .figsvg.psvg{height:132px;}
+#screen-game.explaining #picarea .figsvg.prot{height:180px;}
+#qcard:has(.picarea.hinting) ~ .options.list3{grid-auto-rows:minmax(0,72px);align-content:center;}
+#qcard:has(.picarea.hinting) ~ .options.nums{grid-template-rows:minmax(0,84px) minmax(0,84px);align-content:center;}
+.opt.numopt .otxt{font-size:44px;}
+.opt.word3 .wicon{flex:0 0 50px;width:50px;height:50px;}
+.opt.word3 .wicon svg{width:50px;height:50px;display:block;}
+.hintbox .hx{color:#C2410C;}
+.hintbox .ha{color:#B45309;}
+.hintbox .hb{color:#0E7490;}
+.hintbox .hc{color:#7C3AED;}
+.hintbox .hz{color:#15803D;}
+.hintbox.good .hx,.hintbox.good .ha,.hintbox.good .hb,.hintbox.good .hc{color:#166534;}
+.hintbox.good .hz{color:#14532D;}
+
+@media (max-height:740px){
+  #qcard:has(.picarea.hinting) ~ .options.nums{grid-template-rows:minmax(0,68px) minmax(0,68px);}
+  #qcard:has(.picarea.hinting) ~ .options.list3{grid-auto-rows:minmax(0,76px);}
+  .figsvg{height:160px;}
+  .figsvg.psvg{height:160px;}
+  .figsvg.prot{height:184px;}
+  .picarea.hinting .figsvg{height:112px;}
+  .picarea.hinting .figsvg.psvg{height:116px;}
+  .picarea.hinting .figsvg.prot{height:158px;}
+  .sumsvg{height:68px;}
+  #screen-game.explaining #picarea .figsvg{height:114px;}
+  #screen-game.explaining #picarea .figsvg.psvg{height:118px;}
+  #screen-game.explaining #picarea .figsvg.prot{height:162px;}
+  .opt.numopt .otxt{font-size:40px;}
+}
+@media (max-height:640px){
+  #qcard:has(.picarea.hinting) ~ .options.nums{grid-template-rows:minmax(0,56px) minmax(0,56px);}
+  #qcard:has(.picarea.hinting) ~ .options.list3{grid-auto-rows:minmax(0,58px);}
+  .figsvg{height:132px;}
+  .figsvg.psvg{height:132px;}
+  .figsvg.prot{height:156px;}
+  .picarea.hinting .figsvg{height:104px;}
+  .picarea.hinting .figsvg.psvg{height:106px;}
+  .picarea.hinting .figsvg.prot{height:138px;}
+  .sumsvg{height:58px;}
+  #screen-game.explaining #picarea .figsvg{height:106px;}
+  #screen-game.explaining #picarea .figsvg.psvg{height:108px;}
+  #screen-game.explaining #picarea .figsvg.prot{height:142px;}
+  .opt.numopt .otxt{font-size:34px;}
+  .opt.word3 .wicon{flex-basis:42px;width:42px;height:42px;}
+  .opt.word3 .wicon svg{width:42px;height:42px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══════════ 시작 화면 ══════════ -->
+  <section id="screen-start" class="screen active" aria-label="각도기 마스터 시작">
+    <header class="topbar">
+      <span class="brand">뇌가 속는 수학 · 원리 교구</span>
+      <button type="button" class="icon-btn mute-btn" aria-label="소리 끄기" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9v6h3.5L12 19V5L7.5 9H4z" fill="currentColor" stroke="none"/>
+          <path class="wave1" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path class="wave2" d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
+          <path class="xline" d="M16 9l5 6M21 9l-5 6"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="hero">
+      <div class="hero-icon" aria-hidden="true">📐</div>
+      <h1 class="hero-title"><span class="hl">각도기</span> 마스터</h1>
+      <p class="hero-sub">초4-1 2단원 · 각도 — 예각·직각·둔각부터 각도기 읽기까지</p>
+    </div>
+
+    <div class="stages" role="group" aria-label="단계 선택">
+      <button type="button" class="stage-card selected" data-stage="1" aria-pressed="true">
+        <span class="stage-num">1</span>
+        <span class="stage-body">
+          <span class="stage-name">예각·직각·둔각</span>
+          <span class="stage-desc">각을 보고 예각·직각·둔각 가려요</span>
+        </span>
+        <span class="stage-best" data-best="1"></span>
+      </button>
+      <button type="button" class="stage-card" data-stage="2" aria-pressed="false">
+        <span class="stage-num">2</span>
+        <span class="stage-body">
+          <span class="stage-name">각도기 읽기</span>
+          <span class="stage-desc">안쪽·바깥쪽 눈금 함정을 조심!</span>
+        </span>
+        <span class="stage-best" data-best="2"></span>
+      </button>
+      <button type="button" class="stage-card" data-stage="3" aria-pressed="false">
+        <span class="stage-num">3</span>
+        <span class="stage-body">
+          <span class="stage-name">각도의 합 180°·360°</span>
+          <span class="stage-desc">삼각형·사각형·일직선 빈 각 찾기</span>
+        </span>
+        <span class="stage-best" data-best="3"></span>
+      </button>
+    </div>
+
+    <div class="time-seg" role="group" aria-label="도전 방식 선택">
+      <button type="button" class="seg-btn active" data-mode="practice" aria-pressed="true">연습 5문제</button>
+      <button type="button" class="seg-btn" data-mode="time30" aria-pressed="false">30초 도전</button>
+    </div>
+
+    <button type="button" id="btn-start" class="cta">
+      도전 시작!
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="start-foot">무료 · 가입 없음 · 광고 없음</div>
+  </section>
+
+  <!-- ══════════ 게임 화면 ══════════ -->
+  <section id="screen-game" class="screen" aria-label="각도기 마스터 게임 진행">
+    <header class="game-top">
+      <button type="button" id="btn-quit" class="icon-btn" aria-label="그만하기">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="g-pill" id="g-pill">1단계 · 예각·직각·둔각</div>
+      <button type="button" class="icon-btn mute-btn" aria-label="소리 끄기" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9v6h3.5L12 19V5L7.5 9H4z" fill="currentColor" stroke="none"/>
+          <path class="wave1" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path class="wave2" d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
+          <path class="xline" d="M16 9l5 6M21 9l-5 6"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="timer" id="timer">
+      <div class="timer-row">
+        <span class="timer-label" id="timer-label">연습 문제</span>
+        <span class="timer-num" id="timer-num">1 / 5</span>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+
+    <div class="hud">
+      <div class="chip score">점수 <b id="hud-score">0</b><span class="pop" id="pop" aria-hidden="true"></span></div>
+      <div class="chip combo" id="hud-combo">콤보 <b>0</b></div>
+    </div>
+
+    <div class="qcard" id="qcard">
+      <div class="qtag" id="q-tag">각의 종류 구분</div>
+      <div class="qtext" id="q-text">이 각은 어떤 각일까요?</div>
+      <div class="picarea" id="picarea" aria-hidden="true"></div>
+      <div class="fx" id="fx" aria-hidden="true"></div>
+
+      <div class="hintbox" id="hintbox" hidden></div>
+      <div class="prompt" id="prompt" hidden>아쉬워요! 힌트를 보고 <b>정답 버튼</b>을 눌러 보세요</div>
+      <div class="away" id="away" hidden>
+        <div class="away-emoji" aria-hidden="true">👀</div>
+        <div class="away-msg">잠깐 나갔다 왔어요!</div>
+        <div class="away-sub">새 문제로 이어갑니다</div>
+      </div>
+    </div>
+
+    <div class="options list3" id="options"></div>
+
+    <button type="button" id="btn-hint" class="hint-btn" aria-pressed="false">
+      <span id="hint-label">💡 원리 힌트 보기</span>
+    </button>
+  </section>
+
+  <!-- ══════════ 결과 화면 ══════════ -->
+  <section id="screen-result" class="screen" aria-label="게임 결과">
+    <header class="topbar">
+      <span class="brand">📐 각도기 마스터 · 각도</span>
+      <button type="button" class="icon-btn mute-btn" aria-label="소리 끄기" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9v6h3.5L12 19V5L7.5 9H4z" fill="currentColor" stroke="none"/>
+          <path class="wave1" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path class="wave2" d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
+          <path class="xline" d="M16 9l5 6M21 9l-5 6"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="result-body">
+      <div class="r-sub" id="r-sub"></div>
+      <div class="badge tier-3" id="r-badge">각도 달인</div>
+      <div class="r-msg" id="r-msg"></div>
+      <div class="score-label">내 점수</div>
+      <div class="score-big"><span id="r-score">0</span><span class="unit">점</span></div>
+
+      <div class="stats">
+        <div class="stat"><b id="r-correct">0개</b><span>정답</span></div>
+        <div class="stat"><b id="r-acc">0%</b><span>정답률</span></div>
+        <div class="stat"><b id="r-combo">0연속</b><span>최고 콤보</span></div>
+      </div>
+
+      <div class="r-bonus" id="r-bonus"></div>
+      <div class="stamp" id="stamp" hidden></div>
+      <div class="share-text" id="share-text"></div>
+
+      <button type="button" id="btn-share" class="share-btn">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+        </svg>
+        <span id="share-label">공유 문구 복사</span>
+      </button>
+
+      <button type="button" id="btn-retry" class="cta">다시 도전!</button>
+      <button type="button" id="btn-home" class="ghost-btn">다른 단계 고르기</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+  var CIRCLED = ['①', '②', '③', '④'];
+
+  /* ───────── 저장 · 유틸 ───────── */
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
+  function pickWeighted(items) {
+    var total = 0, i;
+    for (i = 0; i < items.length; i++) total += items[i][1];
+    var r = Math.random() * total;
+    for (i = 0; i < items.length; i++) { r -= items[i][1]; if (r < 0) return items[i][0]; }
+    return items[items.length - 1][0];
+  }
+  function f(n) { return Math.round(n * 10) / 10; }
+  function plain(html) { return String(html).replace(/<[^>]+>/g, ''); }
+
+  /* ───────── 사운드 (Web Audio, 외부 파일 없음) ───────── */
+  var audioCtx = null;
+  var muted = store.get('ang_muted') === '1';
+  function unlockAudio() {
+    if (muted) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) {}
+  }
+  function tone(freq, at, dur, type, vol) {
+    if (muted || !audioCtx) return;
+    try {
+      var t0 = audioCtx.currentTime + at;
+      var o = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.09, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t0); o.stop(t0 + dur + 0.04);
+    } catch (e) {}
+  }
+  var sfx = {
+    tap: function () { tone(520, 0, 0.045, 'sine', 0.05); },
+    correct: function () { tone(660, 0, 0.09, 'sine', 0.09); tone(990, 0.07, 0.13, 'sine', 0.09); },
+    wrong: function () { tone(220, 0, 0.14, 'square', 0.045); tone(165, 0.1, 0.18, 'square', 0.045); },
+    bonus: function () { tone(880, 0, 0.08, 'triangle', 0.09); tone(1108, 0.07, 0.08, 'triangle', 0.09); tone(1318, 0.14, 0.14, 'triangle', 0.09); },
+    end: function () { [523, 659, 784, 1047].forEach(function (fq, i) { tone(fq, i * 0.11, 0.22, 'triangle', 0.08); }); },
+    win: function () { [523, 659, 784, 1047, 1318].forEach(function (fq, i) { tone(fq, i * 0.09, 0.2, 'triangle', 0.08); }); }
+  };
+
+  /* ───────── 각도 기하 도우미 (수학 각도: y 위쪽, 반시계 +) ───────── */
+  function pol(cx, cy, r, deg) {
+    var a = deg * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+  }
+  function ff(p) { return f(p[0]) + ' ' + f(p[1]); }
+  function wedgePath(cx, cy, r, a0, a1) {
+    var p0 = pol(cx, cy, r, a0), p1 = pol(cx, cy, r, a1);
+    var d = a1 - a0, large = Math.abs(d) > 180 ? 1 : 0, sweep = d > 0 ? 0 : 1;
+    return 'M' + f(cx) + ' ' + f(cy) + ' L' + ff(p0) + ' A ' + f(r) + ' ' + f(r) + ' 0 ' + large + ' ' + sweep + ' ' + ff(p1) + ' Z';
+  }
+  function arcPath(cx, cy, r, a0, a1) {
+    var p0 = pol(cx, cy, r, a0), p1 = pol(cx, cy, r, a1);
+    var d = a1 - a0, large = Math.abs(d) > 180 ? 1 : 0, sweep = d > 0 ? 0 : 1;
+    return 'M' + ff(p0) + ' A ' + f(r) + ' ' + f(r) + ' 0 ' + large + ' ' + sweep + ' ' + ff(p1);
+  }
+  function halo(color, w) {
+    return ' paint-order="stroke" stroke="' + (color || '#FFFFFF') + '" stroke-width="' + (w || 5) + '" stroke-linejoin="round"';
+  }
+  function svgText(x, y, txt, size, fill, extra) {
+    return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="middle" dominant-baseline="central" font-size="' + size + '" font-weight="900" fill="' + fill + '"' + (extra || halo()) + '>' + txt + '</text>';
+  }
+  function labelR(ar, wd) { return wd >= 70 ? ar * 0.8 : (wd >= 45 ? ar + 9 : ar + 21); }
+  function lineStep(wd) { return wd < 42 ? 30 : 16; }
+  function kindOf(theta) { return theta < 90 ? 'acute' : (theta === 90 ? 'right' : 'obtuse'); }
+  var KIND_NAME = { acute: '예각', right: '직각', obtuse: '둔각' };
+  var KIND_SUB = { acute: '90°보다 작아요', right: '정확히 90°', obtuse: '90°보다 커요 (180° 미만)' };
+  var KIND_COLOR = { acute: '#86EFAC', right: '#FDBA74', obtuse: '#FCA5A5' };
+
+  /* ───────── 그림 1단계 · 3단계: 각 그림 (90° 기준선 힌트) ───────── */
+  function figAngle(o) {
+    var cx = 150, cy = 118, R = 84, AR = 36;
+    var a0 = o.phi, a1 = o.phi + o.dir * o.theta, a90 = a0 + o.dir * 90;
+    var h = !!o.hint, ph = o.phase || 0;
+    var s = '<svg class="figsvg" viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="각 그림">';
+    if (!h) {
+      s += '<path d="' + wedgePath(cx, cy, AR, a0, a1) + '" fill="#FDBA74" fill-opacity="0.6"/>';
+    } else {
+      s += '<path d="' + wedgePath(cx, cy, AR, a0, a1) + '" fill="' + KIND_COLOR[o.kind] + '" fill-opacity="0.9"/>';
+      if (o.kind === 'acute') s += '<path class="gap" d="' + wedgePath(cx, cy, AR + 13, a1, a90) + '" fill="#FDE047" fill-opacity="0.5" stroke="#EAB308" stroke-width="1.6" stroke-dasharray="4 3"/>';
+      if (o.kind === 'obtuse') s += '<path class="gap" d="' + wedgePath(cx, cy, AR + 15, a90, a1) + '" fill="#F87171" fill-opacity="0.38" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    }
+    if (h) {
+      var r90 = pol(cx, cy, R + 9, a90);
+      var sq1 = pol(cx, cy, 15, a0), sq3 = pol(cx, cy, 15, a90);
+      var sq2 = [sq1[0] + (sq3[0] - cx), sq1[1] + (sq3[1] - cy)];
+      s += '<line class="ref90" x1="' + cx + '" y1="' + cy + '" x2="' + f(r90[0]) + '" y2="' + f(r90[1]) + '" stroke="#2563EB" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>';
+      s += '<path d="M' + ff(sq1) + ' L' + ff(sq2) + ' L' + ff(sq3) + '" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linejoin="round"/>';
+      var l90 = pol(cx, cy, R + 21, a90);
+      s += svgText(l90[0], l90[1], '90°', 14, '#1D4ED8', halo('#FFFFFF', 4));
+    }
+    var rb = pol(cx, cy, R, a0), rt = pol(cx, cy, R, a1);
+    s += '<line class="ray" data-role="base" x1="' + cx + '" y1="' + cy + '" x2="' + f(rb[0]) + '" y2="' + f(rb[1]) + '" stroke="#7C2D12" stroke-width="6" stroke-linecap="round"/>';
+    s += '<line class="ray" data-role="term" x1="' + cx + '" y1="' + cy + '" x2="' + f(rt[0]) + '" y2="' + f(rt[1]) + '" stroke="#7C2D12" stroke-width="6" stroke-linecap="round"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="5.5" fill="#7C2D12"/>';
+    var mid = a0 + o.dir * o.theta / 2;
+    if (!h) {
+      var qp = pol(cx, cy, AR + 17, mid);
+      s += svgText(qp[0], qp[1], '?', o.theta < 40 ? 16 : 21, '#B23A06', halo('#FFFFFF', 4));
+    } else if (ph >= 1) {
+      var vp = pol(cx, cy, AR + 24, mid);
+      s += svgText(vp[0], vp[1], o.theta + '°', o.theta < 40 ? 13 : 16, '#7C2D12', halo('#FFFFFF', 5));
+    }
+    return s + '</svg>';
+  }
+
+  /* ───────── 그림 2단계: 반원 각도기 (바깥쪽 0 = 오른쪽 / 안쪽 0 = 왼쪽) ───────── */
+  var PROT = { cx: 170, cy: 194, R: 146, ro: 133, ri: 110, vbW: 340, vbH: 222 };
+  function figProtractor(o) {
+    var cx = PROT.cx, cy = PROT.cy, R = PROT.R, ro = PROT.ro, ri = PROT.ri;
+    var a0 = o.side === 'right' ? 0 : 180;
+    var a1 = o.side === 'right' ? o.theta : 180 - o.theta;
+    var ring = o.side === 'right' ? 'outer' : 'inner';
+    var h = !!o.hint, ph = o.phase || 0;
+    var s = '<svg class="figsvg psvg prot" viewBox="0 0 340 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="각도기 그림">';
+    s += '<path d="M' + (cx - R) + ' ' + cy + ' A ' + R + ' ' + R + ' 0 0 1 ' + (cx + R) + ' ' + cy + ' Z" fill="#FFF9EF" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<path class="sector" d="' + wedgePath(cx, cy, R - 3, a0, a1) + '" fill="#FB923C" fill-opacity="' + (h ? '0.26' : '0.2') + '"/>';
+    var rBase = pol(cx, cy, R + 2, a0), rTerm = pol(cx, cy, R + 2, a1);
+    s += '<line class="ray" data-role="base" x1="' + cx + '" y1="' + cy + '" x2="' + f(rBase[0]) + '" y2="' + f(rBase[1]) + '" stroke="#7C2D12" stroke-width="5.5" stroke-linecap="round"/>';
+    s += '<line class="ray" data-role="term" x1="' + cx + '" y1="' + cy + '" x2="' + f(rTerm[0]) + '" y2="' + f(rTerm[1]) + '" stroke="#7C2D12" stroke-width="5.5" stroke-linecap="round"/>';
+    var d, p1, p2;
+    for (d = 0; d <= 180; d += 5) {
+      var long = (d % 10 === 0);
+      p1 = pol(cx, cy, R - 1, d);
+      p2 = pol(cx, cy, R - (long ? 10 : 5.5), d);
+      s += '<line x1="' + f(p1[0]) + '" y1="' + f(p1[1]) + '" x2="' + f(p2[0]) + '" y2="' + f(p2[1]) + '" stroke="#9A3412" stroke-width="' + (long ? 2.2 : 1.5) + '" stroke-linecap="round"/>';
+    }
+    var oCol = !h ? '#7C2A0B' : (ring === 'outer' ? '#B91C1C' : '#E2C29E');
+    var iCol = !h ? '#7C2A0B' : (ring === 'inner' ? '#B91C1C' : '#E2C29E');
+    var oW = (h && ring === 'outer') ? 900 : 800;
+    var iW = (h && ring === 'inner') ? 900 : 800;
+    for (d = 0; d <= 180; d += 10) {
+      var po = pol(cx, cy, ro, d), pi = pol(cx, cy, ri, d);
+      var rotO = ' transform="rotate(' + (90 - d) + ' ' + f(po[0]) + ' ' + f(po[1]) + ')"';
+      var rotI = ' transform="rotate(' + (90 - d) + ' ' + f(pi[0]) + ' ' + f(pi[1]) + ')"';
+      s += '<text class="plab" data-ring="outer" data-deg="' + d + '" x="' + f(po[0]) + '" y="' + f(po[1]) + '"' + rotO + ' text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="' + oW + '" fill="' + oCol + '" paint-order="stroke" stroke="#FFF9EF" stroke-width="3.2">' + d + '</text>';
+      s += '<text class="plab" data-ring="inner" data-deg="' + d + '" x="' + f(pi[0]) + '" y="' + f(pi[1]) + '"' + rotI + ' text-anchor="middle" dominant-baseline="central" font-size="9.4" font-weight="' + iW + '" fill="' + iCol + '" paint-order="stroke" stroke="#FFF9EF" stroke-width="3.2">' + (180 - d) + '</text>';
+    }
+    s += '<path class="angarc" d="' + arcPath(cx, cy, 30, a0, a1) + '" fill="none" stroke="#9A3412" stroke-width="2.8" stroke-linecap="round"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="5.5" fill="#7C2D12"/>';
+    if (h) {
+      var zeroDeg = o.side === 'right' ? 0 : 180;
+      var zr = ring === 'outer' ? ro : ri;
+      var zp = pol(cx, cy, zr, zeroDeg);
+      s += '<circle class="zero-ring" cx="' + f(zp[0]) + '" cy="' + f(zp[1]) + '" r="12" fill="#FFF1F2" fill-opacity="0.35" stroke="#DC2626" stroke-width="3"/>';
+      var ax0x = o.side === 'right' ? 332 : 8, ax0y = 142, ax1x = o.side === 'right' ? 310 : 30, ax1y = 172;
+      s += '<line x1="' + ax0x + '" y1="' + ax0y + '" x2="' + ax1x + '" y2="' + ax1y + '" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>';
+      var dx = ax1x - ax0x, dy = ax1y - ax0y, dl = Math.sqrt(dx * dx + dy * dy) || 1;
+      dx /= dl; dy /= dl;
+      var hx1 = ax1x + dx * 13 - dy * 8, hy1 = ax1y + dy * 13 + dx * 8;
+      var hx2 = ax1x + dx * 13 + dy * 8, hy2 = ax1y + dy * 13 - dx * 8;
+      s += '<path d="M' + f(ax1x + dx * 16) + ' ' + f(ax1y + dy * 16) + ' L' + f(hx1) + ' ' + f(hy1) + ' L' + f(hx2) + ' ' + f(hy2) + ' Z" fill="#DC2626"/>';
+      s += svgText(o.side === 'right' ? 304 : 36, 212, '0° 시작', 15, '#DC2626', halo('#FFFFFF', 4));
+      if (ph >= 1) {
+        var tp = pol(cx, cy, zr, a1);
+        s += '<circle class="term-ring" cx="' + f(tp[0]) + '" cy="' + f(tp[1]) + '" r="12" fill="#DCFCE7" fill-opacity="0.6" stroke="#16A34A" stroke-width="3"/>';
+      }
+    }
+    return s + '</svg>';
+  }
+
+  /* ───────── 그림 3단계: 다각형 (주어진 각으로 실제 모양을 작도) ───────── */
+  function buildPolyVerts(angles) {
+    var n = angles.length, i, dirs = [0];
+    for (i = 1; i < n; i++) dirs.push(dirs[i - 1] + (180 - angles[i]));
+    var u = dirs.map(function (deg) { var r = deg * Math.PI / 180; return [Math.cos(r), Math.sin(r)]; });
+    var L = [1];
+    if (n === 3) {
+      var a = u[1], b = u[2], rhs = [-u[0][0], -u[0][1]];
+      var det = a[0] * b[1] - b[0] * a[1];
+      L.push((rhs[0] * b[1] - b[0] * rhs[1]) / det, (a[0] * rhs[1] - rhs[0] * a[1]) / det);
+    } else {
+      var ts = [1, 0.8, 1.25, 0.65, 1.5, 0.55, 1.8, 2.1, 2.6, 3.2, 0.45];
+      var found = null, k;
+      for (k = 0; k < ts.length && !found; k++) {
+        var t = ts[k], rhs4 = [-(u[0][0] + t * u[1][0]), -(u[0][1] + t * u[1][1])];
+        var a2 = u[2], b2 = u[3];
+        var det2 = a2[0] * b2[1] - b2[0] * a2[1];
+        if (Math.abs(det2) < 1e-6) continue;
+        var l2 = (rhs4[0] * b2[1] - b2[0] * rhs4[1]) / det2;
+        var l3 = (a2[0] * rhs4[1] - rhs4[0] * a2[1]) / det2;
+        if (l2 > 0.15 && l3 > 0.15) found = [t, l2, l3];
+      }
+      if (!found) found = [1, 0.8, 0.8];
+      L.push(found[0], found[1], found[2]);
+    }
+    var P = [[0, 0]];
+    for (i = 0; i < n; i++) P.push([P[i][0] + L[i] * u[i][0], P[i][1] + L[i] * u[i][1]]);
+    P.pop();
+    return P;
+  }
+  function fitPoly(P, W, H, padX, padY) {
+    var xs = P.map(function (p) { return p[0]; }), ys = P.map(function (p) { return p[1]; });
+    var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs);
+    var miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+    var w = maxx - minx, h = maxy - miny;
+    var sc = Math.min((W - 2 * padX) / w, (H - 2 * padY) / h);
+    var ox = (W - w * sc) / 2 - minx * sc, oy = (H - h * sc) / 2 + maxy * sc;
+    return P.map(function (p) { return [ox + p[0] * sc, oy - p[1] * sc]; });
+  }
+  function segLen(a, b) { var dx = b[0] - a[0], dy = b[1] - a[1]; return Math.sqrt(dx * dx + dy * dy); }
+  function dirDeg(from, to) { return Math.atan2(-(to[1] - from[1]), to[0] - from[0]) * 180 / Math.PI; }
+
+  function figPoly(q, hintOn, phase) {
+    var W = 300, H = 186;
+    var angles = q.parts.map(function (p) { return p.deg; });
+    var pts = fitPoly(buildPolyVerts(angles), W, H, 34, 28);
+    var n = pts.length, i, j;
+    var s = '<svg class="figsvg psvg" viewBox="0 0 300 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="다각형 각 그림">';
+    s += '<polygon class="pfig" points="' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" fill="#FFF7EC" stroke="#7C2D12" stroke-width="5" stroke-linejoin="round"/>';
+    var ann = [];
+    for (i = 0; i < n; i++) {
+      var cur = pts[i], prev = pts[(i + n - 1) % n], next = pts[(i + 1) % n];
+      var isUnk = (i === q.unknown);
+      var aP = dirDeg(cur, prev), aN = dirDeg(cur, next);
+      var delta = aN - aP;
+      while (delta > 180) delta -= 360;
+      while (delta < -180) delta += 360;
+      var lp = segLen(cur, prev), ln = segLen(cur, next);
+      var ar = Math.max(15, Math.min(28, Math.min(lp, ln) * 0.32));
+      var wd = Math.abs(delta);
+      var mid = aP + delta / 2;
+      ann.push({
+        cur: cur, ar: ar, wd: wd, mid: mid, isUnk: isUnk, deg: q.parts[i].deg,
+        r: labelR(ar, wd) + 1,
+        fs: isUnk ? (wd < 45 ? 15.5 : 18.5) : (wd < 45 ? 13 : (wd < 70 ? 14 : 14.5))
+      });
+    }
+    // 라벨끼리 겹치면 각 꼭짓점 쪽으로 당기고 글씨를 줄여 겹침을 푼다
+    for (var iter = 0; iter < 8; iter++) {
+      var moved = false;
+      for (i = 0; i < n; i++) {
+        for (j = i + 1; j < n; j++) {
+          var pi = pol(ann[i].cur[0], ann[i].cur[1], ann[i].r, ann[i].mid);
+          var pj = pol(ann[j].cur[0], ann[j].cur[1], ann[j].r, ann[j].mid);
+          var dist = segLen(pi, pj);
+          var need = (Math.min(ann[i].fs, ann[j].fs) * 1.55 + 3);
+          if (dist < need) {
+            if (ann[i].r > 8.5 || ann[i].fs > 10.5) { ann[i].r = Math.max(8.5, ann[i].r * 0.8); ann[i].fs = Math.max(10.5, ann[i].fs * 0.87); moved = true; }
+            if (ann[j].r > 8.5 || ann[j].fs > 10.5) { ann[j].r = Math.max(8.5, ann[j].r * 0.8); ann[j].fs = Math.max(10.5, ann[j].fs * 0.87); moved = true; }
+          }
+        }
+      }
+      if (!moved) break;
+    }
+    for (i = 0; i < n; i++) {
+      var a = ann[i];
+      if (a.isUnk) {
+        if (hintOn && phase >= 1) s += '<path class="aw" data-vert="' + i + '" d="' + wedgePath(a.cur[0], a.cur[1], a.ar, a.mid - a.wd / 2, a.mid + a.wd / 2) + '" fill="#4ADE80" fill-opacity="0.95" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round"/>';
+        else s += '<path class="aw" data-vert="' + i + '" d="' + wedgePath(a.cur[0], a.cur[1], a.ar, a.mid - a.wd / 2, a.mid + a.wd / 2) + '" fill="#FDE047" fill-opacity="' + (hintOn ? '0.95' : '0.85') + '" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round"/>';
+      } else {
+        s += '<path class="aw" data-vert="' + i + '" d="' + wedgePath(a.cur[0], a.cur[1], a.ar, a.mid - a.wd / 2, a.mid + a.wd / 2) + '" fill="#FDBA74" fill-opacity="' + (hintOn ? '0.7' : '0.5') + '" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round"/>';
+      }
+    }
+    for (i = 0; i < n; i++) {
+      var b = ann[i];
+      var ap = pol(b.cur[0], b.cur[1], b.r, b.mid);
+      if (b.isUnk) {
+        if (hintOn && phase >= 1) s += svgText(ap[0], ap[1], b.deg + '°', b.fs - 3, '#15803D', halo('#FFFFFF', 5));
+        else s += svgText(ap[0], ap[1], '?', b.fs, '#B45309', halo('#FFFFFF', 4.5));
+      } else {
+        s += svgText(ap[0], ap[1], b.deg + '°', b.fs, '#7C2D12', halo('#FFFFFF', 4.5));
+      }
+    }
+    return s + '</svg>';
+  }
+
+  /* 일직선 위의 각 */
+  function figLine(q, hintOn, phase) {
+    var cx = 150, cy = 122, L = 86, AR = 30;
+    var s = '<svg class="figsvg psvg" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="일직선 각 그림">';
+    var i, cum = 0;
+    for (i = 0; i < q.parts.length; i++) {
+      var p = q.parts[i], a0 = cum, a1 = cum + p.deg;
+      cum = a1;
+      var isUnk = p.role === 'unk';
+      var fill, op;
+      if (isUnk) {
+        if (hintOn && phase >= 1) { fill = '#4ADE80'; op = '0.95'; }
+        else { fill = '#FDE047'; op = hintOn ? '0.95' : '0.85'; }
+      } else { fill = '#FDBA74'; op = hintOn ? '0.7' : '0.5'; }
+      var wd = p.deg;
+      var rr = wd < 40 ? AR + 10 : AR;
+      s += '<path class="aw" data-seg="' + i + '" d="' + wedgePath(cx, cy, rr, a0, a1) + '" fill="' + fill + '" fill-opacity="' + op + '" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round"/>';
+      var mid = (a0 + a1) / 2;
+      var lstep = lineStep(wd);
+      if (isUnk) {
+        if (hintOn && phase >= 1) {
+          var vp2 = pol(cx, cy, rr + lstep + 1, mid);
+          s += svgText(vp2[0], vp2[1], p.deg + '°', wd < 42 ? 13 : 15.5, '#15803D', halo('#FFFFFF', 5));
+        } else {
+          var qp2 = pol(cx, cy, rr + lstep + 1, mid);
+          s += svgText(qp2[0], qp2[1], '?', wd < 42 ? 16 : 19, '#B45309', halo('#FFFFFF', 4.5));
+        }
+      } else {
+        var tp = pol(cx, cy, rr + lstep, mid);
+        s += svgText(tp[0], tp[1], p.deg + '°', wd < 42 ? 12.5 : 15, '#7C2D12', halo('#FFFFFF', 4.5));
+      }
+    }
+    s += '<line class="base" x1="' + (cx - L - 12) + '" y1="' + cy + '" x2="' + (cx + L + 12) + '" y2="' + cy + '" stroke="#7C2D12" stroke-width="6" stroke-linecap="round"/>';
+    var k;
+    for (k = 0; k < q.parts.length; k++) {
+      if (q.parts[k].role === 'unk') continue;
+      var rp = pol(cx, cy, L, 0), rq = pol(cx, cy, L, q.parts[k].deg + (k === 1 ? q.parts[0].deg : 0));
+      s += '<line class="ray" data-role="r' + k + '" x1="' + cx + '" y1="' + cy + '" x2="' + f(rq[0]) + '" y2="' + f(rq[1]) + '" stroke="#7C2D12" stroke-width="6" stroke-linecap="round"/>';
+    }
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="5.5" fill="#7C2D12"/>';
+    return s + '</svg>';
+  }
+
+  /* 세 각(네 각)을 모으면 일직선 180° / 한 바퀴 360° — 힌트 시각화 */
+  function sumSVG(parts, total, solved) {
+    var s, i, cum = 0, cx, cy, R, cap, cyTxt;
+    if (total === 180) { cx = 150; cy = 92; R = 66; cap = '각을 이어 붙이면 일직선 180°'; cyTxt = 114; s = '<svg class="sumsvg" viewBox="0 0 300 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'; }
+    else { cx = 150; cy = 52; R = 40; cap = '각을 이어 붙이면 한 바퀴 360°'; cyTxt = 110; s = '<svg class="sumsvg" viewBox="0 0 300 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'; }
+    if (total === 180) s += '<line x1="' + (cx - R - 18) + '" y1="' + cy + '" x2="' + (cx + R + 18) + '" y2="' + cy + '" stroke="#7C2D12" stroke-width="4.5" stroke-linecap="round"/>';
+    for (i = 0; i < parts.length; i++) {
+      var p = parts[i], a0 = cum, a1 = cum + p.deg;
+      cum = a1;
+      var isUnk = p.role === 'unk';
+      var fill = isUnk ? (solved ? '#4ADE80' : '#FEF08A') : (i % 2 === 0 ? '#FDBA74' : '#FDE047');
+      var st = isUnk ? (solved ? '#15803D' : '#CA8A04') : '#EA580C';
+      s += '<path d="' + wedgePath(cx, cy, R, a0, a1) + '" fill="' + fill + '" fill-opacity="0.95" stroke="' + st + '" stroke-width="2" stroke-linejoin="round"' + (isUnk && !solved ? ' stroke-dasharray="5 3"' : '') + '/>';
+      var mid = (a0 + a1) / 2, lp = pol(cx, cy, R * (total === 180 ? 0.64 : 0.6), mid);
+      var txt = isUnk ? (solved ? p.deg + '°' : '?') : p.deg + '°';
+      var fs = total === 180 ? (p.deg < 42 ? 11.5 : 14.5) : (p.deg < 62 ? 9.5 : 11.5);
+      s += svgText(lp[0], lp[1], txt, fs, '#7C2D12', '');
+    }
+    s += svgText(150, cyTxt, cap, 12.5, '#9A3412', '');
+    return s + '</svg>';
+  }
+
+  /* ───────── 문제 생성 — 1단계: 예각·직각·둔각 구분 & 어림하기 ───────── */
+  function randOrient() {
+    var dir = Math.random() < 0.5 ? 1 : -1;
+    var phi;
+    if (Math.random() < 0.35) phi = dir === 1 ? 0 : 180;
+    else {
+      phi = randInt(0, 71) * 5;
+      if (phi === 0 || phi === 180) phi = 35;
+    }
+    return { phi: phi, dir: dir };
+  }
+  function classOptions() {
+    return shuffle([
+      { kind: 'word', key: 'acute', main: KIND_NAME.acute, sub: KIND_SUB.acute, icon: 'acute' },
+      { kind: 'word', key: 'right', main: KIND_NAME.right, sub: KIND_SUB.right, icon: 'right' },
+      { kind: 'word', key: 'obtuse', main: KIND_NAME.obtuse, sub: KIND_SUB.obtuse, icon: 'obtuse' }
+    ]);
+  }
+  function answerIndexOfKey(opts, key) {
+    for (var i = 0; i < opts.length; i++) if (opts[i].key === key) return i;
+    return -1;
+  }
+  function gen1Class() {
+    var r = Math.random(), theta, kind;
+    if (r < 0.34) { kind = 'acute'; theta = pick([10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85]); }
+    else if (r < 0.60) { kind = 'right'; theta = 90; }
+    else { kind = 'obtuse'; theta = pick([95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170]); }
+    var o = randOrient();
+    var opts = classOptions();
+    var ai = answerIndexOfKey(opts, kind);
+    var v1;
+    if (kind === 'acute') v1 = '90° 기준선보다 <b>안쪽</b>! → 이 각은 <b>예각</b> (약 ' + theta + '°)';
+    else if (kind === 'right') v1 = '90° 기준선과 <b>딱 겹쳐요</b>! → 이 각은 <b>직각</b> (90°)';
+    else v1 = '90° 기준선보다 <b>바깥쪽</b>! → 이 각은 <b>둔각</b> (약 ' + theta + '°)';
+    var ex = kind === 'acute' ? '✓ 90° 기준선보다 안쪽! 예각 (약 ' + theta + '°)'
+      : kind === 'right' ? '✓ 90° 기준선과 딱 겹쳐요! 직각 (90°)'
+      : '✓ 90° 기준선보다 바깥쪽! 둔각 (약 ' + theta + '°)';
+    return {
+      stage: 1, subtype: 'class', tag: '각의 종류 구분', qtext: '이 각은 어떤 각일까요?',
+      theta: theta, phi: o.phi, dir: o.dir, kind: kind,
+      options: opts, answerIndex: ai, answerKey: kind,
+      optionKeys: opts.map(function (x) { return x.key; }),
+      optionLabels: opts.map(function (x) { return x.main; }),
+      key: 'S1c|' + theta + '|' + o.phi + '|' + o.dir,
+      hint: { v0: '90° 기준선을 그려 놓고 견줘 봐요!', v1: v1 },
+      explain: ex,
+      explainText: KIND_NAME[kind] + ' (약 ' + theta + '°)'
+    };
+  }
+  function gen1Num() {
+    var theta = pick([30, 45, 60, 75, 90, 105, 120, 135, 150]);
+    var o = randOrient();
+    var pool = [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165].filter(function (v) { return v !== theta; });
+    pool.sort(function (x, y) { return Math.abs(x - theta) - Math.abs(y - theta); });
+    var near = shuffle(pool.slice(0, 5)).slice(0, 3);
+    var vals = shuffle([theta].concat(near));
+    var opts = vals.map(function (v) { return { kind: 'num', key: String(v), n: v, label: v + '°' }; });
+    var ai = 0, i;
+    for (i = 0; i < opts.length; i++) if (opts[i].n === theta) ai = i;
+    var kind = kindOf(theta);
+    var v0 = '90° 기준선을 먼저 찾고, 남은 각이 90°의 몇 등분인지 생각해 봐요!';
+    var v1, ex;
+    if (theta < 90) { v1 = '90°보다 <b>' + (90 - theta) + '°</b>만큼 작아요 → <b>' + theta + '°</b>'; ex = '✓ 90°보다 ' + (90 - theta) + '°만큼 작아요 → ' + theta + '°'; }
+    else if (theta > 90) { v1 = '90°보다 <b>' + (theta - 90) + '°</b>만큼 커요 → <b>' + theta + '°</b>'; ex = '✓ 90°보다 ' + (theta - 90) + '°만큼 커요 → ' + theta + '°'; }
+    else { v1 = '90° 기준선과 <b>딱 겹쳐요</b> → <b>90°</b>'; ex = '✓ 90° 기준선과 딱 겹쳐요 → 90°'; }
+    return {
+      stage: 1, subtype: 'num', tag: '각도 어림하기', qtext: '이 각은 몇 도쯤 될까요?',
+      theta: theta, phi: o.phi, dir: o.dir, kind: kind,
+      options: opts, answerIndex: ai, answerKey: String(theta),
+      optionKeys: opts.map(function (x) { return x.key; }),
+      optionLabels: opts.map(function (x) { return x.label; }),
+      key: 'S1n|' + theta + '|' + o.phi + '|' + o.dir,
+      hint: { v0: v0, v1: v1 },
+      explain: ex,
+      explainText: theta + '°'
+    };
+  }
+  function gen1(sub) {
+    if (sub === 'class') return gen1Class();
+    if (sub === 'num') return gen1Num();
+    return Math.random() < 0.62 ? gen1Class() : gen1Num();
+  }
+
+  /* ───────── 문제 생성 — 2단계: 각도기 읽기 (안쪽 vs 바깥쪽 눈금 함정) ───────── */
+  function gen2(sub) {
+    var side = sub === 'outer' ? 'right' : sub === 'inner' ? 'left' : (Math.random() < 0.5 ? 'right' : 'left');
+    var ring = side === 'right' ? 'outer' : 'inner';
+    var thetaPool = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165];
+    var theta = pick(thetaPool);
+    var trap = 180 - theta;
+    var vals = [theta, trap];
+    var cands = shuffle([theta + 10, theta - 10, trap + 10, trap - 10, theta + 20, theta - 20, trap + 20, trap - 20]);
+    var i;
+    for (i = 0; i < cands.length && vals.length < 4; i++) {
+      var v = cands[i];
+      if (v >= 15 && v <= 165 && v % 5 === 0 && vals.indexOf(v) === -1) vals.push(v);
+    }
+    var shuffled = shuffle(vals.slice());
+    var opts = shuffled.map(function (x) { return { kind: 'num', key: String(x), n: x, label: x + '°' }; });
+    var ai = 0;
+    for (i = 0; i < opts.length; i++) if (opts[i].n === theta) ai = i;
+    var sideLabel = side === 'right' ? '오른쪽 끝' : '왼쪽 끝';
+    var ringName = ring === 'outer' ? '바깥쪽' : '안쪽';
+    var otherName = ring === 'outer' ? '안쪽' : '바깥쪽';
+    return {
+      stage: 2, subtype: ring, side: side, ring: ring, theta: theta, trap: trap, other: otherName,
+      tag: '각도기 읽기', qtext: '각의 크기는 몇 도일까요?',
+      options: opts, answerIndex: ai, answerKey: String(theta),
+      optionKeys: opts.map(function (x) { return x.key; }),
+      optionLabels: opts.map(function (x) { return x.label; }),
+      key: 'S2|' + side + '|' + theta,
+      hint: {
+        v0: '0°가 어느 쪽에 있는지 먼저 찾아요! 0에서 시작하는 눈금을 따라 0 → 10 → 20 … 세면 돼요.',
+        v1: '0°는 <b>' + sideLabel + '</b>! <b>' + ringName + ' 눈금</b>으로 0부터 세면 <b>' + theta + '°</b> · ' + otherName + ' 눈금 ' + trap + '°는 함정!'
+      },
+      explain: '✓ 0°는 ' + sideLabel + ' → ' + ringName + ' 눈금으로 세면 ' + theta + '°! (' + otherName + ' 눈금 ' + trap + '°는 함정)',
+      explainText: theta + '°'
+    };
+  }
+
+  /* ───────── 문제 생성 — 3단계: 삼각형·사각형·일직선의 각도 구하기 (180° · 360°) ───────── */
+  function buildNumOptions(correct, preferred) {
+    var vals = [correct], i;
+    function push(v) {
+      if (v >= 5 && v <= 175 && v % 5 === 0 && vals.indexOf(v) === -1 && vals.length < 4) vals.push(v);
+    }
+    for (i = 0; i < preferred.length && vals.length < 4; i++) push(preferred[i]);
+    var guard = 0;
+    while (vals.length < 4 && guard < 300) {
+      guard++;
+      var d = pick([10, 15, 20, 25, 30, 35]);
+      push(correct + (Math.random() < 0.5 ? -d : d));
+    }
+    var shuffled = shuffle(vals.slice());
+    return {
+      options: shuffled.map(function (v) { return { kind: 'num', key: String(v), n: v, label: v + '°' }; }),
+      answerIndex: shuffled.indexOf(correct)
+    };
+  }
+  function rotateParts(parts, unknownIdx) {
+    var n = parts.length, k = randInt(0, n - 1), out = [], i;
+    for (i = 0; i < n; i++) out.push(parts[(i + k) % n]);
+    return { parts: out, unknown: (unknownIdx - k + n) % n };
+  }
+  function gen3Tri() {
+    var a, b, c, guard = 0;
+    do {
+      a = randInt(6, 19) * 5; b = randInt(5, 19) * 5; c = 180 - a - b; guard++;
+    } while (guard < 200 && (c < 20 || c > 110 || a === b || c === a || c === b));
+    var preferred = [a + b, 180 - a, 180 - b, c + 10, c - 10, c + 20, c - 20, c + 15, c - 15];
+    var o = buildNumOptions(c, shuffle(preferred));
+    var base = [{ deg: a, role: 'given' }, { deg: b, role: 'given' }, { deg: c, role: 'unk' }];
+    var rot = rotateParts(base, 2);
+    return {
+      stage: 3, subtype: 'tri', tag: '삼각형의 세 각 · 180°',
+      qtext: '삼각형의 두 각이 ' + a + '°, ' + b + '°일 때 나머지 각은?',
+      parts: rot.parts, unknown: rot.unknown, total: 180, answer: c, given: [a, b],
+      options: o.options, answerIndex: o.answerIndex, answerKey: String(c),
+      optionKeys: o.options.map(function (x) { return x.key; }),
+      optionLabels: o.options.map(function (x) { return x.label; }),
+      key: 'S3t|' + [a, b, c].join('|') + '|' + rot.unknown,
+      hint: {
+        v0: '삼각형의 세 각을 이어 붙이면 <b>일직선 180°</b>가 돼요!',
+        v1: '<span class="hx">180°</span> − (<span class="ha">' + a + '°</span> + <span class="hb">' + b + '°</span>) = <span class="hz">' + c + '°</span>'
+      },
+      explain: '✓ 세 각의 합은 180° → 180° − (' + a + '° + ' + b + '°) = ' + c + '°',
+      explainText: c + '°'
+    };
+  }
+  function gen3Line() {
+    var a = randInt(5, 31) * 5, c = 180 - a;
+    var preferred = [90, c + 10, c - 10, c + 20, c - 20, c + 30, c - 30, c + 15, c - 15];
+    var o = buildNumOptions(c, shuffle(preferred));
+    var parts = [{ deg: a, role: 'given' }, { deg: c, role: 'unk' }];
+    return {
+      stage: 3, subtype: 'line', tag: '일직선의 각 · 180°',
+      qtext: '일직선 180°에서 ' + a + '°를 뺀 나머지 각은?',
+      parts: parts, unknown: 1, total: 180, answer: c, given: [a],
+      options: o.options, answerIndex: o.answerIndex, answerKey: String(c),
+      optionKeys: o.options.map(function (x) { return x.key; }),
+      optionLabels: o.options.map(function (x) { return x.label; }),
+      key: 'S3l|' + a,
+      hint: {
+        v0: '일직선 위의 각을 모으면 <b>180°</b>예요!',
+        v1: '<span class="hx">180°</span> − <span class="ha">' + a + '°</span> = <span class="hz">' + c + '°</span>'
+      },
+      explain: '✓ 일직선은 180° → 180° − ' + a + '° = ' + c + '°',
+      explainText: c + '°'
+    };
+  }
+  function gen3Line2() {
+    var a, b, c, guard = 0;
+    do {
+      a = randInt(5, 20) * 5; b = randInt(5, 20) * 5; c = 180 - a - b; guard++;
+    } while (guard < 200 && (c < 25 || c > 120 || a === b || c === a || c === b));
+    var preferred = [a + b, 180 - a, 180 - b, c + 10, c - 10, c + 20, c - 20, c + 15, c - 15];
+    var o = buildNumOptions(c, shuffle(preferred));
+    var parts = [{ deg: a, role: 'given' }, { deg: b, role: 'given' }, { deg: c, role: 'unk' }];
+    return {
+      stage: 3, subtype: 'line2', tag: '일직선의 각 · 180°',
+      qtext: '일직선 위에 두 각이 ' + a + '°, ' + b + '°일 때 나머지 각은?',
+      parts: parts, unknown: 2, total: 180, answer: c, given: [a, b],
+      options: o.options, answerIndex: o.answerIndex, answerKey: String(c),
+      optionKeys: o.options.map(function (x) { return x.key; }),
+      optionLabels: o.options.map(function (x) { return x.label; }),
+      key: 'S3l2|' + a + '|' + b,
+      hint: {
+        v0: '일직선 위의 각을 모으면 <b>180°</b>예요!',
+        v1: '<span class="hx">180°</span> − (<span class="ha">' + a + '°</span> + <span class="hb">' + b + '°</span>) = <span class="hz">' + c + '°</span>'
+      },
+      explain: '✓ 일직선은 180° → 180° − (' + a + '° + ' + b + '°) = ' + c + '°',
+      explainText: c + '°'
+    };
+  }
+  function gen3Quad() {
+    var a, b, c, d, guard = 0;
+    do {
+      a = randInt(12, 28) * 5; b = randInt(12, 28) * 5; c = randInt(12, 28) * 5; d = 360 - a - b - c; guard++;
+    } while (guard < 300 && (d < 40 || d > 140 || a === d || b === d || c === d));
+    var preferred = [360 - a - b, 180 - (a + b + c), d + 10, d - 10, d + 20, d - 20, d + 15, d - 15, a + b + c];
+    var o = buildNumOptions(d, shuffle(preferred));
+    var base = [{ deg: a, role: 'given' }, { deg: b, role: 'given' }, { deg: c, role: 'given' }, { deg: d, role: 'unk' }];
+    var rot = rotateParts(base, 3);
+    return {
+      stage: 3, subtype: 'quad', tag: '사각형의 네 각 · 360°',
+      qtext: '사각형의 세 각이 ' + a + '°, ' + b + '°, ' + c + '°일 때 나머지 각은?',
+      parts: rot.parts, unknown: rot.unknown, total: 360, answer: d, given: [a, b, c],
+      options: o.options, answerIndex: o.answerIndex, answerKey: String(d),
+      optionKeys: o.options.map(function (x) { return x.key; }),
+      optionLabels: o.options.map(function (x) { return x.label; }),
+      key: 'S3q|' + [a, b, c, d].join('|') + '|' + rot.unknown,
+      hint: {
+        v0: '사각형의 네 각을 이어 붙이면 <b>한 바퀴 360°</b>가 돼요!',
+        v1: '<span class="hx">360°</span> − (<span class="ha">' + a + '°</span> + <span class="hb">' + b + '°</span> + <span class="hc">' + c + '°</span>) = <span class="hz">' + d + '°</span>'
+      },
+      explain: '✓ 네 각의 합은 360° → 360° − (' + a + '° + ' + b + '° + ' + c + '°) = ' + d + '°',
+      explainText: d + '°'
+    };
+  }
+  function gen3(sub) {
+    var name = sub || pickWeighted([['tri', 32], ['line', 25], ['line2', 18], ['quad', 25]]);
+    if (name === 'tri') return gen3Tri();
+    if (name === 'line') return gen3Line();
+    if (name === 'line2') return gen3Line2();
+    if (name === 'quad') return gen3Quad();
+    return gen3Tri();
+  }
+
+  var debugSubtype = null;
+  function genQuestion(stage, subtype) {
+    var sub = subtype || debugSubtype || undefined;
+    if (stage === 1) return gen1(sub);
+    if (stage === 2) return gen2(sub);
+    if (stage === 3) return gen3(sub);
+    return gen1(sub);
+  }
+/* ───────── 보기 아이콘 (54×54) ───────── */
+  function angleIcon(kind) {
+    var vx, vy, R, deg;
+    if (kind === 'acute') { vx = 14; vy = 45; R = 36; deg = 55; }
+    else if (kind === 'right') { vx = 14; vy = 42; R = 34; deg = 90; }
+    else { vx = 17; vy = 46; R = 29; deg = 125; }
+    var bx = vx + R, by = vy;
+    var tx = vx + R * Math.cos(deg * Math.PI / 180), ty = vy - R * Math.sin(deg * Math.PI / 180);
+    var s = '<svg viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+    s += '<path d="' + wedgePath(vx, vy, 11, 0, deg) + '" fill="#FDBA74" fill-opacity="0.85"/>';
+    s += '<line x1="' + vx + '" y1="' + vy + '" x2="' + f(bx) + '" y2="' + f(by) + '" stroke="#7C2D12" stroke-width="4.2" stroke-linecap="round"/>';
+    s += '<line x1="' + vx + '" y1="' + vy + '" x2="' + f(tx) + '" y2="' + f(ty) + '" stroke="#7C2D12" stroke-width="4.2" stroke-linecap="round"/>';
+    s += '<circle cx="' + vx + '" cy="' + vy + '" r="3.4" fill="#7C2D12"/>';
+    return s + '</svg>';
+  }
+
+  /* ───────── 화면 렌더링 ───────── */
+  var STAGE_NAMES = { 1: '예각·직각·둔각', 2: '각도기 읽기', 3: '삼각형·사각형의 각도' };
+  var PILL_NAMES = { 1: '1단계 · 예각·직각·둔각', 2: '2단계 · 각도기 읽기', 3: '3단계 · 삼각형·사각형의 각도' };
+  var PRACTICE_N = 5;
+  var selectedStage = 1;
+  var selectedMode = 'practice';
+  var game = null;
+  var lastResult = null;
+
+  function hintHTML(q, phase) {
+    var h = '<div class="hv0">' + q.hint.v0 + '</div>';
+    if (phase >= 1 && q.hint.v1) h += '<div class="hv1">' + q.hint.v1 + '</div>';
+    return h;
+  }
+  function pictureHTML(q, st) {
+    var hintOn = !!(st && st.hintOn), phase = (st && st.phase) || 0;
+    if (q.stage === 1) return figAngle({ theta: q.theta, phi: q.phi, dir: q.dir, kind: q.kind, hint: hintOn, phase: phase });
+    if (q.stage === 2) return figProtractor({ theta: q.theta, side: q.side, hint: hintOn, phase: phase });
+    var fig = (q.subtype === 'tri' || q.subtype === 'quad') ? figPoly(q, hintOn, phase) : figLine(q, hintOn, phase);
+    if (hintOn) return fig + '<div class="sumwrap">' + sumSVG(q.parts, q.total, phase >= 1) + '</div>';
+    return fig;
+  }
+  function renderPicArea(q, st) {
+    var el = $('#picarea');
+    el.classList.toggle('hinting', !!(st && st.hintOn));
+    el.innerHTML = pictureHTML(q, st);
+  }
+
+  function optionsClass(q) {
+    if (q.stage === 1 && q.subtype === 'class') return 'options list3';
+    return 'options nums';
+  }
+  function optionClass(q, o) {
+    if (o.kind === 'word') return 'opt word3';
+    return 'opt numopt';
+  }
+  function optionInnerHTML(q, o, idx) {
+    if (o.kind === 'word') {
+      return '<span class="wicon" aria-hidden="true">' + angleIcon(o.icon) + '</span>'
+        + '<span class="wtxt"><span class="wmain">' + esc(o.main) + '</span><span class="wsub">' + esc(o.sub) + '</span></span>';
+    }
+    return '<span class="otxt">' + esc(o.label) + '</span>';
+  }
+  function optionAria(q, o) {
+    if (o.kind === 'word') return o.main + ', ' + o.sub;
+    return o.label + ' 선택';
+  }
+  function renderOptions(q) {
+    var opts = $('#options');
+    opts.className = optionsClass(q);
+    opts.innerHTML = '';
+    q.options.forEach(function (o, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = optionClass(q, o);
+      b.innerHTML = optionInnerHTML(q, o, idx);
+      b.setAttribute('aria-label', optionAria(q, o));
+      b.addEventListener('click', function () { choose(idx, b); });
+      opts.appendChild(b);
+    });
+  }
+
+  /* ───────── 상태 공통 ───────── */
+  function showScreen(name) {
+    ['start', 'game', 'result'].forEach(function (n) {
+      $('#screen-' + n).classList.toggle('active', n === name);
+    });
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function pulseEl(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  /* ───────── 타이머 (30초 도전) · 진행률 (연습) ───────── */
+  function setTimerUI(rem, total) {
+    var ratio = Math.max(0, Math.min(1, rem / total));
+    var fill = $('#timer-fill');
+    fill.style.transform = 'scaleX(' + ratio + ')';
+    var low = rem <= 3000 && rem > 0;
+    fill.classList.toggle('low', low);
+    var num = $('#timer-num');
+    num.classList.toggle('low', low);
+    num.textContent = (rem / 1000).toFixed(1) + '초';
+  }
+  function isPaused() {
+    if (!game || !game.pauseReasons) return false;
+    for (var k in game.pauseReasons) {
+      if (Object.prototype.hasOwnProperty.call(game.pauseReasons, k)) return true;
+    }
+    return false;
+  }
+  function pauseTimer(reason) {
+    if (!game || game.ended) return;
+    if (!game.pauseReasons[reason]) {
+      game.pauseReasons[reason] = true;
+      if (!game.pauseAt) game.pauseAt = performance.now();
+    }
+  }
+  function resumeTimer(reason) {
+    if (!game || !game.pauseReasons || !game.pauseReasons[reason]) return;
+    delete game.pauseReasons[reason];
+    if (!isPaused() && game.pauseAt) {
+      game.deadline += performance.now() - game.pauseAt;
+      game.pauseAt = 0;
+    }
+  }
+  function startTimer() {
+    var totalMs = 30000;
+    game.deadline = performance.now() + totalMs;
+    game.pauseAt = 0;
+    game.pauseReasons = {};
+    setTimerUI(totalMs, totalMs);
+    cancelAnimationFrame(game.raf);
+    game.raf = requestAnimationFrame(tickTimer);
+  }
+  function tickTimer(now) {
+    if (!game || game.ended || game.mode !== 'time30') return;
+    if (isPaused()) { game.raf = requestAnimationFrame(tickTimer); return; }
+    var total = 30000;
+    var rem = Math.max(0, game.deadline - now);
+    setTimerUI(rem, total);
+    if (rem <= 0) { endGame(); return; }
+    game.raf = requestAnimationFrame(tickTimer);
+  }
+  function paintPracticeProgress() {
+    if (!game) return;
+    var idx = Math.min(game.qIndex, game.qTotal), n = game.qTotal;
+    $('#timer-label').textContent = '연습 문제';
+    var num = $('#timer-num');
+    num.textContent = idx + ' / ' + n;
+    num.classList.remove('low');
+    num.classList.remove('paused');
+    var fill = $('#timer-fill');
+    fill.classList.remove('low');
+    fill.style.transform = 'scaleX(' + Math.max(0.04, idx / n) + ')';
+  }
+
+  /* ───────── 도중 이탈 차단 (탭 전환 · 포커스 아웃) ───────── */
+  var AWAY_MS = 650;
+  var awayTimer = 0;
+
+  function showAwayMask() {
+    var aw = $('#away');
+    aw.hidden = false;
+    aw.classList.remove('show');
+    void aw.offsetWidth;
+    aw.classList.add('show');
+    $('#screen-game').classList.add('away-on');
+    $('#options').classList.add('locked');
+    if (game.mode === 'time30') {
+      $('#timer-label').textContent = '일시정지 — 돌아오면 새 문제!';
+      $('#timer-num').classList.add('paused');
+    }
+    $('#sr-live').textContent = '잠깐 나갔다 왔어요! 새 문제로 이어갑니다';
+  }
+  function hideAwayMask() {
+    var aw = $('#away');
+    if (aw) { aw.hidden = true; aw.classList.remove('show'); }
+    var sg = $('#screen-game');
+    if (sg) sg.classList.remove('away-on');
+    var num = $('#timer-num');
+    if (num) num.classList.remove('paused');
+  }
+  function enterAway() {
+    if (!game || game.ended || game.away || !game.current) return;
+    if (!$('#screen-game').classList.contains('active')) return;
+    game.away = true;
+    clearTimeout(game.advanceTimer);
+    clearTimeout(game.hintTimer);
+    clearTimeout(awayTimer);
+    game.locked = false;
+    game.awaiting = false;
+    setAwaitingUI(false);
+    pauseTimer('away');
+    showAwayMask();
+  }
+  function leaveAway() {
+    if (!game || game.ended || !game.away) return;
+    clearTimeout(awayTimer);
+    awayTimer = setTimeout(function () {
+      if (!game || game.ended || !game.away) return;
+      game.away = false;
+      nextQuestion(true);
+      resumeTimer('confirm');
+      hideAwayMask();
+      resumeTimer('away');
+      if (game.mode === 'time30') {
+        $('#timer-label').textContent = '남은 시간';
+        $('#timer-num').classList.remove('paused');
+      }
+      toast('새 문제로 바뀌었어요!');
+    }, AWAY_MS);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!game || game.ended) return;
+    if (document.hidden) enterAway(); else leaveAway();
+  });
+  window.addEventListener('blur', function () {
+    if (game && !game.ended) enterAway();
+  });
+  window.addEventListener('focus', function () {
+    if (game && !game.ended && game.away) leaveAway();
+  });
+
+  /* ───────── 게임 진행 ───────── */
+  function startGame(stage, mode) {
+    if (game) { cancelAnimationFrame(game.raf); clearTimeout(game.advanceTimer); clearTimeout(game.hintTimer); }
+    clearTimeout(awayTimer);
+    lastResult = null;
+    hideAwayMask();
+    game = {
+      stage: stage, mode: mode,
+      qTotal: mode === 'practice' ? PRACTICE_N : 0, qIndex: 0,
+      score: 0, correct: 0, wrong: 0, total: 0,
+      combo: 0, bestCombo: 0, bonus: 0,
+      locked: false, ended: false, hintOn: false, hintPhase: 0, awaiting: false, away: false, current: null,
+      pauseReasons: {}, pauseAt: 0,
+      advanceTimer: null, hintTimer: null, raf: 0, deadline: 0,
+      recentKeys: []
+    };
+    $('#g-pill').textContent = PILL_NAMES[stage];
+    $('#timer').classList.toggle('practice', mode === 'practice');
+    $('#timer-label').textContent = mode === 'time30' ? '남은 시간' : '연습 문제';
+    $('#timer-num').classList.remove('paused');
+    var fx = $('#fx'); fx.className = 'fx'; fx.textContent = '';
+    $('#pop').className = 'pop';
+    updateHUD();
+    showScreen('game');
+    if (mode === 'time30') startTimer();
+    nextQuestion(false);
+  }
+
+  function nextQuestion(fresh) {
+    if (!game || game.ended) return;
+    if (game.mode === 'practice' && game.total >= game.qTotal) { endGame(); return; }
+    game.qIndex = game.total + 1;
+    var avoid = [];
+    if (game.current) avoid.push(game.current.key);
+    if (fresh) {
+      for (var i = game.recentKeys.length - 1; i >= 0 && avoid.length < 6; i--) {
+        if (avoid.indexOf(game.recentKeys[i]) === -1) avoid.push(game.recentKeys[i]);
+      }
+    }
+    var q = null;
+    for (var t = 0; t < 100; t++) {
+      q = genQuestion(game.stage);
+      if (avoid.indexOf(q.key) === -1) break;
+    }
+    game.current = q;
+    game.recentKeys.push(q.key);
+    if (game.recentKeys.length > 15) game.recentKeys.shift();
+    game.locked = false;
+    renderQuestion();
+  }
+
+  function setHintUI(on) {
+    var b = $('#btn-hint');
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('#hint-label').textContent = on ? '힌트 닫기' : '💡 원리 힌트 보기';
+  }
+
+  function renderQuestion() {
+    var q = game.current;
+    game.hintOn = false; game.hintPhase = 0; game.awaiting = false;
+    clearTimeout(game.hintTimer);
+    setAwaitingUI(false);
+    $('#screen-game').classList.remove('away-on', 'explaining');
+    var aw = $('#away'); aw.hidden = true; aw.classList.remove('show');
+    $('#q-tag').textContent = q.tag;
+    $('#q-text').textContent = q.qtext;
+    renderPicArea(q, { hintOn: false, phase: 0 });
+    var hb = $('#hintbox'); hb.hidden = true; hb.className = 'hintbox'; hb.innerHTML = '';
+    setHintUI(false);
+    var fx = $('#fx'); fx.className = 'fx'; fx.textContent = '';
+    renderOptions(q);
+    if (game.mode === 'practice') paintPracticeProgress();
+    else if (!game.away) {
+      $('#timer-label').textContent = '남은 시간';
+      $('#timer-num').classList.remove('paused');
+    }
+    $('#sr-live').textContent = q.tag + '. ' + q.qtext;
+  }
+
+  function updateHUD() {
+    if (!game) return;
+    $('#hud-score').textContent = game.score;
+    var comboChip = $('#hud-combo');
+    comboChip.querySelector('b').textContent = game.combo;
+    comboChip.classList.toggle('hot', game.combo >= 2);
+    if (game.combo >= 2) pulseEl(comboChip, 'pulse');
+  }
+
+  function showFx(ok) {
+    var fx = $('#fx');
+    fx.textContent = ok ? '✓' : '✕';
+    fx.className = 'fx ' + (ok ? 'ok' : 'no');
+    void fx.offsetWidth;
+    fx.classList.add('show');
+  }
+  function popScore(text, big) {
+    var p = $('#pop');
+    p.textContent = text;
+    p.className = 'pop' + (big ? ' big' : '');
+    void p.offsetWidth;
+    p.classList.add('show');
+  }
+  function showExplain(html, cls) {
+    var hb = $('#hintbox');
+    hb.hidden = false;
+    hb.className = 'hintbox ' + cls;
+    hb.innerHTML = html;
+  }
+  function setAwaitingUI(on) {
+    $('#prompt').hidden = !on;
+    $('#btn-hint').style.display = on ? 'none' : '';
+  }
+  function markResolved(q) {
+    renderPicArea(q, { hintOn: true, phase: 1 });
+  }
+
+  function applyHintView() {
+    clearTimeout(game.hintTimer);
+    var q = game.current, hb = $('#hintbox');
+    if (!game.hintOn) {
+      hb.hidden = true; hb.className = 'hintbox'; hb.innerHTML = '';
+      renderPicArea(q, { hintOn: false, phase: 0 });
+      game.hintPhase = 0;
+      return;
+    }
+    hb.hidden = false;
+    hb.className = 'hintbox';
+    hb.innerHTML = hintHTML(q, 0);
+    game.hintPhase = 0;
+    renderPicArea(q, { hintOn: true, phase: 0 });
+    if (!q.hint.v1) return;
+    game.hintTimer = setTimeout(function () {
+      if (!game || game.ended || game.locked || !game.hintOn || game.current !== q) return;
+      hb.innerHTML = hintHTML(q, 1);
+      game.hintPhase = 1;
+      renderPicArea(q, { hintOn: true, phase: 1 });
+      sfx.tap();
+    }, 1200);
+  }
+
+  function choose(idx, btn) {
+    if (!game || game.ended || game.locked || game.away || !game.current) return;
+    unlockAudio();
+    var q = game.current;
+    var ok = idx === q.answerIndex;
+    var opts = $('#options');
+
+    // ③ 오답 뒤: 원리 힌트를 본 학생이 정답 버튼을 직접 눌러야 다음 문제로
+    if (game.awaiting) {
+      if (!ok) {
+        pulseEl(btn, 'shake');
+        sfx.wrong();
+        toast('초록색 정답을 눌러야 다음 문제로 넘어가요!');
+        $('#sr-live').textContent = '초록색 정답을 눌러 주세요.';
+        return;
+      }
+      game.awaiting = false;
+      game.locked = true;
+      clearTimeout(game.hintTimer);
+      resumeTimer('confirm');
+      setAwaitingUI(false);
+      setHintUI(false);
+      game.hintOn = false;
+      Array.prototype.forEach.call(opts.children, function (el) {
+        el.classList.remove('reveal', 'wrong');
+      });
+      btn.classList.add('correct');
+      markResolved(q);
+      $('#screen-game').classList.add('explaining');
+      showFx(true);
+      showExplain(q.explain, 'good');
+      sfx.correct();
+      if (game.mode === 'time30' && !game.away) {
+        $('#timer-label').textContent = '남은 시간';
+        $('#timer-num').classList.remove('paused');
+      }
+      $('#sr-live').textContent = '정답! ' + q.explainText;
+      var holdR = game.mode === 'practice' ? 1000 : 600;
+      game.advanceTimer = setTimeout(function () {
+        if (game && !game.ended) nextQuestion(false);
+      }, holdR);
+      return;
+    }
+
+    game.total++;
+
+    if (ok) {
+      game.locked = true;
+      clearTimeout(game.hintTimer);
+      setHintUI(false);
+      game.hintOn = false;
+      game.correct++;
+      game.combo++;
+      if (game.combo > game.bestCombo) game.bestCombo = game.combo;
+      var bonusHit = false;
+      if (game.combo % 3 === 0) { game.bonus++; bonusHit = true; }
+      game.score = game.correct + game.bonus;
+      btn.classList.add('correct');
+      markResolved(q);
+      $('#screen-game').classList.add('explaining');
+      showFx(true);
+      showExplain(q.explain, 'good');
+      popScore(bonusHit ? '보너스 +1' : '+1', bonusHit);
+      sfx.correct();
+      if (bonusHit) sfx.bonus();
+      updateHUD();
+      $('#sr-live').textContent = '정답! ' + q.explainText;
+      var hold = game.mode === 'practice' ? 1150 : 650;
+      game.advanceTimer = setTimeout(function () {
+        if (game && !game.ended) { game.locked = false; nextQuestion(false); }
+      }, hold);
+    } else {
+      // ③ 오답 그냥 통과 금지 — 자동으로 넘어가지 않는다
+      game.wrong++;
+      game.combo = 0;
+      game.score = game.correct + game.bonus;
+      game.awaiting = true;
+      btn.classList.add('wrong');
+      Array.prototype.forEach.call(opts.children, function (el, i) {
+        if (i === q.answerIndex) el.classList.add('reveal');
+      });
+      showFx(false);
+      sfx.wrong();
+      updateHUD();
+      // 원리 힌트 자동 펼침
+      game.hintOn = true;
+      setHintUI(true);
+      applyHintView();
+      setAwaitingUI(true);
+      pauseTimer('confirm');
+      if (game.mode === 'time30') {
+        $('#timer-label').textContent = '타이머 멈춤 · 초록 정답을 누르면 계속!';
+        $('#timer-num').classList.add('paused');
+      }
+      $('#sr-live').textContent = '오답. 힌트를 보고 초록색 정답을 눌러 주세요.';
+    }
+  }
+
+  /* ───────── 등급 · 결과 ───────── */
+  function gradeFor(r) {
+    if (r.mode === 'practice') {
+      if (r.correct >= 5) return { name: '각도기 마스터', tier: 4, msg: '예각·직각·둔각을 완벽하게 꿰뚫었어요!' };
+      if (r.correct >= 4) return { name: '각도 달인', tier: 3, msg: '한 문제만 더 맞히면 마스터!' };
+      if (r.correct >= 3) return { name: '각도 눈썰미', tier: 2, msg: '한 번 더 하면 달인!' };
+      if (r.correct >= 2) return { name: '각도 견습생', tier: 1, msg: '원리 힌트를 켜고 다시 도전!' };
+      return { name: '각도 새싹', tier: 0, msg: '90° 기준선부터 차근차근!' };
+    }
+    if (r.score >= 11) return { name: '각도기 마스터', tier: 4, msg: '예각·직각·둔각을 완벽하게 꿰뚫었어요!' };
+    if (r.score >= 8) return { name: '각도 달인', tier: 3, msg: '한 문제만 더 맞히면 마스터!' };
+    if (r.score >= 5) return { name: '각도 눈썰미', tier: 2, msg: '한 번 더 하면 달인!' };
+    if (r.score >= 2) return { name: '각도 견습생', tier: 1, msg: '원리 힌트를 켜고 다시 도전!' };
+    return { name: '각도 새싹', tier: 0, msg: '90° 기준선부터 차근차근!' };
+  }
+  function shareText(r) {
+    var base = r.mode === 'practice'
+      ? ('나 각도기 마스터 연습 5문제 ' + r.correct + '개 정답!')
+      : ('나 각도기 마스터 30초 도전 ' + r.score + '점!' + (r.stampDate ? ' (' + r.stampDate + ')' : ''));
+    if (r.stampCode) base += ' 숙제 인증 ' + r.stampCode;
+    return base + ' 너도 도전해 봐!';
+  }
+
+  /* ───────── 숙제 인증 도장 (미션 통과 시에만 발급) ───────── */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function stampDateStr(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate())
+      + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function hashSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  var CODE_AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function makeStampCode(r, dateStr) {
+    var seed = [dateStr, r.stage, r.mode, r.score, r.correct, r.total, r.acc].join('|');
+    var h = hashSeed(seed);
+    var out = '';
+    for (var i = 0; i < 4; i++) out += CODE_AL.charAt((h >>> (i * 5)) & 31);
+    return '#' + out;
+  }
+  function missionPassed(r) {
+    if (r.mode === 'practice') return r.correct >= 4 && r.acc >= 80;
+    return r.score >= 6;
+  }
+  function renderStamp(r) {
+    var el = $('#stamp');
+    el.hidden = false;
+    if (r.passed) {
+      el.className = 'stamp ok';
+      el.innerHTML = '<div class="stamp-left">'
+        + '<div class="stamp-title">🏅 숙제 인증 도장 · 미션 통과</div>'
+        + '<div class="stamp-line">' + r.stage + '단계 · ' + r.score + '점 · 정답률 ' + r.acc + '%</div>'
+        + '<div class="stamp-date">' + esc(r.stampDate) + '</div>'
+        + '</div>'
+        + '<div class="stamp-code">' + esc(r.stampCode) + '</div>';
+    } else {
+      el.className = 'stamp fail';
+      el.innerHTML = '<div class="stamp-fail-msg">미션 미통과 — 다시 도전하면 인증 도장이 열려요!</div>'
+        + '<div class="stamp-sub">통과 기준 · 연습 4문제↑(정답률 80%↑) · 30초 6점↑</div>';
+    }
+  }
+
+  function endGame() {
+    if (!game || game.ended) return;
+    game.ended = true;
+    game.locked = true;
+    cancelAnimationFrame(game.raf);
+    clearTimeout(game.advanceTimer);
+    clearTimeout(game.hintTimer);
+    clearTimeout(awayTimer);
+    var aw = $('#away'); aw.hidden = true; aw.classList.remove('show');
+    $('#screen-game').classList.remove('away-on');
+    $('#prompt').hidden = true;
+    $('#btn-hint').style.display = '';
+    game.score = game.correct + game.bonus;
+    if (game.mode === 'time30') setTimerUI(0, 30000);
+    var acc = game.total > 0 ? Math.round(game.correct / game.total * 100) : 0;
+    var r = {
+      stage: game.stage, mode: game.mode, score: game.score,
+      correct: game.correct, wrong: game.wrong, total: game.total, acc: acc,
+      combo: game.bestCombo, bonus: game.bonus
+    };
+    var g = gradeFor(r);
+    r.grade = g.name; r.tier = g.tier;
+    r.passed = missionPassed(r);
+    r.stampDate = null;
+    r.stampCode = null;
+    if (r.passed) {
+      r.stampDate = stampDateStr(new Date());
+      r.stampCode = makeStampCode(r, r.stampDate);
+    }
+    lastResult = r;
+
+    var key = 'ang_best_' + r.stage + '_' + r.mode;
+    var prev = parseInt(store.get(key) || '0', 10) || 0;
+    if (r.score > prev) store.set(key, String(r.score));
+
+    $('#r-sub').textContent = (r.mode === 'practice' ? '연습 5문제' : '30초 도전') + ' · ' + r.stage + '단계 ' + STAGE_NAMES[r.stage];
+    var badge = $('#r-badge');
+    badge.textContent = g.name;
+    badge.className = 'badge tier-' + g.tier;
+    $('#r-msg').textContent = g.msg;
+    $('#r-score').textContent = r.score;
+    $('#r-correct').textContent = r.correct + '개';
+    $('#r-acc').textContent = r.acc + '%';
+    $('#r-combo').textContent = r.combo + '연속';
+    $('#r-bonus').textContent = '정답 ' + r.correct + '개 + 콤보 보너스 ' + r.bonus + '점 = ' + r.score + '점';
+    renderStamp(r);
+    $('#share-text').textContent = shareText(r);
+    var sb = $('#btn-share'); sb.classList.remove('copied');
+    $('#share-label').textContent = '공유 문구 복사';
+
+    showScreen('result');
+    if (g.tier >= 3) sfx.win(); else sfx.end();
+  }
+
+  /* ───────── 복사 · 토스트 ───────── */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }).catch(function () { resolve(legacyCopy(text)); });
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+  function onShare() {
+    if (!lastResult) return;
+    unlockAudio(); sfx.tap();
+    var text = shareText(lastResult);
+    copyText(text).then(function (ok) {
+      var btn = $('#btn-share');
+      if (ok) {
+        btn.classList.add('copied');
+        $('#share-label').textContent = '복사 완료!';
+        toast('공유 문구를 복사했어요!');
+        sfx.bonus();
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          $('#share-label').textContent = '공유 문구 복사';
+        }, 1800);
+      } else {
+        toast('복사가 안 됐어요. 문구를 길게 눌러 복사해 주세요.');
+      }
+    });
+  }
+
+  /* ───────── 최고 기록 ───────── */
+  function updateBestLabels() {
+    for (var s = 1; s <= 3; s++) {
+      var el = document.querySelector('[data-best="' + s + '"]');
+      if (!el) continue;
+      var v = parseInt(store.get('ang_best_' + s + '_' + selectedMode) || '0', 10) || 0;
+      el.textContent = v > 0 ? '최고 ' + v + '점' : '';
+    }
+  }
+
+  /* ───────── 음소거 ───────── */
+  function renderMute() {
+    $$('.mute-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', muted ? 'true' : 'false');
+      b.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기');
+    });
+  }
+  $$('.mute-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      muted = !muted;
+      store.set('ang_muted', muted ? '1' : '0');
+      renderMute();
+      if (!muted) { unlockAudio(); sfx.tap(); }
+    });
+  });
+
+  /* ───────── 시작 화면 조작 ───────── */
+  $$('.stage-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      unlockAudio(); sfx.tap();
+      selectedStage = parseInt(card.dataset.stage, 10);
+      $$('.stage-card').forEach(function (c) {
+        var on = c === card;
+        c.classList.toggle('selected', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  });
+  $$('.seg-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      unlockAudio(); sfx.tap();
+      selectedMode = btn.dataset.mode;
+      $$('.seg-btn').forEach(function (x) {
+        var on = x === btn;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      updateBestLabels();
+    });
+  });
+  $('#btn-start').addEventListener('click', function () {
+    unlockAudio(); sfx.tap();
+    startGame(selectedStage, selectedMode);
+  });
+
+  /* ───────── 게임 · 결과 화면 조작 ───────── */
+  $('#btn-hint').addEventListener('click', function () {
+    if (!game || game.ended || game.locked || !game.current || game.away) return;
+    unlockAudio(); sfx.tap();
+    if (game.awaiting) {
+      toast('초록색 정답을 누르면 다음 문제로 넘어가요!');
+      return;
+    }
+    game.hintOn = !game.hintOn;
+    applyHintView();
+  });
+  function leaveGame() {
+    if (game) {
+      cancelAnimationFrame(game.raf);
+      clearTimeout(game.advanceTimer);
+      clearTimeout(game.hintTimer);
+      clearTimeout(awayTimer);
+      game.ended = true;
+      game = null;
+    }
+    hideAwayMask();
+    $('#prompt').hidden = true;
+    $('#btn-hint').style.display = '';
+  }
+  $('#btn-quit').addEventListener('click', function () {
+    sfx.tap();
+    leaveGame();
+    updateBestLabels();
+    showScreen('start');
+  });
+  $('#btn-share').addEventListener('click', onShare);
+  $('#btn-retry').addEventListener('click', function () {
+    if (!lastResult) return;
+    unlockAudio(); sfx.tap();
+    startGame(lastResult.stage, lastResult.mode);
+  });
+  $('#btn-home').addEventListener('click', function () {
+    unlockAudio(); sfx.tap();
+    leaveGame();
+    updateBestLabels();
+    showScreen('start');
+  });
+
+  /* ───────── 초기화 ───────── */
+  renderMute();
+  updateBestLabels();
+
+  // 검수용 훅 (화면·동작에는 영향 없음)
+  window.__angle = {
+    genQuestion: function (stage, subtype) { return genQuestion(stage, subtype); },
+    setSubtype: function (s) { debugSubtype = s || null; },
+    pictureHTML: function (q, st) { return pictureHTML(q, st); },
+    hintHTML: function (q, phase) { return hintHTML(q, phase); },
+    qa: function (stage, sub, n) {
+      var out = [];
+      for (var i = 0; i < n; i++) {
+        var q = genQuestion(stage, sub || undefined);
+        var rec = {
+          stage: q.stage, subtype: q.subtype, tag: q.tag, qtext: q.qtext, key: q.key,
+          answerIndex: q.answerIndex, answerKey: q.answerKey,
+          optionKeys: q.optionKeys, optionLabels: q.optionLabels,
+          explain: q.explain, explainText: q.explainText,
+          hint0: hintHTML(q, 0), hint1: hintHTML(q, 1),
+          picHTML: pictureHTML(q, { hintOn: false, phase: 0 }),
+          hintPic0: pictureHTML(q, { hintOn: true, phase: 0 }),
+          hintPic1: pictureHTML(q, { hintOn: true, phase: 1 }),
+          optionsClass: optionsClass(q)
+        };
+        if (q.stage === 1) { rec.theta = q.theta; rec.phi = q.phi; rec.dir = q.dir; rec.kind = q.kind; }
+        if (q.stage === 2) { rec.theta = q.theta; rec.side = q.side; rec.ring = q.ring; rec.trap = q.trap; }
+        if (q.stage === 3) {
+          rec.parts = q.parts; rec.unknown = q.unknown; rec.total = q.total; rec.answer = q.answer; rec.given = q.given;
+          rec.optionNums = q.options.map(function (o) { return o.n; });
+        }
+        if (q.stage === 1) rec.optionNums = q.options.map(function (o) { return o.kind === 'num' ? o.n : null; });
+        if (q.stage === 2) rec.optionNums = q.options.map(function (o) { return o.n; });
+        out.push(rec);
+      }
+      return out;
+    },
+    state: function () {
+      if (!game) return null;
+      var q = game.current;
+      return {
+        stage: game.stage, mode: game.mode, qIndex: game.qIndex, qTotal: game.qTotal,
+        subtype: q ? q.subtype : null, qKey: q ? q.key : null,
+        qtag: q ? q.tag : null, qtext: q ? q.qtext : null,
+        optionKeys: q ? q.optionKeys.slice() : null,
+        optionLabels: q ? q.optionLabels.slice() : null,
+        answerIndex: q ? q.answerIndex : null,
+        answerKey: q ? q.answerKey : null,
+        optionClasses: $$('#options .opt').map(function (el) { return el.className; }),
+        score: game.score, correct: game.correct, wrong: game.wrong, total: game.total,
+        combo: game.combo, bestCombo: game.bestCombo, bonus: game.bonus,
+        ended: game.ended, locked: game.locked, awaiting: game.awaiting,
+        hintOn: game.hintOn, hintPhase: game.hintPhase,
+        away: game.away, paused: isPaused(),
+        timerLabel: $('#timer-label').textContent, timerText: $('#timer-num').textContent,
+        maskHidden: $('#away').hidden,
+        hintVisible: !$('#hintbox').hidden, hintText: $('#hintbox').textContent,
+        hintHTML: $('#hintbox').innerHTML,
+        picHTML: $('#picarea').innerHTML,
+        promptHidden: $('#prompt').hidden,
+        activeScreen: document.querySelector('.screen.active').id,
+        q: q
+      };
+    },
+    last: function () { return lastResult; },
+    finish: function () { endGame(); }
+  };
+})();
+
+</script>
+</body>
+</html>

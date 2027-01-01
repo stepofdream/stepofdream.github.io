@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8EE">
+<meta name="description" content="원장님 전용 1초 숙제 인증 코드 확인기. 학생이 카톡·문자로 보낸 공유 문구를 붙여넣으면 게임·날짜·단계·점수·정답률·#코드를 자동으로 뽑아 진짜 인증 코드인지 1초 만에 판별합니다. 100% 로컬 · 인터넷 0건.">
+<title>🔑 1초 숙제 인증 코드 확인기</title>
+<style>
+:root{
+  --cream:#FFF8EE;
+  --orange:#EA580C;
+  --orange-d:#C2410C;
+  --orange-dd:#9A3412;
+  --orange-l:#FB923C;
+  --orange-soft:#FFEDD5;
+  --yellow:#FACC15;
+  --yellow-d:#EAB308;
+  --yellow-soft:#FEF9C3;
+  --ink:#3B1D0A;
+  --ink2:#7C4A21;
+  --ink3:#9A5B2A;
+  --green:#16A34A;
+  --green-d:#15803D;
+  --green-soft:#DCFCE7;
+  --red:#DC2626;
+  --red-d:#B91C1C;
+  --red-soft:#FEE2E2;
+  --line:#F5DEC2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;padding:0 0 40px;min-height:100vh;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:17px;line-height:1.45;letter-spacing:-0.2px;
+  word-break:keep-all;
+}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 0;}
+header.top{padding:10px 2px 14px;}
+.brand-pill{display:inline-block;background:var(--orange-soft);color:var(--orange-dd);border:2px solid var(--orange-l);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:900;letter-spacing:-0.1px;}
+h1{margin:10px 0 4px;font-size:26px;font-weight:900;letter-spacing:-0.8px;line-height:1.2;color:var(--ink);}
+h1 .key{color:var(--orange);}
+.top-sub{margin:0;font-size:15px;font-weight:700;color:var(--ink2);}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:0 3px 0 rgba(194,65,12,.07);}
+.card-title{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:19px;font-weight:900;letter-spacing:-0.5px;color:var(--ink);}
+.card-title .num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 7px;border-radius:9px;background:var(--orange);color:#fff;font-size:15px;font-weight:900;}
+.card-title small{font-size:13px;font-weight:800;color:var(--ink3);margin-left:auto;letter-spacing:0;}
+
+textarea#paste{
+  width:100%;min-height:118px;resize:vertical;border:2px solid var(--orange-l);border-radius:14px;background:#FFFDF9;
+  padding:12px;font-size:17px;line-height:1.45;font-weight:700;color:var(--ink);
+  font-family:inherit;
+}
+textarea#paste:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(234,88,12,.16);}
+textarea#paste::placeholder{color:#B58B66;font-weight:700;}
+
+.row{display:flex;gap:8px;align-items:stretch;}
+.row.mt{margin-top:10px;}
+.btn{
+  appearance:none;border:0;cursor:pointer;font-family:inherit;
+  border-radius:14px;font-weight:900;letter-spacing:-0.3px;
+  padding:13px 16px;font-size:18px;line-height:1.2;
+  transition:transform .05s ease, box-shadow .05s ease;
+}
+.btn:active{transform:translateY(3px);box-shadow:none !important;}
+.btn-primary{flex:1;background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--orange-dd);}
+.btn-primary:disabled{background:#F1C9A8;box-shadow:0 4px 0 #E2B38D;color:#fff;}
+.btn-ghost{background:#fff;color:var(--orange-dd);border:2px solid var(--orange-l);box-shadow:0 4px 0 #FED7AA;}
+.btn-soft{background:var(--orange-soft);color:var(--orange-dd);border:2px solid #FDBA74;box-shadow:0 4px 0 #FDBA74;}
+.btn-sm{padding:9px 12px;font-size:15px;border-radius:12px;}
+.btn-danger{background:#fff;color:var(--red-d);border:2px solid #FCA5A5;box-shadow:0 4px 0 #FECACA;}
+.btn-add{flex:0 0 auto;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d);padding:13px 15px;font-size:17px;}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.chips:empty{display:none;}
+.chip{background:var(--orange-soft);border:1.5px solid #FDBA74;color:#7C2D12;border-radius:999px;padding:5px 11px;font-size:14px;font-weight:900;letter-spacing:-0.2px;}
+.chip b{font-weight:900;color:var(--orange-dd);}
+.chip.code{background:#fff7ed;border-color:var(--orange);color:var(--orange-dd);font-size:15px;}
+.chip.warn{background:var(--yellow-soft);border-color:var(--yellow-d);color:#713F12;}
+
+/* 결과 배너 */
+.verdict{border-radius:20px;border:3px solid #E7D3B8;background:#FBF5EC;padding:14px 15px 15px;margin:0 0 12px;color:var(--ink2);}
+.verdict.idle .v-title{font-size:19px;}
+.v-title{margin:0;font-size:24px;font-weight:900;letter-spacing:-0.7px;line-height:1.22;}
+.v-sub{margin:6px 0 0;font-size:16px;font-weight:800;line-height:1.4;}
+.v-details{margin:10px 0 0;padding:0;list-style:none;}
+.v-details li{position:relative;padding:6px 0 6px 20px;font-size:14.5px;font-weight:700;line-height:1.42;border-top:1px dashed rgba(120,80,40,.22);}
+.v-details li:first-child{border-top:1px solid rgba(120,80,40,.3);}
+.v-details li:before{content:"";position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55;}
+.verdict.green{background:var(--green-soft);border-color:var(--green);color:#14532D;}
+.verdict.red{background:var(--red-soft);border-color:var(--red);color:#7F1D1D;}
+.verdict.yellow{background:var(--yellow-soft);border-color:var(--yellow-d);color:#713F12;}
+.verdict.green .v-title{color:#14532D;}
+.verdict.red .v-title{color:#7F1D1D;}
+.verdict.yellow .v-title{color:#713F12;}
+.dupe{margin:10px 0 0;border-radius:14px;background:#FEE2E2;border:2px solid var(--red);color:#7F1D1D;padding:10px 12px;font-size:15px;font-weight:900;line-height:1.4;}
+
+.addbox{margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px;}
+.addbox label{display:block;font-size:14px;font-weight:900;color:var(--ink2);margin-bottom:6px;}
+.add-row{display:flex;gap:8px;}
+.add-row input{flex:1;min-width:0;border:2px solid var(--orange-l);border-radius:13px;padding:11px 12px;font-size:17px;font-weight:800;font-family:inherit;color:var(--ink);background:#FFFDF9;}
+.add-row input:focus{outline:none;border-color:var(--orange);}
+
+/* 직접 입력 폼 */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 9px;align-items:end;}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.field.wide{grid-column:1 / -1;}
+.field label{font-size:13px;font-weight:900;color:var(--ink2);letter-spacing:-0.1px;}
+.field input,.field select{
+  width:100%;min-width:0;border:2px solid #F3D3AE;border-radius:12px;background:#FFFDF9;
+  padding:10px 10px;font-size:16.5px;font-weight:800;font-family:inherit;color:var(--ink);
+  appearance:none;-webkit-appearance:none;
+}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--orange) 50%),linear-gradient(135deg,var(--orange) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px;}
+.field input:focus,.field select:focus{outline:none;border-color:var(--orange);}
+.field input::placeholder{color:#BE9B7C;font-weight:700;}
+.form-note{margin:9px 0 0;font-size:13.5px;font-weight:700;color:var(--ink3);line-height:1.4;}
+
+/* 오늘 확인한 학생 */
+.list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.count-badge{font-size:15px;font-weight:900;color:var(--orange-dd);background:var(--orange-soft);border:1.5px solid #FDBA74;border-radius:999px;padding:2px 10px;}
+.ulist{list-style:none;margin:6px 0 0;padding:0;}
+.ulist:empty{display:none;}
+.uitem{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1.5px dashed var(--line);}
+.uitem:first-child{border-top:0;}
+.u-main{flex:1;min-width:0;}
+.u-name{font-size:18px;font-weight:900;letter-spacing:-0.3px;line-height:1.25;}
+.u-meta{margin-top:2px;font-size:13.5px;font-weight:800;color:var(--ink2);line-height:1.35;}
+.u-code{font-weight:900;color:var(--orange-dd);font-variant-numeric:tabular-nums;}
+.ubadge{display:inline-block;margin-top:4px;font-size:13px;font-weight:900;border-radius:999px;padding:2px 9px;border:1.5px solid;}
+.ubadge.green{background:var(--green-soft);border-color:var(--green);color:#14532D;}
+.ubadge.yellow{background:var(--yellow-soft);border-color:var(--yellow-d);color:#713F12;}
+.ubadge.red{background:var(--red-soft);border-color:var(--red);color:#7F1D1D;}
+.u-del{flex:0 0 auto;appearance:none;background:#fff;border:2px solid #FCA5A5;color:var(--red-d);border-radius:12px;width:40px;height:40px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;}
+.empty-list{margin:8px 0 0;padding:14px 10px;border:2px dashed #F3D3AE;border-radius:14px;text-align:center;font-size:15px;font-weight:800;color:var(--ink3);background:#FFFCF7;}
+.list-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.list-actions .btn{flex:1 1 calc(50% - 4px);}
+.old-note{margin:10px 0 0;font-size:13.5px;font-weight:800;color:var(--ink3);}
+
+/* 규칙 접기 */
+details.rules{background:#fff;border:2px solid var(--line);border-radius:20px;padding:0;margin:0 0 12px;overflow:hidden;}
+details.rules summary{list-style:none;cursor:pointer;padding:14px;font-size:18px;font-weight:900;letter-spacing:-0.4px;display:flex;align-items:center;gap:8px;}
+details.rules summary::-webkit-details-marker{display:none;}
+details.rules summary .arrow{margin-left:auto;font-size:15px;color:var(--orange);font-weight:900;}
+details.rules[open] summary .arrow{transform:rotate(180deg);}
+.rules-body{padding:0 14px 14px;}
+.rules-intro{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--ink2);line-height:1.45;}
+.rulegame{border-top:1.5px dashed var(--line);padding:9px 0;}
+.rulegame .rg-name{font-size:15.5px;font-weight:900;color:var(--ink);line-height:1.3;}
+.rulegame .rg-meta{margin-top:2px;font-size:13px;font-weight:800;color:var(--ink2);line-height:1.4;}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:900;border:1.5px solid;margin-right:4px;vertical-align:1px;}
+.tag.ok{background:var(--green-soft);border-color:var(--green);color:#14532D;}
+.tag.warn{background:var(--yellow-soft);border-color:var(--yellow-d);color:#713F12;}
+.tag.num{background:var(--orange-soft);border-color:#FDBA74;color:#7C2D12;}
+
+footer.foot{padding:6px 4px 0;text-align:center;font-size:13px;font-weight:800;color:var(--ink3);line-height:1.5;}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#3B1D0A;color:#fff;font-size:15px;font-weight:900;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;z-index:50;max-width:92vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.hidden{display:none !important;}
+@media (max-width:359px){
+  .form-grid{grid-template-columns:1fr;}
+  h1{font-size:23px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand-pill">뇌가 속는 수학 · 원장님 전용</span>
+    <h1><span class="key">🔑</span> 1초 숙제 인증 코드 확인기</h1>
+    <p class="top-sub">학생이 보낸 공유 문구를 붙여넣으면 <b>진짜 인증 코드</b>인지 1초 만에 판별! 20종 전부 랜덤 salt 없는 해시 검증</p>
+  </header>
+
+  <!-- ① 붙여넣기 -->
+  <section class="card" id="paste-card">
+    <h2 class="card-title"><span class="num">1</span>공유 문구 붙여넣기<small>카톡·문자 그대로</small></h2>
+    <textarea id="paste" rows="4" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="학생이 보낸 공유 문구를 통째로 붙여넣으세요.&#10;(예: 나 양팔저울 30초 도전 9점! (2027-01-01 14:05) 숙제 인증 #2AV3 너도 도전해 봐!)"></textarea>
+    <div class="row mt">
+      <button type="button" class="btn btn-primary" id="btn-check">🔍 1초 판별</button>
+      <button type="button" class="btn btn-ghost" id="btn-clear-paste">비우기</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <!-- ③ 판별 결과 배너 -->
+  <section class="verdict idle" id="verdict" aria-live="polite">
+    <p class="v-title" id="v-title">붙여넣으면 여기에 결과가 떠요</p>
+    <p class="v-sub" id="v-sub">공유 문구 전체(날짜·점수·#코드)를 그대로 붙여넣어 주세요.</p>
+    <ul class="v-details" id="v-details"></ul>
+    <div class="dupe hidden" id="dupe"></div>
+    <div class="addbox hidden" id="addbox">
+      <label for="student-name">학생 이름을 넣고 오늘 확인 목록에 저장</label>
+      <div class="add-row">
+        <input type="text" id="student-name" placeholder="예) 김민준" autocomplete="off" maxlength="20">
+        <button type="button" class="btn btn-add" id="btn-add">＋ 확인 추가</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 직접 입력 -->
+  <section class="card" id="manual-card">
+    <h2 class="card-title"><span class="num">2</span>직접 입력해도 판별<small>자동으로 채워져요</small></h2>
+    <div class="form-grid">
+      <div class="field wide">
+        <label for="f-game">게임</label>
+        <select id="f-game"></select>
+      </div>
+      <div class="field wide">
+        <label for="f-stamp">날짜·시각 (YYYY-MM-DD HH:MM)</label>
+        <input type="text" id="f-stamp" placeholder="2027-01-01 13:30" autocomplete="off" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="f-stage">단계</label>
+        <select id="f-stage">
+          <option value="">-</option>
+          <option value="1">1단계</option>
+          <option value="2">2단계</option>
+          <option value="3">3단계</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-mode">도전 방식</label>
+        <select id="f-mode">
+          <option value="auto">자동 판별</option>
+          <option value="practice">연습 5문제</option>
+          <option value="time10">10초 도전</option>
+          <option value="time30">30초 도전</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-score">점수</label>
+        <input type="text" id="f-score" inputmode="numeric" placeholder="예) 9" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-acc">정답률 (%)</label>
+        <input type="text" id="f-acc" inputmode="numeric" placeholder="예) 89" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-correct">맞힌 개수(연습)</label>
+        <input type="text" id="f-correct" inputmode="numeric" placeholder="예) 5" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-code">인증 코드 (# 포함 4자리)</label>
+        <input type="text" id="f-code" placeholder="예) #4821" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </div>
+    </div>
+    <div class="row mt">
+      <button type="button" class="btn btn-soft" id="btn-manual-check">이 값으로 판별</button>
+      <button type="button" class="btn btn-ghost" id="btn-manual-reset">초기화</button>
+    </div>
+    <p class="form-note">※ 20종 모두 랜덤 salt 없이 FNV-1a 해시로 코드를 만들어요. 블록형은 숨은 값(도전 방식·맞힌 수·총 문제수)을 되계산하고, 1줄 인라인형 연습 5문제는 오늘 00:00~현재 시각 × 1~3단계 × 보너스를 되계산해 대조합니다. 1줄 30초 도전 문구는 문구에 적힌 시각(YYYY-MM-DD HH:MM)으로 시각 입력 없이 자동 대조합니다.</p>
+  </section>
+
+  <!-- ④ 오늘 확인한 학생 -->
+  <section class="card" id="list-card">
+    <h2 class="card-title"><span class="num">3</span>오늘 확인한 학생<small id="list-date"></small></h2>
+    <div class="list-head"><span class="count-badge" id="list-count">0명</span><span class="form-note" style="margin:0">체크카드 마일리지 줄 때 그대로 보여 주세요</span></div>
+    <ul class="ulist" id="checklist"></ul>
+    <div class="empty-list" id="empty-list">아직 확인한 학생이 없어요.<br>판별 결과 아래에서 이름을 넣고 <b>＋ 확인 추가</b>를 누르면 여기에 쌓입니다.</div>
+    <div class="list-actions">
+      <button type="button" class="btn btn-soft btn-sm" id="btn-export-copy">📋 내보내기 복사</button>
+      <button type="button" class="btn btn-soft btn-sm" id="btn-export-csv">⬇️ CSV 저장</button>
+      <button type="button" class="btn btn-danger btn-sm" id="btn-clear-list">🧹 오늘 목록 지우기</button>
+    </div>
+    <p class="old-note hidden" id="old-note"></p>
+  </section>
+
+  <!-- 게임별 규칙 -->
+  <details class="rules" id="rules-card">
+    <summary>📚 게임별 인증 코드 규칙 20종<span class="arrow">▼</span></summary>
+    <div class="rules-body">
+      <p class="rules-intro" id="rules-intro"></p>
+      <div id="rules-list"></div>
+    </div>
+  </details>
+
+  <footer class="foot">100% 로컬 · 인터넷 연결 0 · 서버 전송 0<br>확인 목록은 이 폰 브라우저(localStorage)에만 저장됩니다</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ───────── 게임 레지스트리 (각 미니게임 index.html 실제 소스에서 추출) ───────── */
+  var CODE_AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var GAMES = [
+    {id:'10s', folder:'mini_game_10s', emoji:'🔟', name:'10초 암산 챌린지', keys:['10초 암산 챌린지','10초 암산'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'',
+      th10:6, th30:12, op:'&&', rule:'10초 도전: 6점↑ & 정답률 80%↑ · 30초 도전: 12점↑ & 정답률 80%↑',
+      seed:'시각|단계|제한시간|점수|정답률|맞힌수|총문제수',
+      stages:['10의 짝','10 만들기 덧셈','거스름돈 뺄셈']},
+    {id:'balance', folder:'mini_game_balance', emoji:'⚖️', name:'양팔저울', keys:['양팔저울'],
+      fmt:'alnum4', verifiable:true, shareFmt:'inline', modeInShare:true, stageInShare:false, prefix:'',
+      th30:8, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 8점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['같은 무게 맞추기','같은 수 덜어내기','계수 방정식']},
+    {id:'fraction', folder:'mini_game_fraction', emoji:'🍕', name:'분수 피자', keys:['분수 피자'],
+      fmt:'alnum4', verifiable:true, shareFmt:'inline', modeInShare:true, stageInShare:false, prefix:'',
+      th30:6, op:'&&', rule:'연습 5문제: 4개↑ & 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['피자 크기 비교','같은 피자 찾기','통분해 더하기']},
+    {id:'placevalue', folder:'mini_game_placevalue', emoji:'🧱', name:'백·십·일 블록', keys:['백·십·일 블록','백·십·일 자리값 블록'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'',
+      th30:8, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 8점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['블록 보고 수 읽기','자리값 알기','묶고 쪼개기']},
+    {id:'bignum', folder:'mini_game_bignum', emoji:'💎', name:'만·억·조 자릿값 점프', keys:['만·억·조 자릿값 점프'],
+      fmt:'alnum4', verifiable:true, shareFmt:'inline', modeInShare:true, stageInShare:false, prefix:'',
+      th30:6, op:'&&', rule:'연습 5문제: 4개↑ & 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['네 자리씩 끊어 읽기','만·억·조 자릿값 찾기','큰 수 비교·뛰어 세기']},
+    {id:'orderops', folder:'mini_game_orderops', emoji:'🧮', name:'괄호·계산 순서 챌린지', keys:['괄호·계산 순서 챌린지'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['먼저 계산할 곳 찾기','괄호 없는 혼합 계산','괄호 있는 혼합 계산']},
+    {id:'prime', folder:'mini_game_prime', emoji:'🌳', name:'소인수분해 나무', keys:['소인수분해 나무'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['소수 vs 합성수','소인수분해 나무','약수 개수·GCD·LCM']},
+    {id:'repeating', folder:'mini_game_repeating', emoji:'🔁', name:'순환소수 → 분수 1초 변환', keys:['순환소수'],
+      fmt:'alnum4', verifiable:true, shareFmt:'inline', modeInShare:true, stageInShare:false, prefix:'',
+      th30:6, op:'&&', rule:'연습 5문제: 4개↑ & 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['유한소수 vs 순환소수','순환마디 · 윗점 표기','순환소수 → 기약분수']},
+    {id:'sqrt', folder:'mini_game_sqrt', emoji:'📐', name:'넓이 → 루트 정사각형', keys:['루트 정사각형'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['넓이 → 한 변의 길이','루트 안팎 이동','유리수·무리수·수직선']},
+    {id:'poly', folder:'mini_game_poly', emoji:'🧩', name:'대수 타일 전개·인수분해', keys:['대수 타일'],
+      fmt:'alnum4', verifiable:true, shareFmt:'inline', modeInShare:true, stageInShare:true, prefix:'',
+      th30:6, op:'&&', rule:'연습 5문제: 4개↑ & 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['대수 타일 전개','나머지정리 · 조립제법','인수분해 타일 조립']},
+    {id:'shapes', folder:'mini_game_shapes', emoji:'🔺', name:'모양 탐정', keys:['모양 탐정'],
+      fmt:'alnum4', verifiable:true, shareFmt:'inline', modeInShare:true, stageInShare:false, prefix:'',
+      th30:6, op:'&&', rule:'연습 5문제: 4개↑ & 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['모양 이름 찾기','굴러가기 · 쌓기','모양 개수 세기']},
+    {id:'polygons', folder:'mini_game_polygons', emoji:'🔷', name:'도형 변·꼭짓점 챌린지', keys:['도형 변·꼭짓점 챌린지'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['변과 꼭짓점 세기','도형 이름 · 함정 찾기','모눈 도형 세기·자르기']},
+    {id:'angles3', folder:'mini_game_angles3', emoji:'📏', name:'선분·반직선·직각 탐정', keys:['선분·반직선·직각 탐정'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['선분·반직선·직선','각과 직각 찾기','도형 이름 판별']},
+    {id:'protractor', folder:'mini_game_protractor', emoji:'📐', name:'각도기 마스터', keys:['각도기 마스터'],
+      fmt:'alnum4', verifiable:true, shareFmt:'inline', modeInShare:true, stageInShare:false, prefix:'',
+      th30:6, op:'&&', rule:'연습 5문제: 4개↑ & 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['예각·직각·둔각','각도기 읽기','삼각형·사각형의 각도']},
+    {id:'factors', folder:'mini_game_factors', emoji:'🔢', name:'약수 짝꿍 · 배수 스피드', keys:['약수 짝꿍'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['약수 짝꿍 찾기','배수 판별 1초 컷','공약수·공배수']},
+    {id:'exponents', folder:'mini_game_exponents', emoji:'⚡', name:'지수법칙·식의 계산 스피드', keys:['지수법칙·식의 계산 스피드'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'exp',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'exp|시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['지수법칙 1초 판별','단항식의 곱셈과 나눗셈','다항식의 덧셈·뺄셈']},
+    {id:'integers', folder:'mini_game_integers', emoji:'🛗', name:'음수 엘리베이터', keys:['음수 엘리베이터'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:false, stageInShare:true, prefix:'eli',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'eli|시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['수직선·절댓값','정수의 덧셈·뺄셈','부호 법칙·거듭제곱']},
+    {id:'factoring3', folder:'mini_game_factoring3', emoji:'✖️', name:'곱셈공식·인수분해 스피드', keys:['곱셈공식·인수분해 스피드'],
+      fmt:'alnum4', verifiable:true, shareFmt:'inline', modeInShare:true, stageInShare:false, prefix:'',
+      th30:6, op:'&&', rule:'연습 5문제: 4개↑ & 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['완전제곱식 · 합차공식','인수분해 짝 찾기','수 계산에 공식 활용']},
+    {id:'equations_h1', folder:'mini_game_equations_h1', emoji:'⚖️', name:'판별식·근과 계수 스피드', keys:['판별식·근과 계수 스피드'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:true, stageInShare:true, prefix:'',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['복소수 i 거듭제곱·켤레','판별식 D로 근의 종류 판별','근과 계수의 관계']},
+    {id:'prisms', folder:'mini_game_prisms', emoji:'🧊', name:'각기둥·각뿔 탐정', keys:['각기둥·각뿔 탐정'],
+      fmt:'num4', verifiable:true, shareFmt:'block', modeInShare:true, stageInShare:true, prefix:'',
+      th30:6, op:'||', rule:'연습 5문제: 4개↑ 또는 80%↑ · 30초 도전: 6점↑',
+      seed:'시각|단계|모드|점수|맞힌수|총문제수|정답률',
+      stages:['각기둥 vs 각뿔 이름·특징','면·모서리·꼭짓점 공식','전개도 판별']}
+  ];
+  var GMAP = {};
+  for (var gi = 0; gi < GAMES.length; gi++){
+    GAMES[gi].kind = GAMES[gi].shareFmt === 'inline' ? 'inline' : 'block';
+    GMAP[GAMES[gi].id] = GAMES[gi];
+  }
+  var PRACTICE_N = 5;      // 연습 5문제 (19종 공통)
+  var MAX_TA30 = 120;      // 30초 도전에서 가능한 최대 총 문제수 (10초 게임 30초 상한과 동일)
+  var MAX_SCORE = 300;     // 점수 상한 (검증용)
+  var ALNUM_SPACE = 1048576; // 32^4 (I·O·0·1 제외 영숫자 4자리 코드 공간)
+
+  /* ───────── 유틸 ───────── */
+  function p2(n){ n = String(n); return n.length < 2 ? '0' + n : n; }
+  function pad2num(n){ return (n < 10 ? '0' : '') + n; }
+  function todayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + pad2num(d.getMonth() + 1) + '-' + pad2num(d.getDate()); }
+  function hhmm(d){ d = d || new Date(); return pad2num(d.getHours()) + ':' + pad2num(d.getMinutes()); }
+  function $(sel){ return document.querySelector(sel); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function isIntStr(v){ return v !== null && v !== undefined && String(v).trim() !== '' && /^\d+$/.test(String(v).trim()); }
+  function fmtDesc(g){ return g.fmt === 'num4' ? '# + 숫자 4자리 (예: #4821)' : '# + 영문·숫자 4자리, I·O·0·1 제외 (예: #2AV3)'; }
+  function stageLabel(g, stage){
+    var n = parseInt(stage, 10);
+    if (!n) return '';
+    var nm = g && g.stages && g.stages[n - 1];
+    return n + '단계' + (nm ? ' ' + nm : '');
+  }
+  function normCode(v){
+    var s = String(v == null ? '' : v).trim().toUpperCase().replace(/^#+/, '').replace(/\s+/g, '');
+    if (!s) return '';
+    return '#' + s;
+  }
+
+  /* ───────── 해시 (20종 공통 FNV-1a 32bit · 랜덤 salt 없음) ───────── */
+  function fnv1a(seed){
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < seed.length; i++){
+      h ^= seed.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function codeFromHash(h, fmt){
+    if (fmt === 'num4') return ('000' + (h % 10000)).slice(-4);
+    var out = '';
+    for (var i = 0; i < 4; i++) out += CODE_AL.charAt((h >>> (i * 5)) & 31);
+    return out;
+  }
+  // 10초 암산 챌린지 씨드: 시각|단계|제한시간|점수|정답률|맞힌수|총문제수
+  function cert10s(stamp, stage, time, score, acc, correct, total){
+    return codeFromHash(fnv1a(stamp + '|' + stage + '|' + time + '|' + score + '|' + acc + '|' + correct + '|' + total), 'num4');
+  }
+  // 나머지 19종 씨드: [(exp|eli|)]시각|단계|모드|점수|맞힌수|총문제수|정답률 — 각 게임 makeStampCode 와 같은 순서
+  function makeFixedCode(g, stamp, stage, mode, score, correct, total, acc){
+    if (g.id === '10s') return cert10s(stamp, stage, mode, score, acc, correct, total);
+    var parts = [];
+    if (g.prefix) parts.push(g.prefix);
+    parts.push(stamp, stage, mode, score, correct, total, acc);
+    return codeFromHash(fnv1a(parts.join('|')), g.fmt);
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtStamp(d){
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate())
+      + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function isValidStamp(s){
+    var str = String(s || '');
+    if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(str)) return false;
+    var d = new Date(str.replace(' ', 'T') + ':00');
+    return !isNaN(d.getTime()) && fmtStamp(d) === str;
+  }
+  function stampToDate(s){
+    if (!isValidStamp(s)) return null;
+    var d = new Date(String(s).replace(' ', 'T') + ':00');
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function stampIsToday(s){
+    var d = stampToDate(s);
+    return !!d && todayStr(d) === todayStr();
+  }
+  function collisionPct(g, n){
+    var space = g.fmt === 'num4' ? 10000 : ALNUM_SPACE;
+    return (n / space * 100).toFixed(2);
+  }
+
+  /* ───────── 공유 문구 파서 ───────── */
+  function parseShare(raw){
+    var text = String(raw == null ? '' : raw).replace(/\r/g, '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+    if (!text) return null;
+    var flat = text.replace(/\s+/g, ' ');
+    var out = {gameId:'', stamp:'', stampFromShare:false, stage:'', mode:'auto', score:null, correct:null, acc:null, code:'', hasCert:false, raw:text};
+
+    out.hasCert = /숙제\s*인증/.test(flat);
+
+    // 게임 찾기 (가장 긴 키 우선)
+    var best = null, bestLen = 0;
+    for (var i = 0; i < GAMES.length; i++){
+      var g = GAMES[i];
+      for (var j = 0; j < g.keys.length; j++){
+        var k = g.keys[j];
+        if (flat.indexOf(k) !== -1 && k.length > bestLen){ best = g; bestLen = k.length; }
+      }
+    }
+    if (best) out.gameId = best.id;
+
+    // 날짜·시각
+    var dm = flat.match(/(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})\s+(\d{1,2})\s*:\s*(\d{2})/);
+    if (dm){ out.stamp = dm[1] + '-' + p2(dm[2]) + '-' + p2(dm[3]) + ' ' + p2(dm[4]) + ':' + p2(dm[5]); out.stampFromShare = true; }
+
+    // 단계
+    var sm = flat.match(/(\d+)\s*단계/);
+    if (sm) out.stage = String(parseInt(sm[1], 10));
+
+    // 도전 방식
+    if (/연습\s*5\s*문제/.test(flat)) out.mode = 'practice';
+    else if (/30\s*초\s*도전/.test(flat)) out.mode = 'time30';
+    else if (/10\s*초\s*도전/.test(flat)) out.mode = 'time10';
+
+    // 점수·맞힌 개수·정답률
+    var scm = flat.match(/(\d+)\s*점/);
+    if (scm) out.score = parseInt(scm[1], 10);
+    var cm = flat.match(/(\d+)\s*개\s*정답/);
+    if (cm) out.correct = parseInt(cm[1], 10);
+    var am = flat.match(/정답률\s*(\d+)\s*%/);
+    if (am) out.acc = parseInt(am[1], 10);
+
+    // 인증 코드
+    var codeRes = [
+      /인증\s*코드[ \t]*[:：]?[ \t]*#?[ \t]*([0-9A-Za-z]{4})(?![0-9A-Za-z])/,
+      /숙제[ \t]*인증[ \t]*[:：]?[ \t]*#?[ \t]*([0-9A-Za-z]{4})(?![0-9A-Za-z])/,
+      /#[ \t]*([0-9A-Za-z]{4})(?![0-9A-Za-z])/
+    ];
+    for (var cr = 0; cr < codeRes.length; cr++){
+      var m = text.match(codeRes[cr]);
+      if (m){ out.code = '#' + m[1].toUpperCase(); break; }
+    }
+    return out;
+  }
+
+  /* ───────── 10초 암산 코드 역검증 ───────── */
+  function verify10s(rec, targetDigits, times){
+    var stamp = rec.stamp, stage = parseInt(rec.stage, 10);
+    var score = parseInt(rec.score, 10), acc = parseInt(rec.acc, 10);
+    var matches = [];
+    for (var ti = 0; ti < times.length; ti++){
+      var time = times[ti];
+      var need = time === 30 ? 12 : 6;
+      if (!(score >= need && acc >= 80)) continue;
+      var maxTotal = time === 10 ? 45 : 120;
+      for (var total = 1; total <= maxTotal; total++){
+        var maxCorrect = Math.min(total, score);
+        for (var correct = 0; correct <= maxCorrect; correct++){
+          if (Math.round(correct / total * 100) !== acc) continue;
+          var bonus = score - correct;
+          if (bonus < 0 || bonus > Math.floor(correct / 3)) continue;
+          if (cert10s(stamp, stage, time, score, acc, correct, total) === targetDigits){
+            matches.push({time:time, correct:correct, total:total, bonus:bonus});
+          }
+        }
+      }
+    }
+    return matches;
+  }
+
+  /* ───────── 19종 결정적 해시 역검증 ───────── */
+  // 연습 5문제(3연속 콤보마다 +1)에서 맞힌 수별로 실제 나올 수 있는 보너스 (5문제 전체 32가지 패턴 전수 계산값)
+  var PRACTICE_BONUS = { 0:[0], 1:[0], 2:[0], 3:[0,1], 4:[0,1], 5:[1] };
+
+  // 블록형 11종: 시각·단계·점수·정답률은 문구에 있음 → 도전 방식·맞힌 수·총 문제수만 되계산
+  function verifyBlock19(g, rec, target){
+    var stamp = rec.stamp, stage = parseInt(rec.stage, 10);
+    var score = parseInt(rec.score, 10), acc = parseInt(rec.acc, 10);
+    var modes = rec.mode === 'auto' ? ['practice', 'time30'] : [rec.mode];
+    var matches = [], tried = 0;
+    for (var mi = 0; mi < modes.length; mi++){
+      var mode = modes[mi];
+      if (mode === 'practice'){
+        var total = PRACTICE_N;
+        for (var correct = 0; correct <= PRACTICE_N; correct++){
+          if (Math.round(correct / total * 100) !== acc) continue;
+          if (!(correct >= 4 || acc >= 80)) continue; // missionPassed (연습)
+          var bonuses = PRACTICE_BONUS[correct] || [];
+          for (var bi = 0; bi < bonuses.length; bi++){
+            if (correct + bonuses[bi] !== score) continue;
+            tried++;
+            if (makeFixedCode(g, stamp, stage, 'practice', score, correct, total, acc) === target){
+              matches.push({mode:'practice', correct:correct, total:total, bonus:bonuses[bi], acc:acc});
+            }
+          }
+        }
+      } else if (mode === 'time30'){
+        if (!(score >= g.th30)) continue; // missionPassed (30초)
+        for (var t2 = 1; t2 <= MAX_TA30; t2++){
+          var maxC = Math.min(t2, score);
+          for (var c2 = 0; c2 <= maxC; c2++){
+            if (Math.round(c2 / t2 * 100) !== acc) continue;
+            var bonus2 = score - c2;
+            if (bonus2 < 0 || bonus2 > Math.floor(c2 / 3)) continue;
+            if (c2 === t2 && bonus2 !== Math.floor(c2 / 3)) continue; // 오답 0개면 3연속 보너스로 고정
+            tried++;
+            if (makeFixedCode(g, stamp, stage, 'time30', score, c2, t2, acc) === target){
+              matches.push({mode:'time30', correct:c2, total:t2, bonus:bonus2, acc:acc});
+            }
+          }
+        }
+      }
+    }
+    return {matches:matches, tried:tried};
+  }
+
+  // 1줄 인라인형 8종 · 연습 5문제: 문구에 맞힌 수만 있음 → 오늘 00:00~현재 시각 × 1~3단계 × 보너스 되계산
+  // (시각을 직접 입력했으면 그 시각을 먼저, 다음에 오늘 범위를 최근 시각부터 훑는다)
+  function todayWindowStamps(now){
+    var out = [];
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+    var end = Math.floor((now.getTime() + 5 * 60000) / 60000) * 60000;
+    for (var t = end; t >= start; t -= 60000) out.push(fmtStamp(new Date(t)));
+    return out;
+  }
+  function verifyInlinePractice(g, rec, target){
+    var correct = parseInt(rec.correct, 10);
+    var total = PRACTICE_N;
+    var acc = Math.round(correct / total * 100);
+    var bonuses = PRACTICE_BONUS[correct] || [];
+    var stages = (rec.stage && /^[1-3]$/.test(String(rec.stage))) ? [parseInt(rec.stage, 10)] : [1, 2, 3];
+    var providedStamp = isValidStamp(rec.stamp) ? rec.stamp : '';
+    var stamps = [];
+    if (providedStamp) stamps.push(providedStamp);
+    var win = todayWindowStamps(new Date());
+    for (var i = 0; i < win.length; i++) if (stamps.indexOf(win[i]) === -1) stamps.push(win[i]);
+    var matches = [], tried = 0;
+    for (var si = 0; si < stamps.length; si++){
+      for (var st = 0; st < stages.length; st++){
+        for (var bi = 0; bi < bonuses.length; bi++){
+          var score = correct + bonuses[bi];
+          tried++;
+          if (makeFixedCode(g, stamps[si], stages[st], 'practice', score, correct, total, acc) === target){
+            matches.push({stamp:stamps[si], stage:stages[st], score:score, bonus:bonuses[bi], correct:correct, total:total, acc:acc});
+          }
+        }
+      }
+    }
+    return {matches:matches, tried:tried, stampCount:stamps.length, stageCount:stages.length, bonusCount:bonuses.length, providedStamp:providedStamp};
+  }
+
+  // 1줄 인라인형 8종 · 30초 도전: 시각을 직접 입력했을 때만 그 시각 기준으로 맞힌 수·총 문제수 조합을 대조
+  function verifyInlineTime30(g, rec, target){
+    var stamp = rec.stamp;
+    var score = parseInt(rec.score, 10);
+    var stages = (rec.stage && /^[1-3]$/.test(String(rec.stage))) ? [parseInt(rec.stage, 10)] : [1, 2, 3];
+    var matches = [], tried = 0;
+    var cMin = Math.ceil(score * 3 / 4); // 보너스 score-c <= floor(c/3)
+    for (var st = 0; st < stages.length; st++){
+      for (var c = Math.max(1, cMin); c <= score; c++){
+        var bonus = score - c;
+        if (bonus < 0 || bonus > Math.floor(c / 3)) continue;
+        for (var t = c; t <= MAX_TA30; t++){
+          if (c === t && bonus !== Math.floor(c / 3)) continue;
+          var acc = Math.round(c / t * 100);
+          tried++;
+          if (makeFixedCode(g, stamp, stages[st], 'time30', score, c, t, acc) === target){
+            matches.push({stamp:stamp, stage:stages[st], score:score, correct:c, total:t, bonus:bonus, acc:acc});
+          }
+        }
+      }
+    }
+    return {matches:matches, tried:tried, stageCount:stages.length};
+  }
+
+  /* ───────── 미션(통과 기준) 판정 ───────── */
+  function missionCheck(g, rec){
+    var mode = rec.mode || 'auto';
+    var score = isIntStr(rec.score) ? parseInt(rec.score, 10) : null;
+    var correct = isIntStr(rec.correct) ? parseInt(rec.correct, 10) : null;
+    var acc = isIntStr(rec.acc) ? parseInt(rec.acc, 10) : null;
+
+    if (g.id === '10s'){
+      var times = [];
+      if (mode === 'time10') times = [10];
+      else if (mode === 'time30') times = [30];
+      else times = [10, 30];
+      var ok = null, lines = [], sh = [];
+      for (var i = 0; i < times.length; i++){
+        var t = times[i];
+        var need = t === 30 ? 12 : 6;
+        if (score === null || acc === null){ ok = null; lines.push(t + '초: ' + need + '점↑ & 80%↑'); continue; }
+        var pass = score >= need && acc >= 80;
+        if (pass) ok = true;
+        lines.push(t + '초: ' + need + '점↑ & 80%↑ ' + (pass ? '✓' : '✗'));
+        if (pass) sh.push(t + '초 도전 ' + score + '점·' + acc + '%');
+      }
+      return {pass:ok, mode:times.length === 2 ? 'auto' : (times[0] === 10 ? 'time10' : 'time30'), text:lines.join(' · '), short: sh.join(' / ')};
+    }
+
+    if (mode === 'practice'){
+      var p = null;
+      if (correct !== null) p = correct >= 4;
+      else if (acc !== null) p = acc >= 80;
+      return {pass:p, mode:'practice', text:'연습 5문제: ' + (correct !== null ? correct + '개 정답 → ' : '') + (p === null ? '수치 없음' : (p ? '4개↑ 통과 ✓' : '4개 미달 ✗')),
+        short: p === null ? '' : (correct !== null ? '연습 ' + correct + '개 정답' : '연습 정답률 ' + acc + '%')};
+    }
+    if (mode === 'time30' || mode === 'time10'){
+      var p2v = score === null ? null : score >= g.th30;
+      return {pass:p2v, mode:'time30', text:'30초 도전: ' + (score !== null ? score + '점 → ' : '') + (p2v === null ? '수치 없음' : (p2v ? g.th30 + '점↑ 통과 ✓' : g.th30 + '점 미달 ✗')),
+        short: p2v === null ? '' : ('30초 도전 ' + score + '점')};
+    }
+    // auto (모드 미상) — 블록형 공유 문구
+    var practicePoss = null;
+    if (correct !== null) practicePoss = correct >= 4;
+    else if (acc !== null) practicePoss = acc >= 80;
+    var timePoss = score === null ? null : score >= g.th30;
+    var passAuto = null;
+    if (practicePoss !== null || timePoss !== null) passAuto = (practicePoss === true) || (timePoss === true);
+    var txt = '연습(80%↑ 또는 4개↑) / 30초(' + g.th30 + '점↑)';
+    if (passAuto === true) txt += ' → 통과 가능한 수치 ✓';
+    else if (passAuto === false) txt += ' → 어느 쪽도 미달 ✗';
+    else txt += ' → 수치 정보 부족';
+    var bits = [];
+    if (score !== null) bits.push(score + '점');
+    if (acc !== null) bits.push('정답률 ' + acc + '%');
+    return {pass:passAuto, mode:'auto', text:txt, short: bits.join(' · ')};
+  }
+
+  /* ───────── 판별 ───────── */
+  function evaluate(rec){
+    var g = rec.gameId ? GMAP[rec.gameId] : null;
+    var code = normCode(rec.code);
+    var res = {level:'yellow', title:'', sub:'', details:[], code:code, gameId: g ? g.id : '', brand:'', ok:false};
+
+    if (!g){
+      if (!code){
+        res.title = '⚠️ 인증 코드 없음';
+        res.sub = '공유 문구에서 게임과 코드를 찾지 못했어요. 문구 전체를 붙여넣거나 아래 직접 입력에서 게임을 골라 주세요.';
+      } else {
+        res.title = '⚠️ 게임을 알 수 없어요';
+        res.sub = '아래 직접 입력에서 게임을 골라 주세요. 게임을 알아야 코드 형식을 확인할 수 있어요.';
+      }
+      return res;
+    }
+
+    // 코드가 아예 없는 경우
+    if (!code){
+      var mc0 = missionCheck(g, rec);
+      if (mc0.pass === false){
+        res.title = '⚠️ 인증 코드 없음 — 미션 미통과 기록';
+        res.sub = '학생이 보낸 문구에 인증 도장이 없어요. 기준을 넘겨야 코드가 나옵니다.';
+        res.details.push('통과 기준: ' + g.rule);
+        res.details.push('보낸 기록 확인: ' + mc0.text);
+        return res;
+      }
+      res.title = '⚠️ 인증 코드 없음';
+      res.sub = '학생이 결과 화면의 공유 문구 전체(#코드 포함)를 다시 보내 주세요.';
+      res.details.push('통과 기준: ' + g.rule);
+      res.details.push('보낸 기록 확인: ' + mc0.text);
+      return res;
+    }
+
+    // 코드 형식 검사
+    var fmtRe = g.fmt === 'num4' ? /^#\d{4}$/ : /^#[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/;
+    if (!fmtRe.test(code)){
+      res.level = 'red';
+      res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+      res.sub = '코드 형식이 이 게임 규칙과 달라요.';
+      res.details.push(g.emoji + ' ' + g.name + ' 코드 규칙: ' + fmtDesc(g));
+      res.details.push('받은 코드: ' + code + ' — 이 게임에서는 나올 수 없는 형식이에요.');
+      return res;
+    }
+
+    var mc = missionCheck(g, rec);
+    var rawStamp = rec.stamp == null ? '' : String(rec.stamp).trim();
+    var stampOk = isValidStamp(rawStamp);
+    var stampDate = stampOk ? stampToDate(rawStamp) : null;
+    var future = !!stampDate && stampDate.getTime() > Date.now() + 5 * 60000;
+    var isToday = !!stampDate && todayStr(stampDate) === todayStr();
+    if (future){
+      res.level = 'red';
+      res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+      res.sub = '기록 시각이 지금보다 미래예요 — 조작 의심!';
+      res.details.push('받은 시각: ' + rec.stamp);
+      return res;
+    }
+
+    // ── 20종 공통: 랜덤 salt 없음 · FNV-1a 해시 역검증 ──
+    if (g.id === '10s'){
+      // ── 10초 암산 챌린지: 해시 역검증 ──
+      var miss = [];
+      if (!stampOk) miss.push('날짜·시각');
+      if (!/^[1-3]$/.test(String(rec.stage || ''))) miss.push('단계(1~3)');
+      if (!isIntStr(rec.score)) miss.push('점수');
+      if (!isIntStr(rec.acc)) miss.push('정답률');
+      if (miss.length){
+        res.level = 'yellow';
+        res.title = '⚠️ 정보 부족 — 판별 불가';
+        res.sub = '이 항목이 없어 코드를 계산할 수 없어요: ' + miss.join(', ');
+        res.details.push('받은 값: ' + summarize(rec, g));
+        res.details.push('아래 직접 입력에서 빠진 항목을 채워 주세요.');
+        return res;
+      }
+      var score10 = parseInt(rec.score, 10), acc10 = parseInt(rec.acc, 10);
+      var mode10 = rec.mode || 'auto';
+      var times = mode10 === 'time10' ? [10] : (mode10 === 'time30' ? [30] : [10, 30]);
+      var eligible = times.filter(function(t){ return score10 >= (t === 30 ? 12 : 6) && acc10 >= 80; });
+      if (!eligible.length){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '미션 기준 미달 — 이 기록으로는 원래 코드가 나올 수 없어요.';
+        res.details.push('통과 기준: ' + g.rule);
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        return res;
+      }
+      var matches = verify10s(rec, code.slice(1), eligible);
+      if (matches.length){
+        res.level = 'green';
+        res.ok = true;
+        res.title = '✅ 진짜 인증 코드 일치!';
+        var m0 = matches[0];
+        res.sub = '해시 일치 — ' + m0.time + '초 도전 · ' + m0.correct + '/' + m0.total + ' 정답(보너스 ' + m0.bonus + '점)';
+        res.details.push(g.emoji + ' ' + g.name + ' · ' + stageLabel(g, rec.stage) + ' · ' + rec.stamp);
+        res.details.push('점수 ' + score10 + '점 · 정답률 ' + acc10 + '% · 코드 ' + code);
+        res.details.push('게임과 똑같은 해시(FNV-1a)로 계산한 코드가 학생 코드와 정확히 일치했어요.');
+        res.details.push('숨은 값까지 일치: ' + m0.time + '초 도전 · 맞힌 문제 ' + m0.correct + '개 / 총 ' + m0.total + '문제 · 콤보 보너스 ' + m0.bonus + '점');
+        if (matches.length > 1){
+          var alt = [];
+          for (var mi = 1; mi < matches.length; mi++) alt.push(matches[mi].time + '초 ' + matches[mi].correct + '/' + matches[mi].total);
+          res.details.push('같은 코드가 나오는 다른 조합: ' + alt.join(', '));
+        }
+        res.details.push('시각: ' + (isToday ? '오늘 기록 ✓' : '오늘 기록 아님(' + rec.stamp.slice(0,10) + ')'));
+        return res;
+      }
+      res.level = 'red';
+      res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+      res.sub = '같은 시각·단계·점수·정답률에서는 이 코드가 나올 수 없어요.';
+      res.details.push('통과 기준: ' + g.rule + ' — 수치는 기준을 넘음 ✓');
+      res.details.push('받은 기록: ' + summarize(rec, g));
+      res.details.push('이 게임 코드는 시각·단계·제한시간·점수·정답률·맞힌 수·총 문제수로만 만들어져요. 그 조합 중 어느 것도 이 코드와 맞지 않았습니다.');
+      res.details.push('시각(분)·단계·점수·정답률 중 하나라도 다르면 코드가 달라져요. 학생 화면을 다시 확인하세요.');
+      return res;
+    }
+
+    if (g.kind === 'block'){
+      // ── 블록형 11종: 시각·단계·점수·정답률은 문구에 있고, 도전 방식·맞힌 수·총 문제수를 되계산 ──
+      var missB = [];
+      if (!stampOk) missB.push('날짜·시각');
+      if (!/^[1-3]$/.test(String(rec.stage || ''))) missB.push('단계(1~3)');
+      if (!isIntStr(rec.score)) missB.push('점수');
+      if (!isIntStr(rec.acc)) missB.push('정답률');
+      if (missB.length){
+        res.level = 'yellow';
+        res.title = '⚠️ 정보 부족 — 판별 불가';
+        res.sub = '이 항목이 없어 코드를 계산할 수 없어요: ' + missB.join(', ');
+        res.details.push('받은 값: ' + summarize(rec, g));
+        res.details.push('아래 직접 입력에서 빠진 항목을 채워 주세요.');
+        return res;
+      }
+      var scoreB = parseInt(rec.score, 10), accB = parseInt(rec.acc, 10);
+      if (accB < 0 || accB > 100 || scoreB < 0 || scoreB > MAX_SCORE){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '점수·정답률이 이 게임에서 나올 수 있는 범위를 벗어났어요.';
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        return res;
+      }
+      if (rec.mode !== 'auto' && rec.mode !== 'practice' && rec.mode !== 'time30'){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '이 게임에는 ' + (rec.mode === 'time10' ? '10초 도전' : '고른 도전 방식') + '이 없어요 — 연습 5문제 또는 30초 도전만 있어요.';
+        res.details.push('통과 기준: ' + g.rule);
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        return res;
+      }
+      var vb = verifyBlock19(g, rec, code.slice(1));
+      if (!vb.tried){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '미션 기준 미달 — 이 기록으로는 원래 코드가 나올 수 없어요.';
+        res.details.push('통과 기준: ' + g.rule);
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        return res;
+      }
+      if (vb.matches.length){
+        var mb = vb.matches[0];
+        var mbName = mb.mode === 'practice' ? '연습 5문제' : '30초 도전';
+        res.level = 'green';
+        res.ok = true;
+        res.title = '✅ 진짜 인증 코드 일치!';
+        res.sub = '해시 일치 — ' + mbName + ' · ' + mb.correct + '/' + mb.total + ' 정답(정답률 ' + mb.acc + '% · 보너스 ' + mb.bonus + '점 = ' + scoreB + '점)';
+        res.details.push(g.emoji + ' ' + g.name + ' · ' + stageLabel(g, rec.stage) + ' · ' + rec.stamp);
+        res.details.push('점수 ' + scoreB + '점 · 정답률 ' + accB + '% · 코드 ' + code);
+        res.details.push('게임과 똑같은 해시(FNV-1a)로 계산한 코드가 학생 코드와 정확히 일치했어요. (랜덤 salt 없음 · 씨드 ' + (g.prefix ? "'" + g.prefix + "'|" : '') + '시각|단계|모드|점수|맞힌수|총문제수|정답률)');
+        res.details.push('숨은 값까지 일치: ' + mbName + ' · 맞힌 문제 ' + mb.correct + '개 / 총 ' + mb.total + '문제 · 콤보 보너스 ' + mb.bonus + '점 (가능한 조합 ' + vb.tried + '가지 중 일치)');
+        if (vb.matches.length > 1){
+          var altB = [];
+          for (var mbi = 1; mbi < vb.matches.length && mbi < 6; mbi++){
+            var xb = vb.matches[mbi];
+            altB.push((xb.mode === 'practice' ? '연습' : '30초') + ' ' + xb.correct + '/' + xb.total + '(보너스 ' + xb.bonus + ')');
+          }
+          res.details.push('같은 코드가 나오는 다른 조합: ' + altB.join(', '));
+        }
+        res.details.push('시각: ' + (isToday ? '오늘 기록 ✓' : '오늘 기록 아님(' + rec.stamp.slice(0,10) + ')'));
+        return res;
+      }
+      res.level = 'red';
+      res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+      res.sub = '같은 시각·단계·점수·정답률에서는 이 코드가 나올 수 없어요.';
+      res.details.push('통과 기준: ' + g.rule + ' — 받은 기록은 기준 충족 ✓');
+      res.details.push('받은 기록: ' + summarize(rec, g));
+      res.details.push('이 게임 코드는 시각·단계·모드·점수·맞힌 수·총 문제수·정답률만으로 만들어져요(랜덤 salt 없음). 가능한 조합 ' + vb.tried + '가지를 모두 대조했지만 이 코드와 맞는 조합이 없었습니다.');
+      res.details.push('시각(분)·단계·점수·정답률·도전 방식 중 하나라도 다르면 코드가 달라져요. 학생 화면을 다시 확인하세요.');
+      return res;
+    }
+
+    // ── 1줄 인라인형 8종 ──
+    if (rec.mode === 'practice'){
+      if (!isIntStr(rec.correct)){
+        res.level = 'yellow';
+        res.title = '⚠️ 정보 부족 — 판별 불가';
+        res.sub = '연습 5문제 기록인데 맞힌 개수(예: 5개 정답)가 없어 코드를 계산할 수 없어요.';
+        res.details.push('받은 값: ' + summarize(rec, g));
+        return res;
+      }
+      var correctI = parseInt(rec.correct, 10);
+      if (correctI < 0 || correctI > PRACTICE_N){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '연습 5문제에서는 0~5개 정답만 나올 수 있어요.';
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        return res;
+      }
+      if (rec.stage && !/^[1-3]$/.test(String(rec.stage))){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '이 게임 단계는 1~3단계만 있어요.';
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        return res;
+      }
+      if (correctI < 4){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '미션 기준 미달 — 기준을 넘어야만 코드가 발급돼요.';
+        res.details.push('통과 기준: ' + g.rule);
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        return res;
+      }
+      var vi = verifyInlinePractice(g, rec, code.slice(1));
+      if (vi.matches.length){
+        var mi0 = vi.matches[0];
+        var usedProvided = vi.providedStamp && mi0.stamp === vi.providedStamp;
+        res.level = 'green';
+        res.ok = true;
+        res.foundStamp = mi0.stamp;
+        res.title = '✅ 진짜 인증 코드 일치!';
+        res.sub = '해시 일치 — ' + (usedProvided ? '입력한 시각 ' + mi0.stamp : '오늘 ' + mi0.stamp + ' 기록') + ' · ' + mi0.stage + '단계 · 연습 5문제 ' + mi0.correct + '개 정답(' + mi0.score + '점 · 보너스 ' + mi0.bonus + '점)';
+        res.details.push(g.emoji + ' ' + g.name + ' · ' + stageLabel(g, mi0.stage) + ' · ' + mi0.stamp);
+        res.details.push('연습 5문제 ' + mi0.correct + '개 정답 · 정답률 ' + mi0.acc + '% · 보너스 ' + mi0.bonus + '점 = ' + mi0.score + '점 · 코드 ' + code);
+        res.details.push('게임과 똑같은 해시(FNV-1a)로 계산한 코드가 학생 코드와 정확히 일치했어요. (랜덤 salt 없음 · 씨드 ' + (g.prefix ? "'" + g.prefix + "'|" : '') + '시각|단계|모드|점수|맞힌수|총문제수|정답률)');
+        res.details.push('1줄 문구에는 시각·단계가 없어서 ' + (usedProvided ? '입력한 시각 ' : '오늘 00:00~현재 시각 ') + '× ' + (vi.stageCount === 1 ? '단계 1가지(문구에 표기)' : '1~3단계') + ' × 보너스 ' + vi.bonusCount + '가지 = ' + vi.tried.toLocaleString() + '가지 조합을 되계산해 찾았어요.');
+        if (vi.providedStamp && mi0.stamp !== vi.providedStamp){
+          res.details.push('입력한 시각 ' + vi.providedStamp + '에서는 안 맞고, ' + mi0.stamp + '에서 맞았어요.');
+        }
+        if (vi.matches.length > 1){
+          var altI = [];
+          for (var vii = 1; vii < vi.matches.length && vii < 6; vii++){
+            var xI = vi.matches[vii];
+            altI.push(xI.stamp.slice(11) + ' · ' + xI.stage + '단계 · ' + xI.score + '점');
+          }
+          res.details.push('같은 코드가 나오는 다른 조합: ' + altI.join(' / '));
+        }
+        res.details.push('시각: ' + mi0.stamp + (stampIsToday(mi0.stamp) ? ' (오늘 ✓)' : ' (오늘 아님)'));
+        return res;
+      }
+      res.level = 'red';
+      res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+      res.sub = '오늘 00:00~지금 시각 범위의 어떤 조합에서도 이 코드가 나오지 않았어요.';
+      res.details.push('통과 기준: ' + g.rule + ' — 받은 기록은 기준 충족 ✓');
+      res.details.push('받은 기록: ' + summarize(rec, g));
+      res.details.push('1줄 공유 문구에는 시각·단계가 없어서 오늘 00:00~현재 시각 × ' + (vi.stageCount === 1 ? '단계 1가지(문구에 표기)' : '1~3단계') + ' × 보너스 ' + vi.bonusCount + '가지 = ' + vi.tried.toLocaleString() + '가지 조합을 되계산했지만 이 코드와 맞는 조합이 없었습니다.');
+      res.details.push('1글자만 달라도 해시가 완전히 달라져요. 다만 어제 이전에 받은 기록이면 오늘 범위 밖이라 판별할 수 없으니, 그때는 결과 화면 캡처의 시각을 직접 입력하거나 캡처로 확인하세요.');
+      res.details.push('우연히 다른 조합이 이 코드와 같을 확률은 약 ' + collisionPct(g, vi.tried) + '% — 이만큼의 조합을 대조했기 때문이에요.');
+      return res;
+    }
+
+    if (rec.mode === 'time30'){
+      if (!isIntStr(rec.score)){
+        res.level = 'yellow';
+        res.title = '⚠️ 정보 부족 — 판별 불가';
+        res.sub = '30초 도전 기록인데 점수(예: 9점)가 없어 확인할 수 없어요.';
+        res.details.push('받은 값: ' + summarize(rec, g));
+        return res;
+      }
+      var score30 = parseInt(rec.score, 10);
+      if (score30 < g.th30){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '미션 기준 미달 — 기준을 넘어야만 코드가 발급돼요.';
+        res.details.push('통과 기준: ' + g.rule);
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        return res;
+      }
+      if (score30 > MAX_SCORE){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '30초 도전 점수가 게임에서 나올 수 있는 범위(최대 ' + MAX_SCORE + '점)를 벗어났어요.';
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        return res;
+      }
+      if (rec.stage && !/^[1-3]$/.test(String(rec.stage))){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '이 게임 단계는 1~3단계만 있어요.';
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        return res;
+      }
+      var stampSrcLabel = rec.stampFromShare ? '문구에 적힌 시각' : '입력한 시각';
+      if (rawStamp && !stampOk){
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = '문구의 시각 형식이 올바르지 않아요 — 위조/오타 의심!';
+        res.details.push('받은 시각: ' + rawStamp);
+        res.details.push('올바른 형식: YYYY-MM-DD HH:MM (예: 2027-01-01 14:05) — 날짜·시각을 다시 확인해 주세요.');
+        return res;
+      }
+      if (stampOk){
+        var vt = verifyInlineTime30(g, rec, code.slice(1));
+        if (vt.matches.length){
+          var mt = vt.matches[0];
+          res.level = 'green';
+          res.ok = true;
+          res.foundStamp = mt.stamp;
+          res.title = '✅ 진짜 인증 코드 일치!';
+          res.sub = '해시 일치 — 30초 도전 · ' + mt.stamp + ' · ' + mt.stage + '단계 · ' + mt.correct + '/' + mt.total + ' 정답(정답률 ' + mt.acc + '% · 보너스 ' + mt.bonus + '점 = ' + score30 + '점)';
+          res.details.push(g.emoji + ' ' + g.name + ' · ' + stageLabel(g, mt.stage) + ' · ' + mt.stamp);
+          res.details.push('점수 ' + score30 + '점 · 코드 ' + code);
+          res.details.push('게임과 똑같은 해시(FNV-1a)로 계산한 코드가 학생 코드와 정확히 일치했어요. (랜덤 salt 없음 · 씨드 ' + (g.prefix ? "'" + g.prefix + "'|" : '') + '시각|단계|모드|점수|맞힌수|총문제수|정답률)');
+          res.details.push(stampSrcLabel + ' ' + mt.stamp + ' × ' + (vt.stageCount === 1 ? '단계 1가지' + (rec.stage ? '(문구에 표기)' : '') : '1~3단계') + ' × 맞힌 수·총 문제수 조합 ' + vt.tried.toLocaleString() + '가지를 되계산해 찾았어요.' + (rec.stampFromShare ? ' 시각·단계를 따로 입력하지 않아도 문구만으로 자동 대조됐어요.' : ''));
+          if (vt.matches.length > 1){
+            var altT = [];
+            for (var vti = 1; vti < vt.matches.length && vti < 6; vti++){
+              var xT = vt.matches[vti];
+              altT.push(xT.stage + '단계 ' + xT.correct + '/' + xT.total);
+            }
+            res.details.push('같은 코드가 나오는 다른 조합: ' + altT.join(', '));
+          }
+          res.details.push('시각: ' + mt.stamp + (stampIsToday(mt.stamp) ? ' (오늘 ✓)' : ' (오늘 아님)'));
+          return res;
+        }
+        res.level = 'red';
+        res.title = '❌ 코드 불일치 — 위조/오타 의심!';
+        res.sub = stampSrcLabel + ' ' + rec.stamp + ' 기준으로 이 점수에서 나올 수 있는 조합을 모두 대조했지만 맞지 않았어요.';
+        res.details.push('통과 기준: ' + g.rule + ' — 수치는 기준을 넘음 ✓');
+        res.details.push('받은 기록: ' + summarize(rec, g));
+        res.details.push(stampSrcLabel + ' ' + rec.stamp + ' × ' + (vt.stageCount === 1 ? '단계 1가지' + (rec.stage ? '(문구에 표기)' : '') : '1~3단계') + ' × 맞힌 수·총 문제수 조합 ' + vt.tried.toLocaleString() + '가지를 대조했지만 이 코드와 맞는 조합이 없었습니다.');
+        res.details.push('시각(분)·점수·코드 중 하나만 달라도 해시가 완전히 달라져요. 문구를 다시 확인해 주세요.');
+        return res;
+      }
+      res.level = 'yellow';
+      res.title = '⚠️ 30초 도전 1줄 문구 — 시각이 없어 해시 대조 불가';
+      res.sub = '문구에 시각(YYYY-MM-DD HH:MM)이 없어서 자동으로 대조할 수 없어요. 지금 게임의 30초 도전 문구는 점수 뒤에 시각이 함께 들어가 그대로 붙여넣으면 대조됩니다.';
+      res.details.push('코드 형식 ✓ — ' + fmtDesc(g) + ' · 받은 코드 ' + code);
+      res.details.push('미션 기준 ✓ 충족 (' + score30 + '점 ≥ ' + g.th30 + '점) — 기준: ' + g.rule);
+      res.details.push('이 게임은 랜덤 salt 없이 시각·단계·모드·점수·맞힌 수·총 문제수·정답률의 FNV-1a 해시로 코드를 만들어요. 그런데 시각이 없는 옛 1줄 30초 문구에는 점수와 코드만 있어, 하루치 시각(최대 1,440분) × 3단계 × 맞힌 수·총 문제수 조합이 수십만 개가 넘어 해시 대조가 무의미합니다.');
+      res.details.push('확인 방법: ① 최신 게임에서 다시 받은 30초 도전 문구(예: 나 ' + g.name + ' 30초 도전 9점! (2027-01-01 14:05) 숙제 인증 #…)를 붙여넣거나, ② 결과 화면 시각을 아래 직접 입력의 날짜·시각에 넣고 다시 판별하세요.');
+      res.details.push('시각이 들어 있는 30초 도전 문구는 시각을 직접 입력하지 않아도 자동으로 해시 대조됩니다.');
+      return res;
+    }
+
+    res.level = 'yellow';
+    res.title = '⚠️ 정보 부족 — 판별 불가';
+    res.sub = '도전 방식(연습 5문제 / 30초 도전)을 알 수 없어요. 아래 직접 입력에서 골라 주세요.';
+    return res;
+  }
+
+  function summarize(rec, g){
+    var parts = [];
+    if (rec.stamp) parts.push(rec.stamp);
+    if (rec.stage) parts.push(stageLabel(g, rec.stage));
+    if (rec.mode === 'practice') parts.push('연습 5문제');
+    else if (rec.mode === 'time30') parts.push('30초 도전');
+    else if (rec.mode === 'time10') parts.push('10초 도전');
+    if (isIntStr(rec.score)) parts.push(rec.score + '점');
+    if (isIntStr(rec.correct)) parts.push(rec.correct + '개 정답');
+    if (isIntStr(rec.acc)) parts.push('정답률 ' + rec.acc + '%');
+    parts.push('코드 ' + normCode(rec.code));
+    return parts.join(' · ');
+  }
+
+  /* ───────── 상태 ───────── */
+  var rec = {gameId:'', stamp:'', stage:'', mode:'auto', score:'', correct:'', acc:'', code:''};
+  var shareStamp = ''; // 붙여넣은 공유 문구에서 자동으로 읽은 시각(YYYY-MM-DD HH:MM)
+  var lastVerdict = null;
+  var lastAdded = null;
+  var LS_KEY = 'director_code_checker_v1';
+  var LS_ARCHIVE = 'director_code_checker_archive_v1';
+  var store = {date: todayStr(), items: []};
+  var oldCount = 0;
+
+  function loadStore(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if (o && Array.isArray(o.items)){
+        if (o.date === todayStr()){ store = {date: o.date, items: o.items}; }
+        else {
+          if (o.items.length){
+            try {
+              var arch = JSON.parse(localStorage.getItem(LS_ARCHIVE) || '[]');
+              if (!Array.isArray(arch)) arch = [];
+              arch.push({date: o.date, items: o.items});
+              if (arch.length > 30) arch = arch.slice(-30);
+              localStorage.setItem(LS_ARCHIVE, JSON.stringify(arch));
+            } catch(e){}
+          }
+          store = {date: todayStr(), items: []};
+        }
+      } else { store = {date: todayStr(), items: []}; }
+      var arch2 = JSON.parse(localStorage.getItem(LS_ARCHIVE) || '[]');
+      if (Array.isArray(arch2)) oldCount = arch2.reduce(function(s, d){ return s + (d.items ? d.items.length : 0); }, 0);
+    } catch(e){ store = {date: todayStr(), items: []}; }
+  }
+  function saveStore(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch(e){}
+  }
+  function saveArchive(){
+    try { localStorage.setItem(LS_ARCHIVE, JSON.stringify([])); } catch(e){}
+    oldCount = 0;
+  }
+
+  /* ───────── UI ───────── */
+  var toastTimer = 0;
+  function toast(msg){
+    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1700);
+  }
+
+  function buildGameSelect(){
+    var sel = $('#f-game');
+    var html = '<option value="">— 게임 선택 —</option>';
+    for (var i = 0; i < GAMES.length; i++){
+      var g = GAMES[i];
+      html += '<option value="' + g.id + '">' + esc(g.emoji + ' ' + g.name) + '</option>';
+    }
+    sel.innerHTML = html;
+  }
+
+  function buildRules(){
+    $('#rules-intro').innerHTML = '전체 <b>' + GAMES.length + '종</b> 모두 <b>FNV-1a 해시 자동 검증</b> — 랜덤 salt 를 없애서 같은 기록이면 언제나 같은 코드가 나옵니다.<br>'
+      + '· <b>블록형 12종</b>(10초 포함): 문구의 시각·단계·점수·정답률로 숨은 값(도전 방식·맞힌 수·총 문제수)을 되계산해 코드를 대조합니다.<br>'
+      + '· <b>1줄 인라인형 8종 · 연습 5문제</b>: 문구에 시각·단계가 없어 오늘 00:00~현재 시각 × 1~3단계 × 보너스를 되계산해 대조합니다.<br>'
+      + '· <b>1줄 인라인형 8종 · 30초 도전</b>: 문구에 적힌 시각(YYYY-MM-DD HH:MM)을 그대로 읽어 시각 입력 없이, 그 시각 × 1~3단계(poly는 문구의 단계) × 맞힌 수·총 문제수 조합을 대조합니다.';
+    var html = '';
+    for (var j = 0; j < GAMES.length; j++){
+      var g = GAMES[j];
+      html += '<div class="rulegame">'
+        + '<div class="rg-name">' + esc(g.emoji + ' ' + g.name) + '</div>'
+        + '<div class="rg-meta"><span class="tag ok">해시 검증 가능</span>'
+        + '<span class="tag num">' + (g.fmt === 'num4' ? '숫자 4자리' : '영숫자 4자리') + '</span>'
+        + '<span class="tag ' + (g.kind === 'inline' ? 'warn' : 'ok') + '">' + (g.kind === 'inline' ? '1줄 인라인형' : '블록형') + '</span>'
+        + esc(g.rule) + '<br>씨드: ' + esc(g.seed) + (g.kind === 'inline' ? ' · 30초 문구에 시각(YYYY-MM-DD HH:MM) 포함 · 연습 문구엔 시각·정답률 없음' : '') + '</div></div>';
+    }
+    $('#rules-list').innerHTML = html;
+  }
+
+  function recFromInputs(){
+    rec.gameId = $('#f-game').value;
+    var rawSt = $('#f-stamp').value.trim();
+    var fm = rawSt.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})[ T]+(\d{1,2}):(\d{2})$/);
+    if (fm) rawSt = fm[1] + '-' + p2(fm[2]) + '-' + p2(fm[3]) + ' ' + p2(fm[4]) + ':' + fm[5];
+    rec.stamp = rawSt;
+    rec.stage = $('#f-stage').value;
+    rec.mode = $('#f-mode').value;
+    rec.score = $('#f-score').value.trim();
+    rec.correct = $('#f-correct').value.trim();
+    rec.acc = $('#f-acc').value.trim();
+    rec.code = $('#f-code').value.trim();
+    rec.stampFromShare = !!rec.stamp && rec.stamp === shareStamp;
+    return rec;
+  }
+  function renderForm(){
+    $('#f-game').value = rec.gameId || '';
+    $('#f-stamp').value = rec.stamp || '';
+    $('#f-stage').value = rec.stage || '';
+    $('#f-mode').value = rec.mode || 'auto';
+    $('#f-score').value = rec.score === null || rec.score === undefined ? '' : rec.score;
+    $('#f-correct').value = rec.correct === null || rec.correct === undefined ? '' : rec.correct;
+    $('#f-acc').value = rec.acc === null || rec.acc === undefined ? '' : rec.acc;
+    $('#f-code').value = rec.code || '';
+  }
+
+  function renderChips(){
+    var el = $('#chips');
+    if (!rec.gameId && !rec.code && !rec.stamp){
+      el.innerHTML = '';
+      return;
+    }
+    var g = rec.gameId ? GMAP[rec.gameId] : null;
+    var parts = [];
+    if (g) parts.push('<span class="chip">게임 <b>' + esc(g.emoji + ' ' + g.name) + '</b></span>');
+    if (rec.stamp) parts.push('<span class="chip">시각 <b>' + esc(rec.stamp) + '</b></span>');
+    if (rec.stage && g) parts.push('<span class="chip">단계 <b>' + esc(stageLabel(g, rec.stage)) + '</b></span>');
+    else if (rec.stage) parts.push('<span class="chip">단계 <b>' + esc(rec.stage + '단계') + '</b></span>');
+    if (isIntStr(rec.score)) parts.push('<span class="chip">점수 <b>' + esc(rec.score) + '점</b></span>');
+    if (isIntStr(rec.correct)) parts.push('<span class="chip">맞힌 수 <b>' + esc(rec.correct) + '개</b></span>');
+    if (isIntStr(rec.acc)) parts.push('<span class="chip">정답률 <b>' + esc(rec.acc) + '%</b></span>');
+    if (rec.mode === 'practice') parts.push('<span class="chip">방식 <b>연습 5문제</b></span>');
+    else if (rec.mode === 'time30') parts.push('<span class="chip">방식 <b>30초 도전</b></span>');
+    else if (rec.mode === 'time10') parts.push('<span class="chip">방식 <b>10초 도전</b></span>');
+    if (rec.code) parts.push('<span class="chip code">코드 <b>' + esc(normCode(rec.code)) + '</b></span>');
+    el.innerHTML = parts.join('');
+  }
+
+  function renderVerdict(scroll){
+    recFromInputs();
+    renderChips();
+    var v = evaluate(rec);
+    lastVerdict = v;
+    var box = $('#verdict');
+    box.className = 'verdict ' + v.level;
+    $('#v-title').textContent = v.title;
+    $('#v-sub').textContent = v.sub;
+    var dl = $('#v-details');
+    dl.innerHTML = '';
+    for (var i = 0; i < v.details.length; i++){
+      var li = document.createElement('li');
+      li.textContent = v.details[i];
+      dl.appendChild(li);
+    }
+    // 중복 코드(캡처 재사용) 경고 — 방금 같은 학생을 추가한 경우는 제외
+    var dupe = $('#dupe');
+    var code = v.code;
+    if (code){
+      var hit = null;
+      for (var k = 0; k < store.items.length; k++){ if (store.items[k].code === code){ hit = store.items[k]; break; } }
+      var curName = $('#student-name').value.trim();
+      var selfHit = hit && (curName ? curName === hit.name : !!(lastAdded && lastAdded.code === code && lastAdded.name === hit.name));
+      if (hit && !selfHit){
+        dupe.textContent = '🚨 오늘 이 코드가 이미 ‘' + hit.name + '’ 이름으로 확인됐어요 (' + hit.atLabel + ') — 캡처 돌려쓰기 의심!';
+        dupe.classList.remove('hidden');
+      } else dupe.classList.add('hidden');
+    } else dupe.classList.add('hidden');
+
+    // 추가 버튼 상태
+    var canAdd = !!(v.code && rec.gameId);
+    $('#addbox').classList.toggle('hidden', !v.code);
+    $('#btn-add').disabled = !canAdd;
+    if (canAdd) $('#btn-add').style.opacity = '1';
+    else $('#btn-add').style.opacity = '.5';
+    if (scroll) box.scrollIntoView({behavior:'smooth', block:'start'});
+    return v;
+  }
+
+  function verdictBadge(item){
+    if (item.level === 'green') return {cls:'green', text:'✅ 해시 일치'};
+    if (item.level === 'red') return {cls:'red', text:'❌ 불일치'};
+    if (item.level === 'yellow' && item.title && item.title.indexOf('대조 불가') !== -1) return {cls:'yellow', text:'⚠️ 해시 대조 불가'};
+    if (item.level === 'yellow' && item.randomGame) return {cls:'yellow', text:'⚠️ 형식·기준 OK · 랜덤코드'};
+    return {cls:'yellow', text:'⚠️ 확인 참고'};
+  }
+
+  function renderList(){
+    var ul = $('#checklist');
+    ul.innerHTML = '';
+    var n = store.items.length;
+    $('#list-count').textContent = n + '명';
+    $('#list-date').textContent = store.date + ' (' + ['일','월','화','수','목','금','토'][new Date(store.date + 'T00:00:00').getDay()] + ')';
+    $('#empty-list').classList.toggle('hidden', n > 0);
+    for (var i = 0; i < n; i++){
+      (function(item, idx){
+        var g = GMAP[item.gameId];
+        var li = document.createElement('li');
+        li.className = 'uitem';
+        var b = verdictBadge(item);
+        var gname = g ? (g.emoji + ' ' + g.name) : item.gameId;
+        var metaParts = [gname];
+        if (item.stamp) metaParts.push(item.stamp);
+        if (isIntStr(item.score)) metaParts.push(item.score + '점');
+        if (isIntStr(item.acc)) metaParts.push('정답률 ' + item.acc + '%');
+        if (isIntStr(item.correct)) metaParts.push(item.correct + '개 정답');
+        li.innerHTML = '<div class="u-main">'
+          + '<div class="u-name">' + esc(item.name) + ' <span class="u-code">' + esc(item.code) + '</span></div>'
+          + '<div class="u-meta">' + esc(metaParts.join(' · ')) + ' · 확인 ' + esc(item.atLabel) + '</div>'
+          + '<span class="ubadge ' + b.cls + '">' + b.text + '</span>'
+          + '</div>';
+        var del = document.createElement('button');
+        del.type = 'button'; del.className = 'u-del'; del.setAttribute('aria-label', item.name + ' 삭제');
+        del.textContent = '✕';
+        del.addEventListener('click', function(){
+          store.items.splice(idx, 1); saveStore(); renderList();
+          if (lastVerdict) renderVerdict(false);
+          toast('삭제했어요');
+        });
+        li.appendChild(del);
+        ul.appendChild(li);
+      })(store.items[i], i);
+    }
+    var on = $('#old-note');
+    if (oldCount > 0){ on.textContent = '이전 날짜 기록 ' + oldCount + '건은 보관함에 있어요(화면엔 오늘 것만 표시).'; on.classList.remove('hidden'); }
+    else on.classList.add('hidden');
+  }
+
+  function addStudent(){
+    var name = $('#student-name').value.trim();
+    if (!name){ toast('학생 이름을 먼저 적어 주세요'); $('#student-name').focus(); return; }
+    var v = evaluate(recFromInputs());
+    if (!v.code){ toast('인증 코드가 있어야 추가할 수 있어요'); return; }
+    for (var i = 0; i < store.items.length; i++){
+      if (store.items[i].code === v.code && store.items[i].name === name){ toast('이미 오늘 목록에 있어요'); return; }
+    }
+    var now = new Date();
+    store.items.push({
+      id: 'it_' + now.getTime(),
+      name: name,
+      gameId: rec.gameId,
+      code: v.code,
+      level: v.level,
+      title: v.title || '',
+      randomGame: false,
+      stamp: rec.stamp || v.foundStamp || '',
+      score: isIntStr(rec.score) ? rec.score : '',
+      acc: isIntStr(rec.acc) ? rec.acc : '',
+      correct: isIntStr(rec.correct) ? rec.correct : '',
+      at: now.getTime(),
+      atLabel: hhmm(now),
+      date: todayStr(now)
+    });
+    saveStore();
+    lastAdded = {code: v.code, name: name};
+    $('#student-name').value = '';
+    renderList();
+    renderVerdict(false);
+    toast('확인 목록에 추가! (' + name + ' ' + v.code + ')');
+  }
+
+  function exportText(){
+    var lines = [];
+    var d = new Date(store.date + 'T00:00:00');
+    var wd = ['일','월','화','수','목','금','토'][d.getDay()];
+    lines.push('📋 숙제 인증 확인 · ' + store.date + ' (' + wd + ') · ' + store.items.length + '명');
+    for (var i = 0; i < store.items.length; i++){
+      var it = store.items[i];
+      var g = GMAP[it.gameId];
+      var tag = it.level === 'green' ? '✅ 해시 일치' : (it.level === 'red' ? '❌ 불일치' : ((it.title && it.title.indexOf('대조 불가') !== -1) ? '⚠️ 해시 대조 불가' : '⚠️ 확인 참고'));
+      var bits = [(i + 1) + '. ' + it.name, g ? (g.emoji + ' ' + g.name) : it.gameId, it.code, tag];
+      if (it.stamp) bits.push(it.stamp);
+      if (isIntStr(it.score)) bits.push(it.score + '점');
+      if (isIntStr(it.acc)) bits.push(it.acc + '%');
+      if (isIntStr(it.correct)) bits.push(it.correct + '개');
+      bits.push('확인 ' + it.atLabel);
+      lines.push(bits.join(' · '));
+    }
+    return lines.join('\n');
+  }
+
+  function copyText(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt).then(function(){ return true; }).catch(function(){ return fallbackCopy(txt); });
+    }
+    return Promise.resolve(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  function exportCsv(){
+    var rows = [['번호','이름','게임','코드','판별','기록시각','점수','정답률','맞힌수','확인시각']];
+    for (var i = 0; i < store.items.length; i++){
+      var it = store.items[i]; var g = GMAP[it.gameId];
+      rows.push([i + 1, it.name, g ? g.name : it.gameId, it.code, it.level, it.stamp || '', it.score || '', it.acc || '', it.correct || '', it.atLabel]);
+    }
+    var csv = '\uFEFF' + rows.map(function(r){ return r.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    try {
+      var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = '숙제인증확인_' + store.date + '.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+      toast('CSV 파일로 저장했어요');
+    } catch(e){ toast('CSV 저장을 지원하지 않는 브라우저예요'); }
+  }
+
+  /* ───────── 이벤트 ───────── */
+  var inputTimer = 0;
+  function applyParsed(parsed){
+    rec.gameId = parsed.gameId || '';
+    rec.stamp = parsed.stamp || '';
+    rec.stage = parsed.stage || '';
+    rec.mode = parsed.mode || 'auto';
+    rec.score = parsed.score === null ? '' : String(parsed.score);
+    rec.correct = parsed.correct === null ? '' : String(parsed.correct);
+    rec.acc = parsed.acc === null ? '' : String(parsed.acc);
+    rec.code = parsed.code || '';
+    rec.stampFromShare = !!parsed.stampFromShare && !!rec.stamp;
+    shareStamp = rec.stampFromShare ? rec.stamp : '';
+    renderForm();
+    renderVerdict(false);
+  }
+  function onPasteInput(){
+    var text = $('#paste').value;
+    if (!text.trim()){
+      shareStamp = '';
+      rec = {gameId:'', stamp:'', stage:'', mode:'auto', score:'', correct:'', acc:'', code:''};
+      renderForm(); renderChips();
+      var box = $('#verdict'); box.className = 'verdict idle';
+      $('#v-title').textContent = '붙여넣으면 여기에 결과가 떠요';
+      $('#v-sub').textContent = '공유 문구 전체(날짜·점수·#코드)를 그대로 붙여넣어 주세요.';
+      $('#v-details').innerHTML = '';
+      $('#dupe').classList.add('hidden');
+      $('#addbox').classList.add('hidden');
+      lastVerdict = null;
+      return;
+    }
+    var parsed = parseShare(text);
+    if (parsed) applyParsed(parsed);
+  }
+
+  function bind(){
+    $('#f-game').addEventListener('change', function(){ renderVerdict(false); });
+    ['#f-stamp','#f-stage','#f-mode','#f-score','#f-correct','#f-acc','#f-code'].forEach(function(sel){
+      var el = $(sel);
+      el.addEventListener('input', function(){ renderVerdict(false); });
+      el.addEventListener('change', function(){ renderVerdict(false); });
+    });
+    $('#paste').addEventListener('input', function(){
+      clearTimeout(inputTimer);
+      inputTimer = setTimeout(onPasteInput, 120);
+    });
+    $('#btn-check').addEventListener('click', function(){
+      if (!$('#paste').value.trim() && !rec.gameId && !rec.code){ toast('공유 문구를 붙여넣어 주세요'); $('#paste').focus(); return; }
+      if ($('#paste').value.trim()){ var p = parseShare($('#paste').value); if (p) applyParsed(p); }
+      var v = renderVerdict(true);
+      toast(v.level === 'green' ? '✅ 진짜 인증 코드!' : (v.level === 'red' ? '❌ 코드 불일치 의심!' : '⚠️ 아래 안내를 확인하세요'));
+    });
+    $('#btn-clear-paste').addEventListener('click', function(){
+      $('#paste').value = '';
+      onPasteInput();
+      $('#paste').focus();
+    });
+    $('#btn-manual-check').addEventListener('click', function(){
+      var v = renderVerdict(true);
+      toast(v.level === 'green' ? '✅ 진짜 인증 코드!' : (v.level === 'red' ? '❌ 코드 불일치 의심!' : '⚠️ 아래 안내를 확인하세요'));
+    });
+    $('#btn-manual-reset').addEventListener('click', function(){
+      shareStamp = '';
+      rec = {gameId:'', stamp:'', stage:'', mode:'auto', score:'', correct:'', acc:'', code:''};
+      $('#paste').value = '';
+      renderForm(); onPasteInput(); toast('초기화했어요');
+    });
+    $('#btn-add').addEventListener('click', addStudent);
+    $('#student-name').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); addStudent(); } });
+    $('#student-name').addEventListener('input', function(){ if (lastVerdict) renderVerdict(false); });
+    $('#btn-export-copy').addEventListener('click', function(){
+      if (!store.items.length){ toast('내보낼 기록이 없어요'); return; }
+      copyText(exportText()).then(function(ok){ toast(ok ? '확인 목록을 복사했어요 — 카톡에 붙여넣기!' : '복사가 막혔어요. CSV 저장을 눌러 주세요'); });
+    });
+    $('#btn-export-csv').addEventListener('click', function(){
+      if (!store.items.length){ toast('내보낼 기록이 없어요'); return; }
+      exportCsv();
+    });
+    $('#btn-clear-list').addEventListener('click', function(){
+      if (!store.items.length){ toast('지울 기록이 없어요'); return; }
+      if (!window.confirm('오늘 확인한 학생 ' + store.items.length + '명을 모두 지울까요?')) return;
+      store.items = []; saveStore(); renderList();
+      if (lastVerdict) renderVerdict(false);
+      toast('오늘 목록을 지웠어요');
+    });
+  }
+
+  /* ───────── 시작 ───────── */
+  buildGameSelect();
+  buildRules();
+  loadStore();
+  bind();
+  renderList();
+  renderForm();
+
+  // 테스트용 훅 (화면에는 영향 없음)
+  window.__dcc = {
+    GAMES: GAMES,
+    CODE_AL: CODE_AL,
+    fnv1a: fnv1a,
+    cert10s: cert10s,
+    makeFixedCode: makeFixedCode,
+    parseShare: parseShare,
+    evaluate: evaluate,
+    missionCheck: missionCheck,
+    verify10s: verify10s,
+    verifyBlock19: verifyBlock19,
+    verifyInlinePractice: verifyInlinePractice,
+    verifyInlineTime30: verifyInlineTime30,
+    todayWindowStamps: todayWindowStamps,
+    PRACTICE_BONUS: PRACTICE_BONUS,
+    MAX_TA30: MAX_TA30,
+    getRec: function(){ recFromInputs(); return JSON.parse(JSON.stringify(rec)); },
+    setRec: function(r){ shareStamp = ''; rec = Object.assign({gameId:'', stamp:'', stage:'', mode:'auto', score:'', correct:'', acc:'', code:''}, r); renderForm(); return renderVerdict(false); },
+    getVerdict: function(){ return lastVerdict ? JSON.parse(JSON.stringify(lastVerdict)) : null; },
+    getItems: function(){ return JSON.parse(JSON.stringify(store.items)); },
+    exportText: exportText
+  };
+})();
+</script>
+</body>
+</html>
