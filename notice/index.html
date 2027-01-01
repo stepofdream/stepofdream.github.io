@@ -79,9 +79,7 @@ h1 .hl{color:var(--orange);}
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid #F6EBD9;
 }
-.chips{display:flex;gap:6px;padding:0 2px 1px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
-.chips::-webkit-scrollbar{display:none;}
-.chip .cnt{font-weight:900;opacity:.82;}
+.chips{display:flex;gap:6px;padding:0 2px 1px;flex-wrap:wrap;row-gap:6px;}.chip .cnt{font-weight:900;opacity:.82;}
 .chip{
   flex:0 0 auto;border-radius:999px;padding:8px 12px;
   font-size:13px;font-weight:800;letter-spacing:-0.3px;white-space:nowrap;
