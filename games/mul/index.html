@@ -194,6 +194,66 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
 .opt.opt-num.len4{font-size:40px;}
 .opt.opt-num.len5{font-size:32px;}
 
+/* ---------- 시작 화면: 단계별 원리 + 예시 카드 ---------- */
+.hero-compact{margin-top:0;}
+.hero-compact .hero-icon{font-size:34px;margin-bottom:0;}
+.hero-compact .hero-title{font-size:32px;letter-spacing:-1.4px;line-height:1.05;}
+.hero-compact .hero-sub{margin-top:3px;font-size:13.5px;}
+.stages{margin-top:11px;gap:8px;}
+.stage-card{padding:9px 12px;}
+.stage-num{flex:0 0 38px;width:38px;height:38px;font-size:19px;}
+.stage-name{font-size:17.5px;}
+.stage-desc{font-size:12.5px;}
+.prcard{
+  margin-top:9px;padding:7px 12px 8px;border-radius:20px;background:#FFF4E6;
+  border:3px solid #FDBA74;box-shadow:0 3px 0 #FCD9B0;
+}
+#screen-start .time-seg{margin-top:10px;}
+#screen-start .cta{margin-top:12px;}
+.pr-head{font-size:13px;font-weight:900;color:var(--orange-text);letter-spacing:-0.3px;padding-bottom:2px;}
+.pr-item{padding:4px 0 4px;border-top:2px dashed #FDBA74;}
+.pr-row{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.32;letter-spacing:-0.3px;}
+.pr-row b{
+  display:inline-block;padding:1px 7px 2px;margin-right:3px;border-radius:8px;
+  background:var(--orange);color:#fff;font-weight:900;font-size:14px;letter-spacing:-0.1px;white-space:nowrap;
+}
+.pr-ex{margin-top:0;font-size:13.5px;font-weight:800;color:#9A3412;line-height:1.28;letter-spacing:-0.2px;font-variant-numeric:tabular-nums;}
+
+/* ---------- 문제 화면: [원리 보기] 토글 + 패널 ---------- */
+.pr-btn{
+  margin-top:8px;width:100%;min-height:44px;border-radius:16px;border:3px solid #FCD34D;background:#FEF3C7;
+  color:#92400E;font-size:16px;font-weight:900;letter-spacing:-0.3px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:background .12s, transform .07s;
+}
+.pr-btn:active{transform:translateY(2px);}
+.pr-btn.on{background:var(--yellow);border-color:var(--yellow-d);color:#713F12;}
+.principle{
+  margin-top:7px;padding:8px 12px 10px;border-radius:16px;background:#FFF4E6;
+  border:2.5px solid #FDBA74;box-shadow:0 3px 0 #FCD9B0;animation:hintIn .2s ease-out;
+}
+.principle[hidden]{display:none;}
+.principle .pr-row{font-size:18px;}
+.principle .pr-row b{font-size:15px;padding:2px 8px 3px;}
+.principle .pr-ex{font-size:15px;}
+
+/* ---------- 4칸 넓이 2×2 표 ---------- */
+.gwrap{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:7px;}
+.gtab{
+  display:grid;grid-template-columns:40px 1fr 1fr;grid-auto-rows:34px;gap:4px;
+  width:100%;max-width:224px;
+}
+.gtab>div{
+  display:flex;align-items:center;justify-content:center;border-radius:9px;
+  font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-0.3px;
+}
+.gtab .gcorner{color:var(--ink3);font-size:15px;background:#FFE7CC;}
+.gtab .ghead{background:var(--orange);color:#fff;font-size:16px;box-shadow:0 2px 0 var(--orange-d);}
+.gtab .gcell{background:#fff;border:2px solid #FDBA74;color:var(--ink);font-size:16px;}
+.geq{font-size:14px;font-weight:900;color:var(--orange-text);letter-spacing:-0.3px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.gsum{font-size:13.5px;font-weight:900;color:#166534;letter-spacing:-0.2px;line-height:1.3;text-align:center;font-variant-numeric:tabular-nums;}
+.gsum b{color:#15803D;font-size:15px;}
+
 .hintbox{
   margin-top:6px;width:100%;padding:7px 10px 8px;border-radius:16px;background:var(--yellow-soft);
   border:2.5px solid #FDE047;color:#854D0E;font-size:16.5px;font-weight:900;text-align:center;
@@ -427,6 +487,41 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
   .opt.opt-num.len4{font-size:35px;}
   .opt.opt-num.len5{font-size:28px;}
 }
+
+/* ---------- 원리 카드·패널: 작은 화면 보정 ---------- */
+@media (max-width:370px){
+  .hero-compact .hero-title{font-size:31px;}
+  .pr-row{font-size:14.5px;}
+  .pr-ex{font-size:12.5px;}
+  .principle .pr-row{font-size:16px;}
+  .principle .pr-ex{font-size:13.5px;}
+  .gtab{grid-auto-rows:30px;max-width:204px;}
+  .gtab .ghead,.gtab .gcell{font-size:14.5px;}
+}
+@media (max-height:740px){
+  .hero-compact .hero-icon{font-size:34px;}
+  .hero-compact .hero-title{font-size:30px;}
+  .hero-compact .hero-sub{font-size:13px;}
+  .stage-card{padding:7px 10px;}
+  .stage-num{flex:0 0 34px;width:34px;height:34px;font-size:17px;}
+  .stage-name{font-size:16px;}
+  .prcard{margin-top:8px;padding:7px 10px 8px;}
+  .pr-item{padding:3px 0;}
+  .pr-row{font-size:14px;}
+  .pr-ex{font-size:12.5px;}
+  .time-seg{margin-top:9px;}
+  .time-seg .seg-btn{height:44px;font-size:16px;}
+  .cta{height:56px;font-size:24px;}
+  .pr-btn{margin-top:6px;min-height:40px;font-size:15px;}
+  .principle{margin-top:5px;padding:6px 10px 8px;}
+  .principle .pr-row{font-size:16px;}
+  .principle .pr-ex{font-size:13.5px;}
+  .gtab{grid-auto-rows:28px;max-width:198px;gap:3px;}
+  .gtab .ghead,.gtab .gcell{font-size:14px;}
+  .geq{font-size:12.5px;}
+  .gsum{font-size:12px;}
+  .options{margin-top:7px;}
+}
 </style>
 </head>
 <body>
@@ -446,7 +541,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       </button>
     </header>
 
-    <div class="hero">
+    <div class="hero hero-compact">
       <div class="hero-icon" aria-hidden="true">✖️</div>
       <h1 class="hero-title"><span class="hl">곱셈 1초</span><br>암산</h1>
       <p class="hero-sub">초3~중1 · 쪼개고 묶는 곱셈 원리 — 3단계로 정복!</p>
@@ -478,6 +573,8 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
         <span class="stage-best" data-best="3"></span>
       </button>
     </div>
+
+    <div class="prcard" id="start-principles" aria-live="polite"></div>
 
     <div class="time-seg" role="group" aria-label="도전 방식 선택">
       <button type="button" class="seg-btn active" data-mode="practice" aria-pressed="true">연습 5문제</button>
@@ -532,11 +629,10 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
         <div class="fx" id="fx" aria-hidden="true"></div>
       </div>
 
-      <div class="options" id="options"></div>
+      <button type="button" id="btn-principle" class="pr-btn" aria-pressed="false">💡 원리 보기</button>
+      <div class="principle" id="principle" hidden></div>
 
-      <button type="button" id="btn-hint" class="hint-btn" aria-pressed="false">
-        <span id="hint-label">💡 원리 힌트 보기</span>
-      </button>
+      <div class="options" id="options"></div>
 
       <div class="away-mask" id="away-mask" hidden role="alert" aria-live="assertive">
         <div class="away-icon" aria-hidden="true">
@@ -689,17 +785,58 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     if (len >= 8) return 's48';
     return 's54';
   }
+  /* ═════════ 원리 사전 (시작 화면 카드 · 문제 화면 [원리 보기]) ═════════ */
+  // f: 공식 이름 · r: 한 줄 원리 · ex: {key, t} 쉬운 숫자 예시 (key 는 지금 문제의 숫자와 겹치지 않게 고르는 용도)
+  var PRINCIPLES = {
+    x5: { f: '×5', r: '뒤에 0 붙이고 ÷2', ex: [
+      { key: 48, t: '48 × 5 = 480 ÷ 2 = 240' }, { key: 36, t: '36 × 5 = 360 ÷ 2 = 180' }, { key: 24, t: '24 × 5 = 240 ÷ 2 = 120' }] },
+    x25: { f: '×25', r: '뒤에 00 붙이고 ÷4', ex: [
+      { key: 36, t: '36 × 25 = 3,600 ÷ 4 = 900' }, { key: 24, t: '24 × 25 = 2,400 ÷ 4 = 600' }, { key: 16, t: '16 × 25 = 1,600 ÷ 4 = 400' }] },
+    x125: { f: '×125', r: '뒤에 000 붙이고 ÷8', ex: [
+      { key: 48, t: '48 × 125 = 48,000 ÷ 8 = 6,000' }, { key: 16, t: '16 × 125 = 16,000 ÷ 8 = 2,000' }, { key: 24, t: '24 × 125 = 24,000 ÷ 8 = 3,000' }] },
+    x11: { f: '×11', r: '사이에 두 수 더해 넣기', ex: [
+      { key: 24, t: '24 × 11 → 2 | 6 | 4 = 264' }, { key: 35, t: '35 × 11 → 3 | 8 | 5 = 385' }, { key: 12, t: '12 × 11 → 1 | 3 | 2 = 132' }] },
+    grid: { f: '4칸 넓이', r: '십의 자리·일의 자리로 쪼개 더하기', ex: [
+      { key: '24x13', t: '24 × 13 = 200 + 60 + 40 + 12 = 312' },
+      { key: '21x34', t: '21 × 34 = 600 + 80 + 30 + 4 = 714' },
+      { key: '12x12', t: '12 × 12 = 100 + 20 + 20 + 4 = 144' }] },
+    sq5: { f: '끝자리 5 제곱', r: '앞 × (앞+1) 뒤에 25', ex: [
+      { key: 35, t: '35² → 3 × 4 = 12, 뒤에 25 → 1,225' },
+      { key: 45, t: '45² → 4 × 5 = 20, 뒤에 25 → 2,025' },
+      { key: 25, t: '25² → 2 × 3 = 6, 뒤에 25 → 625' }] },
+    diff: { f: '합차', r: '가운데 수² − 차이²', ex: [
+      { key: '20,1', t: '19 × 21 = 20² − 1² = 400 − 1 = 399' },
+      { key: '20,2', t: '18 × 22 = 20² − 2² = 400 − 4 = 396' },
+      { key: '30,2', t: '28 × 32 = 30² − 2² = 900 − 4 = 896' }] }
+  };
+  // 시작 화면 단계별 원리 카드 (위에서부터)
+  var START_PRINCIPLES = {
+    1: ['x5', 'x25', 'x125', 'x11'],
+    2: ['grid'],
+    3: ['sq5', 'diff']
+  };
+  function prFor(subtype, avoidKey) {
+    var p = PRINCIPLES[subtype];
+    if (!p) return { f: '', r: '', t: '' };
+    var pick = p.ex[0];
+    for (var i = 0; i < p.ex.length; i++) {
+      if (String(p.ex[i].key) !== String(avoidKey)) { pick = p.ex[i]; break; }
+    }
+    return { f: p.f, r: p.r, t: pick.t };
+  }
+
   /* ═════════ 1단계 · 1초 곱셈 (×5 · ×25 · ×125 · ×11) ═════════ */
-  function genX5() {
+  function genX5(fixedN) {
     var n;
-    if (Math.random() < 0.55) n = randInt(6, 49) * 2;       // 짝수 12~98
+    if (fixedN) n = fixedN;
+    else if (Math.random() < 0.55) n = randInt(6, 49) * 2;   // 짝수 12~98
     else n = randInt(6, 48) * 2 + 1;                         // 홀수 13~97
     var ans = n * 5;
     var options = pickTraps(ans, [ans + 5, ans - 5, ans + 10, ans - 10, ans + 50, ans - 50, n * 10, n * 50, ans + 1, ans - 1], 10);
     var g = n + ' × 5 → ' + fmtNum(n * 10) + ' ÷ 2 = ? (10배 하고 반으로)';
     var h = n + ' × 5 = ' + fmtNum(n * 10) + ' ÷ 2 = ' + fmtNum(ans) + ' (×5는 10배 하고 ÷2)';
     return {
-      stage: 1, subtype: 'x5', a: n,
+      stage: 1, subtype: 'x5', a: n, prKey: n,
       answer: ans, options: options,
       tag: '1초 곱셈 · ×5',
       prompt: n + ' × 5는?',
@@ -710,9 +847,10 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     };
   }
 
-  function genX25() {
+  function genX25(fixedN) {
     var n;
-    if (Math.random() < 0.6) {
+    if (fixedN) n = fixedN;
+    else if (Math.random() < 0.6) {
       do { n = 4 * randInt(3, 24); } while (n < 12 || n % 10 === 0);
     } else {
       do { n = randInt(12, 96); } while (n % 4 === 0 || n % 10 === 0);
@@ -722,7 +860,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     var g = n + ' × 25 → ' + fmtNum(n * 100) + ' ÷ 4 = ? (100배 하고 ÷4)';
     var h = n + ' × 25 = ' + fmtNum(n * 100) + ' ÷ 4 = ' + fmtNum(ans) + ' (×25는 100배 하고 ÷4)';
     return {
-      stage: 1, subtype: 'x25', a: n,
+      stage: 1, subtype: 'x25', a: n, prKey: n,
       answer: ans, options: options,
       tag: '1초 곱셈 · ×25',
       prompt: n + ' × 25는?',
@@ -733,15 +871,15 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     };
   }
 
-  function genX125() {
+  function genX125(fixedN) {
     var pool = [3, 4, 5, 6, 7, 8, 11, 12, 13, 16, 24, 32, 40, 48, 56, 64, 72];
-    var n = pool[randInt(0, pool.length - 1)];
+    var n = fixedN || pool[randInt(0, pool.length - 1)];
     var ans = n * 125;
     var options = pickTraps(ans, [n * 1250, n * 1000, ans + 1000, ans - 1000, ans + 125, ans - 125, ans + 100, ans - 100, ans + 500, ans - 500], 125);
     var g = n + ' × 125 → ' + fmtNum(n * 1000) + ' ÷ 8 = ? (1,000배 하고 ÷8)';
     var h = n + ' × 125 = ' + fmtNum(n * 1000) + ' ÷ 8 = ' + fmtNum(ans) + ' (×125는 1,000배 하고 ÷8)';
     return {
-      stage: 1, subtype: 'x125', a: n,
+      stage: 1, subtype: 'x125', a: n, prKey: n,
       answer: ans, options: options,
       tag: '1초 곱셈 · ×125',
       prompt: n + ' × 125는?',
@@ -752,14 +890,17 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     };
   }
 
-  function genX11() {
+  function genX11(fixedN) {
     var n, carry = Math.random() < 0.5;
-    for (;;) {
-      n = randInt(12, 98);
-      if (n % 10 === 0) continue;
-      var tt = Math.floor(n / 10), oo = n % 10;
-      if ((tt + oo >= 10) !== carry) continue;
-      break;
+    if (fixedN) n = fixedN;
+    else {
+      for (;;) {
+        n = randInt(12, 98);
+        if (n % 10 === 0) continue;
+        var tt = Math.floor(n / 10), oo = n % 10;
+        if ((tt + oo >= 10) !== carry) continue;
+        break;
+      }
     }
     var t = Math.floor(n / 10), o = n % 10, s = t + o, ans = n * 11;
     var traps = [n * 10, ans + 11, ans - 11, ans + 10, ans - 10, ans + 100, ans + 110, ans - 110];
@@ -775,7 +916,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       h = n + ' × 11 → ' + t + ' | ' + t + '+' + o + ' | ' + o + ' = ' + fmtNum(ans) + ' (양옆 벌리고 가운데 더하기)';
     }
     return {
-      stage: 1, subtype: 'x11', a: n,
+      stage: 1, subtype: 'x11', a: n, prKey: n,
       answer: ans, options: options,
       tag: '1초 곱셈 · ×11',
       prompt: n + ' × 11은?',
@@ -786,7 +927,11 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     };
   }
 
-  function gen1() {
+  function gen1(fixedSub) {
+    if (fixedSub === 'x5') return genX5();
+    if (fixedSub === 'x25') return genX25();
+    if (fixedSub === 'x125') return genX125();
+    if (fixedSub === 'x11') return genX11();
     var r = Math.random();
     if (r < 0.24) return genX5();
     if (r < 0.47) return genX25();
@@ -795,15 +940,18 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
   }
 
   /* ═════════ 2단계 · 4칸 넓이 (두 자리 × 두 자리) ═════════ */
-  function genGrid() {
+  function genGrid(fixedA, fixedB) {
     var a, b;
-    for (;;) {
-      a = randInt(12, 49);
-      b = randInt(12, 29);
-      if (a % 10 === 0 || b % 10 === 0) continue;
-      if (b === 11) continue;
-      if (a === b && a % 10 === 5) continue;
-      break;
+    if (fixedA && fixedB) { a = fixedA; b = fixedB; }
+    else {
+      for (;;) {
+        a = randInt(12, 49);
+        b = randInt(12, 29);
+        if (a % 10 === 0 || b % 10 === 0) continue;
+        if (b === 11) continue;
+        if (a === b && a % 10 === 5) continue;
+        break;
+      }
     }
     var A = Math.floor(a / 10) * 10, a0 = a % 10, B = Math.floor(b / 10) * 10, b0 = b % 10;
     var c1 = A * B, c2 = A * b0, c3 = a0 * B, c4 = a0 * b0, ans = a * b;
@@ -812,7 +960,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     var g = a + ' × ' + b + ' → ' + A + '×' + B + ' + ' + A + '×' + b0 + ' + ' + a0 + '×' + B + ' + ' + a0 + '×' + b0 + ' = ?';
     var h = a + ' × ' + b + ' = ' + fmtNum(c1) + ' + ' + fmtNum(c2) + ' + ' + fmtNum(c3) + ' + ' + fmtNum(c4) + ' = ' + fmtNum(ans) + ' (4칸 넓이)';
     return {
-      stage: 2, subtype: 'grid', a: a, b: b,
+      stage: 2, subtype: 'grid', a: a, b: b, prKey: a + 'x' + b,
       answer: ans, options: options,
       tag: '4칸 넓이 · 쪼개서 더하기',
       prompt: a + ' × ' + b + '는?',
@@ -824,9 +972,9 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
   }
 
   /* ═════════ 3단계 · 끝자리 5 제곱 & 합차 공식 ═════════ */
-  function genSq5() {
-    var n = randInt(1, 9) * 10 + 5;       // 15~95
-    var f = Math.floor(n / 10);            // 1~9
+  function genSq5(fixedN) {
+    var n = fixedN || (randInt(1, 9) * 10 + 5);   // 15~95
+    var f = Math.floor(n / 10);                    // 1~9
     var k = f * (f + 1);
     var ans = n * n;
     var traps = [(k - 1) * 100 + 25, (k + 1) * 100 + 25, f * f * 100 + 25, k * 100 + 52, k * 10 + 25,
@@ -835,7 +983,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     var g = n + '² → ' + f + '×' + (f + 1) + ' = ' + k + ', 뒤에 25 → ? (앞자리 × 다음 수, 뒤에 25)';
     var h = n + '² → ' + f + '×' + (f + 1) + ' = ' + k + ', 뒤에 25 → ' + fmtNum(ans) + ' (앞자리 × 다음 수, 뒤에 25)';
     return {
-      stage: 3, subtype: 'sq5', a: n,
+      stage: 3, subtype: 'sq5', a: n, prKey: n,
       answer: ans, options: options,
       tag: '끝자리 5 제곱 · 25 붙이기',
       prompt: n + '²는?',
@@ -846,10 +994,11 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     };
   }
 
-  function genDiff() {
+  function genDiff(fixedM, fixedD) {
     var ms = [20, 30, 40, 50, 60, 70, 80, 90, 100];
     var m, d;
-    if (Math.random() < 0.14) { m = 10; d = randInt(2, 4); }
+    if (fixedM && fixedD) { m = fixedM; d = fixedD; }
+    else if (Math.random() < 0.14) { m = 10; d = randInt(2, 4); }
     else { m = ms[randInt(0, ms.length - 1)]; d = randInt(1, 4); }
     var lo = m - d, hi = m + d, ans = lo * hi;
     var traps = [m * m - d, m * m + d * d, (m - 1) * (m - 1) - d * d, m * m, ans + 10 * d, ans - 10 * d,
@@ -858,7 +1007,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     var g = lo + ' × ' + hi + ' → ' + m + '² − ' + d + '² = ? (가운데 수 제곱 − 거리 제곱)';
     var h = lo + ' × ' + hi + ' = ' + m + '² − ' + d + '² = ' + fmtNum(m * m) + ' − ' + (d * d) + ' = ' + fmtNum(ans) + ' (가운데 수 제곱 − 거리 제곱)';
     return {
-      stage: 3, subtype: 'diff', a: lo, b: hi, m: m, d: d,
+      stage: 3, subtype: 'diff', a: lo, b: hi, m: m, d: d, prKey: m + ',' + d,
       answer: ans, options: options,
       tag: '합차 공식 · 가운데² − 거리²',
       prompt: lo + ' × ' + hi + '는?',
@@ -879,6 +1028,13 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     if (stage === 3) return gen3();
     return gen1();
   }
+
+  /* ═════════ 워밍업: 모든 판의 첫 문제는 원리 카드의 쉬운 대표 문제부터 ═════════ */
+  var STAGE_WARMUP = {
+    1: function () { return [genX5(48), genX25(36), genX11(24), genX125(48)]; },
+    2: function () { return [genGrid(24, 13), genGrid(21, 34)]; },
+    3: function () { return [genSq5(35), genDiff(20, 1), genSq5(45)]; }
+  };
 
   /* ───────── 화면 그리기 ───────── */
   var GAME_NAME = '곱셈 1초 암산';
@@ -1033,8 +1189,9 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       qTotal: mode === 'practice' ? PRACTICE_N : 0, qIndex: 0,
       score: 0, correct: 0, wrong: 0, total: 0,
       combo: 0, bestCombo: 0, bonus: 0,
-      locked: false, ended: false, hintOn: false, hintPhase: 0,
+      locked: false, ended: false, prOpen: false,
       awaiting: false, away: false, current: null,
+      warmup: STAGE_WARMUP[stage] ? STAGE_WARMUP[stage]() : [], warmupIdx: 0,
       recentKeys: [],
       advanceTimer: null, hintTimer: null, raf: 0, deadline: 0,
       pauseReasons: {}, pauseAt: 0
@@ -1062,9 +1219,14 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       }
     }
     var q = null;
-    for (var t = 0; t < 120; t++) {
-      q = genQuestion(game.stage);
-      if (avoidKeys.indexOf(q.key) === -1) break;
+    if (game.warmupIdx < game.warmup.length) {
+      q = game.warmup[game.warmupIdx++];
+      if (q.key === (game.current && game.current.key) && game.warmupIdx < game.warmup.length) q = game.warmup[game.warmupIdx++];
+    } else {
+      for (var t = 0; t < 120; t++) {
+        q = genQuestion(game.stage);
+        if (avoidKeys.indexOf(q.key) === -1) break;
+      }
     }
     game.qIndex = game.total + 1;
     game.locked = false;
@@ -1075,15 +1237,8 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     renderQuestion();
   }
 
-  function setHintUI(on) {
-    var b = $('#btn-hint');
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    $('#hint-label').textContent = on ? '힌트 닫기' : '💡 원리 힌트 보기';
-  }
   function setAwaitingUI(on) {
     $('#prompt').hidden = !on;
-    $('#btn-hint').style.display = on ? 'none' : '';
   }
 
   function renderVisual() {
@@ -1096,46 +1251,96 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       + (game && game.mode === 'time30' ? ' <b>그동안 타이머는 멈춰 있어요</b>' : '') + '</span>';
   }
 
-  function applyHintView(startLast) {
-    clearTimeout(game.hintTimer);
+  /* ───────── [원리 보기] 패널: 공식 + 쉬운 예시 (지금 문제의 정답은 노출하지 않음) ───────── */
+  function gridTableHTML(a, b, withSum) {
+    var A = Math.floor(a / 10) * 10, a0 = a % 10, B = Math.floor(b / 10) * 10, b0 = b % 10;
+    var h = '<div class="gwrap">'
+      + '<div class="gtab" role="img" aria-label="' + a + ' 곱하기 ' + b + ' 4칸 넓이 표">'
+      + '<div class="gcorner">×</div>'
+      + '<div class="ghead">' + A + '</div><div class="ghead">' + a0 + '</div>'
+      + '<div class="ghead">' + B + '</div><div class="gcell">' + fmtNum(A * B) + '</div><div class="gcell">' + fmtNum(a0 * B) + '</div>'
+      + '<div class="ghead">' + b0 + '</div><div class="gcell">' + fmtNum(A * b0) + '</div><div class="gcell">' + fmtNum(a0 * b0) + '</div>'
+      + '</div>'
+      + '<div class="gside"><div class="geq">(' + A + ' + ' + a0 + ') × (' + B + ' + ' + b0 + ')</div>';
+    if (withSum) {
+      h += '<div class="gsum">' + fmtNum(A * B) + ' + ' + fmtNum(A * b0) + ' + ' + fmtNum(a0 * B) + ' + ' + fmtNum(a0 * b0) + ' = <b>' + fmtNum(a * b) + '</b></div>';
+    } else {
+      h += '<div class="gsum">네 칸을 모두 더하면 답!</div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+  // 원리 예시에 4칸 표가 붙는 유형의 예시 숫자 (24×13 대표 예시 우선)
+  function gridExampleOf(subtype, avoidKey) {
+    var p = PRINCIPLES[subtype];
+    if (!p) return null;
+    for (var i = 0; i < p.ex.length; i++) {
+      if (String(p.ex[i].key) !== String(avoidKey)) {
+        var m = String(p.ex[i].key).match(/^(\d+)x(\d+)$/);
+        return m ? { a: Number(m[1]), b: Number(m[2]), t: p.ex[i].t } : null;
+      }
+    }
+    return null;
+  }
+  function principleHTML(q) {
+    var pr = prFor(q.subtype, q.prKey);
+    var html = '<div class="pr-row"><b>' + esc(pr.f) + '</b> ' + esc(pr.r) + '</div>'
+      + '<div class="pr-ex">예: ' + esc(pr.t) + '</div>';
+    if (q.subtype === 'grid') {
+      var g = gridExampleOf('grid', q.prKey);
+      if (g) html += gridTableHTML(g.a, g.b, true);
+    }
+    return html;
+  }
+  function renderPrinciple() {
+    var q = game && game.current, el = $('#principle'), btn = $('#btn-principle');
+    if (!q) return;
+    var open = !!game.prOpen;
+    el.hidden = !open;
+    btn.classList.toggle('on', open);
+    btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    btn.textContent = open ? '원리 닫기' : '💡 원리 보기';
+    el.innerHTML = open ? principleHTML(q) : '';
+  }
+  function togglePrinciple() {
+    if (!game || game.ended || !game.current || game.away) return;
+    unlockAudio(); sfx.tap();
+    game.prOpen = !game.prOpen;
+    renderPrinciple();
+  }
+  function renderStartPrinciples(stage) {
+    var el = $('#start-principles');
+    if (!el) return;
+    var ids = START_PRINCIPLES[stage] || [];
+    var html = '<div class="pr-head">💡 ' + stage + '단계 · ' + esc(STAGE_NAMES[stage]) + ' — 이렇게 풀어요</div>';
+    for (var i = 0; i < ids.length; i++) {
+      var p = PRINCIPLES[ids[i]];
+      if (!p) continue;
+      html += '<div class="pr-item"><div class="pr-row"><b>' + esc(p.f) + '</b> ' + esc(p.r) + '</div>'
+        + '<div class="pr-ex">예: ' + esc(p.ex[0].t) + '</div>';
+      if (ids[i] === 'grid') {
+        var gm = String(p.ex[0].key).match(/^(\d+)x(\d+)$/);
+        if (gm) html += gridTableHTML(Number(gm[1]), Number(gm[2]), true);
+      }
+      html += '</div>';
+    }
+    el.innerHTML = html;
+  }
+
+  /* ───────── 틀렸을 때: 이 문제의 풀이 1줄(원리)만 보여 준다 ───────── */
+  function showWorkedHint() {
     var q = game.current, hb = $('#hintbox');
     if (!q) return;
-    if (!game.hintOn) {
-      hb.hidden = true; hb.className = 'hintbox'; hb.innerHTML = '';
-      game.hintPhase = 0;
-      renderVisual();
-      return;
-    }
-    var views = q.hintViews && q.hintViews.length ? q.hintViews : [q.hint];
     hb.hidden = false; hb.className = 'hintbox';
-    var stepMs = q.hintStepMs || 1000;
-    function showView(idx) {
-      hb.innerHTML = esc(views[idx]) + (game.awaiting ? guideHTML() : '');
-      game.hintPhase = idx;
-    }
-    if (startLast || views.length === 1) { showView(views.length - 1); return; }
-    showView(0);
-    var step = 0;
-    var advance = function () {
-      if (!game || game.ended || game.locked || !game.hintOn || game.current !== q || game.away) return;
-      step++;
-      if (step >= views.length) return;
-      showView(step);
-      sfx.tap();
-      if (step < views.length - 1) game.hintTimer = setTimeout(advance, stepMs);
-    };
-    game.hintTimer = setTimeout(advance, stepMs);
+    hb.innerHTML = esc(q.hint) + (game.awaiting ? guideHTML() : '');
   }
 
   function renderQuestion() {
     var q = game.current;
-    game.hintOn = false;
-    game.hintPhase = 0;
     game.away = false;
-    clearTimeout(game.hintTimer);
     var hb = $('#hintbox'); hb.hidden = true; hb.className = 'hintbox'; hb.innerHTML = '';
     setAwaitingUI(false);
-    setHintUI(false);
+    renderPrinciple();
     $('#q-tag').textContent = q.tag;
     $('#question').innerHTML = promptHTML(q);
     renderVisual();
@@ -1217,11 +1422,8 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       }
       game.awaiting = false;
       game.locked = true;
-      clearTimeout(game.hintTimer);
       resumeTimer('awaiting');
       setAwaitingUI(false);
-      setHintUI(false);
-      game.hintOn = false;
       Array.prototype.forEach.call(opts.children, function (el) { el.classList.remove('reveal', 'wrong'); });
       btn.classList.add('correct');
       opts.classList.add('locked');
@@ -1244,9 +1446,6 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
 
     if (ok) {
       game.locked = true;
-      clearTimeout(game.hintTimer);
-      setHintUI(false);
-      game.hintOn = false;
       game.correct++;
       game.combo++;
       if (game.combo > game.bestCombo) game.bestCombo = game.combo;
@@ -1284,11 +1483,9 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
         setTimerLabel('타이머 멈춤 · 초록 정답을 누르면 계속!');
         $('#timer-num').classList.add('paused');
       }
-      game.hintOn = true;
-      setHintUI(true);
-      applyHintView(true);
+      showWorkedHint();
       setAwaitingUI(true);
-      $('#sr-live').textContent = '오답. 힌트를 보고 초록색 정답을 눌러 주세요.';
+      $('#sr-live').textContent = '오답. 원리 힌트를 보고 초록색 정답을 눌러 주세요.';
     }
   }
 
@@ -1505,6 +1702,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     card.addEventListener('click', function () {
       unlockAudio(); sfx.tap();
       selectedStage = parseInt(card.dataset.stage, 10);
+      renderStartPrinciples(selectedStage);
       $$('.stage-card').forEach(function (c) {
         var on = c === card;
         c.classList.toggle('selected', on);
@@ -1530,13 +1728,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
   });
 
   /* ───────── 게임 · 결과 화면 조작 ───────── */
-  $('#btn-hint').addEventListener('click', function () {
-    if (!game || game.ended || game.locked || game.away || game.awaiting || !game.current) return;
-    unlockAudio(); sfx.tap();
-    game.hintOn = !game.hintOn;
-    setHintUI(game.hintOn);
-    applyHintView(false);
-  });
+  $('#btn-principle').addEventListener('click', togglePrinciple);
   $('#btn-quit').addEventListener('click', function () {
     sfx.tap();
     clearTimeout(awayTimer);
@@ -1576,6 +1768,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
   /* ───────── 초기화 ───────── */
   renderMute();
   updateBestLabels();
+  renderStartPrinciples(selectedStage);
 
   // 검수용 훅 (화면·동작에는 영향 없음)
   window.__pf = {
@@ -1595,7 +1788,11 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
         combo: game.combo, bestCombo: game.bestCombo, bonus: game.bonus,
         ended: game.ended, locked: game.locked,
         awaiting: game.awaiting, away: game.away, paused: isPaused(),
-        hintOn: game.hintOn, hintPhase: game.hintPhase,
+        prOpen: !!game.prOpen,
+        prText: $('#principle').textContent,
+        prHidden: $('#principle').hidden,
+        prHTML: $('#principle').innerHTML,
+        warmupIdx: game.warmupIdx, warmupLen: game.warmup.length,
         subtype: q ? q.subtype : null,
         answer: q ? q.answer : null,
         options: q ? q.options.slice() : null,

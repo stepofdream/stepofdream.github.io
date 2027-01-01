@@ -245,6 +245,49 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
 .key.key-go.ready{background:var(--green);color:#fff;border-color:var(--green-d);box-shadow:0 4px 0 #166534;}
 .keypad.off .key:not(.key-go){pointer-events:none;opacity:.4;}
 
+/* ---------- 시작 화면: 단계별 원리 + 예시 카드 ---------- */
+.hero-compact{margin-top:0;}
+.hero-compact .hero-icon{font-size:34px;margin-bottom:0;}
+.hero-compact .hero-title{font-size:32px;letter-spacing:-1.4px;line-height:1.05;}
+.hero-compact .hero-sub{margin-top:3px;font-size:13.5px;}
+.stages{margin-top:10px;gap:7px;}
+.stage-card{padding:9px 12px;}
+.stage-num{flex:0 0 38px;width:38px;height:38px;font-size:19px;}
+.stage-name{font-size:17.5px;}
+.stage-desc{font-size:12.5px;}
+.prcard{
+  margin-top:9px;padding:7px 12px 8px;border-radius:20px;background:#FFF4E6;
+  border:3px solid #FDBA74;box-shadow:0 3px 0 #FCD9B0;
+}
+#screen-start .time-seg{margin-top:10px;}
+#screen-start .cta{margin-top:12px;}
+.pr-head{font-size:13px;font-weight:900;color:var(--orange-text);letter-spacing:-0.3px;padding-bottom:2px;}
+.pr-item{padding:3px 0 3px;border-top:2px dashed #FDBA74;}
+.pr-row{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.32;letter-spacing:-0.3px;}
+.pr-row b{
+  display:inline-block;padding:1px 7px 2px;margin-right:3px;border-radius:8px;
+  background:var(--orange);color:#fff;font-weight:900;font-size:14px;letter-spacing:-0.1px;white-space:nowrap;
+}
+.pr-ex{margin-top:0;font-size:13.5px;font-weight:800;color:#9A3412;line-height:1.28;letter-spacing:-0.2px;font-variant-numeric:tabular-nums;}
+
+/* ---------- 문제 화면: [원리 보기] 토글 + 패널 ---------- */
+.pr-btn{
+  margin-top:8px;width:100%;min-height:44px;border-radius:16px;border:3px solid #FCD34D;background:#FEF3C7;
+  color:#92400E;font-size:16px;font-weight:900;letter-spacing:-0.3px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:background .12s, transform .07s;
+}
+.pr-btn:active{transform:translateY(2px);}
+.pr-btn.on{background:var(--yellow);border-color:var(--yellow-d);color:#713F12;}
+.principle{
+  margin-top:7px;padding:8px 12px 10px;border-radius:16px;background:#FFF4E6;
+  border:2.5px solid #FDBA74;box-shadow:0 3px 0 #FCD9B0;animation:hintIn .2s ease-out;
+}
+.principle[hidden]{display:none;}
+.principle .pr-row{font-size:17.5px;}
+.principle .pr-row b{font-size:15px;padding:2px 8px 3px;}
+.principle .pr-ex{font-size:15px;}
+
 .hintbox{
   margin-top:6px;width:100%;padding:7px 10px 8px;border-radius:16px;background:var(--yellow-soft);
   border:2.5px solid #FDE047;color:#854D0E;font-size:16.5px;font-weight:900;text-align:center;
@@ -485,6 +528,34 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
   .mblank b{font-size:25px;}
   .mblank .bl{height:34px;min-width:38px;font-size:22px;}
 }
+
+/* ---------- 원리 카드·패널: 작은 화면 보정 ---------- */
+@media (max-width:370px){
+  .hero-compact .hero-title{font-size:31px;}
+  .pr-row{font-size:14.5px;}
+  .pr-ex{font-size:12.5px;}
+  .principle .pr-row{font-size:16px;}
+  .principle .pr-ex{font-size:13.5px;}
+}
+@media (max-height:740px){
+  .hero-compact .hero-icon{font-size:30px;}
+  .hero-compact .hero-title{font-size:28px;}
+  .hero-compact .hero-sub{font-size:12.5px;}
+  .stage-card{padding:7px 10px;}
+  .stage-num{flex:0 0 34px;width:34px;height:34px;font-size:17px;}
+  .stage-name{font-size:16px;}
+  .prcard{margin-top:8px;padding:6px 10px 7px;}
+  .pr-item{padding:3px 0;}
+  .pr-row{font-size:14px;}
+  .pr-ex{font-size:12.5px;}
+  .time-seg{margin-top:9px;}
+  .time-seg .seg-btn{height:44px;font-size:16px;}
+  .cta{height:56px;font-size:24px;}
+  .pr-btn{margin-top:6px;min-height:40px;font-size:15px;}
+  .principle{margin-top:5px;padding:6px 10px 8px;}
+  .principle .pr-row{font-size:15.5px;}
+  .principle .pr-ex{font-size:13px;}
+}
 </style>
 </head>
 <body>
@@ -504,7 +575,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       </button>
     </header>
 
-    <div class="hero">
+    <div class="hero hero-compact">
       <div class="hero-icon" aria-hidden="true">➗</div>
       <h1 class="hero-title"><span class="hl">나눗셈</span><br>몫·나머지</h1>
       <p class="hero-sub">초3~초5 · 곱셈을 거꾸로 읽는 나눗셈 원리 — 3단계로 정복!</p>
@@ -536,6 +607,8 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
         <span class="stage-best" data-best="3"></span>
       </button>
     </div>
+
+    <div class="prcard" id="start-principles" aria-live="polite"></div>
 
     <div class="time-seg" role="group" aria-label="도전 방식 선택">
       <button type="button" class="seg-btn active" data-mode="practice" aria-pressed="true">연습 5문제</button>
@@ -590,6 +663,9 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
         <div class="fx" id="fx" aria-hidden="true"></div>
       </div>
 
+      <button type="button" id="btn-principle" class="pr-btn" aria-pressed="false">💡 원리 보기</button>
+      <div class="principle" id="principle" hidden></div>
+
       <div class="answer-pad" id="answer-pad">
         <div class="ans-boxes" id="ans-boxes">
           <button type="button" class="ans-box active" id="box-q" data-box="q" aria-label="몫 입력칸">
@@ -616,10 +692,6 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
           <button type="button" class="key key-go" id="key-go" data-k="go">확인</button>
         </div>
       </div>
-
-      <button type="button" id="btn-hint" class="hint-btn" aria-pressed="false">
-        <span id="hint-label">💡 원리 힌트 보기</span>
-      </button>
 
       <div class="away-mask" id="away-mask" hidden role="alert" aria-live="assertive">
         <div class="away-icon" aria-hidden="true">
@@ -751,16 +823,61 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     if (len >= 8) return 's48';
     return 's54';
   }
+  /* ═════════ 원리 사전 (시작 화면 카드 · 문제 화면 [원리 보기]) ═════════ */
+  // f: 공식 이름 · r: 한 줄 원리 · ex: {key, t} 쉬운 숫자 예시 (key 는 지금 문제의 숫자와 겹치지 않게 고르는 용도)
+  var PRINCIPLES = {
+    blank: { f: '곱셈 빈칸', r: '거꾸로 곱해 보기 (10배·20배부터)', ex: [
+      { key: '8x12', t: '96 ÷ 8 → 8 × 10 = 80, 남은 16 = 8 × 2 → 12' },
+      { key: '4x23', t: '92 ÷ 4 → 4 × 20 = 80, 남은 12 = 4 × 3 → 23' },
+      { key: '5x14', t: '70 ÷ 5 → 5 × 10 = 50, 남은 20 = 5 × 4 → 14' }] },
+    qr: { f: '몫과 나머지', r: '검산: 나누는 수 × 몫 + 나머지', ex: [
+      { key: '5|3|2', t: '17 ÷ 5 → 몫 3, 나머지 2 (5 × 3 + 2 = 17)' },
+      { key: '9|5|2', t: '47 ÷ 9 → 몫 5, 나머지 2 (9 × 5 + 2 = 47)' },
+      { key: '4|7|1', t: '29 ÷ 4 → 몫 7, 나머지 1 (4 × 7 + 1 = 29)' }] },
+    div5: { f: '÷5', r: '양쪽에 2를 곱해 ÷10', ex: [
+      { key: 240, t: '240 ÷ 5 = 480 ÷ 10 = 48' }, { key: 160, t: '160 ÷ 5 = 320 ÷ 10 = 32' }, { key: 360, t: '360 ÷ 5 = 720 ÷ 10 = 72' }] },
+    div25: { f: '÷25', r: '양쪽에 4를 곱해 ÷100', ex: [
+      { key: 700, t: '700 ÷ 25 = 2,800 ÷ 100 = 28' }, { key: 400, t: '400 ÷ 25 = 1,600 ÷ 100 = 16' }, { key: 500, t: '500 ÷ 25 = 2,000 ÷ 100 = 20' }] },
+    div125: { f: '÷125', r: '양쪽에 8을 곱해 ÷1,000', ex: [
+      { key: 3000, t: '3,000 ÷ 125 = 24,000 ÷ 1,000 = 24' }, { key: 2000, t: '2,000 ÷ 125 = 16,000 ÷ 1,000 = 16' }, { key: 1000, t: '1,000 ÷ 125 = 8,000 ÷ 1,000 = 8' }] },
+    same10: { f: '양쪽 ÷10', r: '양쪽을 10으로 나눠 반듯하게', ex: [
+      { key: '360|40', t: '360 ÷ 40 = 36 ÷ 4 = 9' }, { key: '480|40', t: '480 ÷ 40 = 48 ÷ 4 = 12' }, { key: '240|60', t: '240 ÷ 60 = 24 ÷ 6 = 4' }] },
+    same2: { f: '양쪽 ×2', r: '양쪽에 2를 곱해 반듯하게', ex: [
+      { key: '140|35', t: '140 ÷ 35 = 280 ÷ 70 = 4' }, { key: '90|15', t: '90 ÷ 15 = 180 ÷ 30 = 6' }, { key: '180|45', t: '180 ÷ 45 = 360 ÷ 90 = 4' }] },
+    // 시작 화면 3단계 카드용: ÷10·×2 두 가지를 한 칸에
+    same: { f: '양쪽 바꾸기', r: '양쪽 ÷10 · 양쪽 ×2 로 반듯하게', ex: [
+      { key: '360|40', t: '360 ÷ 40 = 36 ÷ 4 = 9 (÷10)' }, { key: '140|35', t: '140 ÷ 35 = 280 ÷ 70 = 4 (×2)' }] }
+  };
+  // 시작 화면 단계별 원리 카드 (위에서부터)
+  var START_PRINCIPLES = {
+    1: ['blank'],
+    2: ['qr'],
+    3: ['div5', 'div25', 'div125', 'same']
+  };
+  var START_EX_ALL = { 'same': true };   // 이 칸은 예시를 모두 보여 준다
+  function prFor(subtype, avoidKey) {
+    var p = PRINCIPLES[subtype];
+    if (!p) return { f: '', r: '', t: '' };
+    var pick = p.ex[0];
+    for (var i = 0; i < p.ex.length; i++) {
+      if (String(p.ex[i].key) !== String(avoidKey)) { pick = p.ex[i]; break; }
+    }
+    return { f: p.f, r: p.r, t: pick.t };
+  }
+
   /* ═════════ 1단계 · 곱셈 빈칸 채우기 (10배·20배 반듯한 곱셈으로 쪼개 나누기) ═════════ */
-  function genBlank() {
+  function genBlank(fixedD, fixedQ) {
     var d, q, n;
-    for (;;) {
-      d = randInt(2, 9);
-      q = randInt(11, 48);
-      n = d * q;
-      if (n < 24 || n > 432) continue;
-      if (q % 10 === 0 && Math.random() > 0.15) continue;
-      break;
+    if (fixedD && fixedQ) { d = fixedD; q = fixedQ; n = d * q; }
+    else {
+      for (;;) {
+        d = randInt(2, 9);
+        q = randInt(11, 48);
+        n = d * q;
+        if (n < 24 || n > 432) continue;
+        if (q % 10 === 0 && Math.random() > 0.15) continue;
+        break;
+      }
     }
     var t = Math.floor(q / 10) * 10, k = q % 10;
     var g, h;
@@ -772,7 +889,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       h = d + '×' + t + '=' + fmtNum(n) + ' → 몫 ' + q;
     }
     return {
-      stage: 1, subtype: 'blank', d: d, n: n, answerQ: q, answerR: 0, twoBoxes: false,
+      stage: 1, subtype: 'blank', d: d, n: n, answerQ: q, answerR: 0, twoBoxes: false, prKey: d + 'x' + q,
       tag: '곱셈 빈칸 채우기 · 쪼개 나누기',
       prompt: n + ' ÷ ' + d + '의 몫은?',
       eqLeft: n + ' ÷ ' + d,
@@ -783,15 +900,18 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
   }
 
   /* ═════════ 2단계 · 몫과 나머지 (검산식: 나누는 수 × 몫 + 나머지) ═════════ */
-  function genQR() {
+  function genQR(fixedD, fixedQ, fixedR) {
     var d, q, r, n;
-    for (;;) {
-      d = randInt(3, 9);
-      q = Math.random() < 0.55 ? randInt(11, 30) : randInt(3, 9);
-      r = Math.random() < 0.12 ? 0 : randInt(1, d - 1);
-      n = d * q + r;
-      if (n < 12 || n > 400) continue;
-      break;
+    if (fixedD && fixedQ !== undefined && fixedR !== undefined) { d = fixedD; q = fixedQ; r = fixedR; n = d * q + r; }
+    else {
+      for (;;) {
+        d = randInt(3, 9);
+        q = Math.random() < 0.55 ? randInt(11, 30) : randInt(3, 9);
+        r = Math.random() < 0.12 ? 0 : randInt(1, d - 1);
+        n = d * q + r;
+        if (n < 12 || n > 400) continue;
+        break;
+      }
     }
     var t = Math.floor(q / 10) * 10, k = q % 10;
     var g, h;
@@ -806,7 +926,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       h = d + ' × ' + q + ' + ' + r + ' = ' + n + ' → 몫 ' + q + ', 나머지 ' + r + ' (나머지 ' + r + ' < ' + d + ')';
     }
     return {
-      stage: 2, subtype: 'qr', d: d, n: n, answerQ: q, answerR: r, twoBoxes: true,
+      stage: 2, subtype: 'qr', d: d, n: n, answerQ: q, answerR: r, twoBoxes: true, prKey: d + '|' + q + '|' + r,
       tag: '몫과 나머지 · 검산식',
       prompt: n + ' ÷ ' + d + '의 몫과 나머지는?',
       eqLeft: n + ' ÷ ' + d,
@@ -817,13 +937,13 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
   }
 
   /* ═════════ 3단계 · ÷5 · ÷25 · ÷125 1초 나누기 & 양쪽 같은 수 바꾸기 ═════════ */
-  function genDiv5() {
-    var k = randInt(11, 199), n = 5 * k;       // 55~995
-    if (n < 60) { k += 2; n = 5 * k; }
+  function genDiv5(fixedK) {
+    var k = fixedK || randInt(11, 199), n = 5 * k;       // 55~995
+    if (!fixedK && n < 60) { k += 2; n = 5 * k; }
     var g = n + ' ÷ 5 → ' + fmtNum(n * 2) + ' ÷ 10 = ? (양쪽에 2를 곱해)';
     var h = n + ' ÷ 5 = ' + fmtNum(n * 2) + ' ÷ 10 = ' + k + ' (양쪽에 2를 곱해)';
     return {
-      stage: 3, subtype: 'div5', d: 5, n: n, answerQ: k, answerR: 0, twoBoxes: false,
+      stage: 3, subtype: 'div5', d: 5, n: n, answerQ: k, answerR: 0, twoBoxes: false, prKey: n,
       tag: '÷5 1초 나누기 · 양쪽에 2를 곱해',
       prompt: n + ' ÷ 5의 몫은?',
       eqLeft: n + ' ÷ 5',
@@ -833,12 +953,12 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     };
   }
 
-  function genDiv25() {
-    var k = randInt(3, 40), n = 25 * k;        // 75~1,000
+  function genDiv25(fixedK) {
+    var k = fixedK || randInt(3, 40), n = 25 * k;        // 75~1,000
     var g = fmtNum(n) + ' ÷ 25 → ' + fmtNum(n * 4) + ' ÷ 100 = ? (양쪽에 4를 곱해)';
     var h = fmtNum(n) + ' ÷ 25 = ' + fmtNum(n * 4) + ' ÷ 100 = ' + k + ' (양쪽에 4를 곱해)';
     return {
-      stage: 3, subtype: 'div25', d: 25, n: n, answerQ: k, answerR: 0, twoBoxes: false,
+      stage: 3, subtype: 'div25', d: 25, n: n, answerQ: k, answerR: 0, twoBoxes: false, prKey: n,
       tag: '÷25 1초 나누기 · 양쪽에 4를 곱해',
       prompt: fmtNum(n) + ' ÷ 25의 몫은?',
       eqLeft: fmtNum(n) + ' ÷ 25',
@@ -848,12 +968,12 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     };
   }
 
-  function genDiv125() {
-    var k = randInt(2, 48), n = 125 * k;       // 250~6,000
+  function genDiv125(fixedK) {
+    var k = fixedK || randInt(2, 48), n = 125 * k;       // 250~6,000
     var g = fmtNum(n) + ' ÷ 125 → ' + fmtNum(n * 8) + ' ÷ 1,000 = ? (양쪽에 8을 곱해)';
     var h = fmtNum(n) + ' ÷ 125 = ' + fmtNum(n * 8) + ' ÷ 1,000 = ' + k + ' (양쪽에 8을 곱해)';
     return {
-      stage: 3, subtype: 'div125', d: 125, n: n, answerQ: k, answerR: 0, twoBoxes: false,
+      stage: 3, subtype: 'div125', d: 125, n: n, answerQ: k, answerR: 0, twoBoxes: false, prKey: n,
       tag: '÷125 1초 나누기 · 양쪽에 8을 곱해',
       prompt: fmtNum(n) + ' ÷ 125의 몫은?',
       eqLeft: fmtNum(n) + ' ÷ 125',
@@ -863,18 +983,22 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     };
   }
 
-  function genSame10() {
-    var b = randInt(2, 9), q, d, n;
-    for (;;) {
-      q = randInt(2, 12);
-      d = b * 10; n = d * q;
-      if (n > 999) continue;
-      break;
+  function genSame10(fixedB, fixedQ) {
+    var b, q, d, n;
+    if (fixedB && fixedQ) { b = fixedB; q = fixedQ; d = b * 10; n = d * q; }
+    else {
+      b = randInt(2, 9);
+      for (;;) {
+        q = randInt(2, 12);
+        d = b * 10; n = d * q;
+        if (n > 999) continue;
+        break;
+      }
     }
     var g = n + ' ÷ ' + d + ' → ' + (n / 10) + ' ÷ ' + b + ' = ? (양쪽을 10으로 나눠)';
     var h = n + ' ÷ ' + d + ' = ' + (n / 10) + ' ÷ ' + b + ' = ' + q + ' (양쪽을 10으로 나눠)';
     return {
-      stage: 3, subtype: 'same10', d: d, n: n, answerQ: q, answerR: 0, twoBoxes: false,
+      stage: 3, subtype: 'same10', d: d, n: n, answerQ: q, answerR: 0, twoBoxes: false, prKey: n + '|' + d,
       tag: '양쪽 같은 수로 바꾸기 · ÷10',
       prompt: n + ' ÷ ' + d + '의 몫은?',
       eqLeft: n + ' ÷ ' + d,
@@ -884,15 +1008,15 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     };
   }
 
-  function genSame2() {
+  function genSame2(fixedD, fixedQ) {
     var ds = [15, 35, 45];
-    var d = ds[randInt(0, ds.length - 1)];
-    var q = randInt(2, 9);
+    var d = fixedD || ds[randInt(0, ds.length - 1)];
+    var q = fixedQ || randInt(2, 9);
     var n = d * q;
     var g = n + ' ÷ ' + d + ' → ' + (n * 2) + ' ÷ ' + (d * 2) + ' = ? (양쪽에 2를 곱해)';
     var h = n + ' ÷ ' + d + ' = ' + (n * 2) + ' ÷ ' + (d * 2) + ' = ' + q + ' (양쪽에 2를 곱해)';
     return {
-      stage: 3, subtype: 'same2', d: d, n: n, answerQ: q, answerR: 0, twoBoxes: false,
+      stage: 3, subtype: 'same2', d: d, n: n, answerQ: q, answerR: 0, twoBoxes: false, prKey: n + '|' + d,
       tag: '양쪽 같은 수로 바꾸기 · ×2',
       prompt: n + ' ÷ ' + d + '의 몫은?',
       eqLeft: n + ' ÷ ' + d,
@@ -916,6 +1040,13 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     if (stage === 3) return gen3();
     return genBlank();
   }
+
+  /* ═════════ 워밍업: 모든 판의 첫 문제는 원리 카드의 쉬운 대표 문제부터 ═════════ */
+  var STAGE_WARMUP = {
+    1: function () { return [genBlank(8, 12), genBlank(4, 23), genBlank(5, 14)]; },
+    2: function () { return [genQR(5, 3, 2), genQR(9, 5, 2), genQR(6, 14, 1)]; },
+    3: function () { return [genDiv5(48), genDiv25(28), genSame10(4, 9), genDiv125(24)]; }
+  };
 
   /* ───────── 화면 그리기 ───────── */
   var GAME_NAME = '나눗셈 몫·나머지';
@@ -1071,9 +1202,10 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       qTotal: mode === 'practice' ? PRACTICE_N : 0, qIndex: 0,
       score: 0, correct: 0, wrong: 0, total: 0,
       combo: 0, bestCombo: 0, bonus: 0,
-      locked: false, ended: false, hintOn: false, hintPhase: 0,
+      locked: false, ended: false, prOpen: false,
       awaiting: false, away: false, current: null,
       input: { q: '', r: '' }, activeBox: 'q',
+      warmup: STAGE_WARMUP[stage] ? STAGE_WARMUP[stage]() : [], warmupIdx: 0,
       recentKeys: [],
       advanceTimer: null, hintTimer: null, revealTimer: null, raf: 0, deadline: 0,
       pauseReasons: {}, pauseAt: 0
@@ -1101,9 +1233,14 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       }
     }
     var q = null;
-    for (var t = 0; t < 120; t++) {
-      q = genQuestion(game.stage);
-      if (avoidKeys.indexOf(q.key) === -1) break;
+    if (game.warmupIdx < game.warmup.length) {
+      q = game.warmup[game.warmupIdx++];
+      if (q.key === (game.current && game.current.key) && game.warmupIdx < game.warmup.length) q = game.warmup[game.warmupIdx++];
+    } else {
+      for (var t = 0; t < 120; t++) {
+        q = genQuestion(game.stage);
+        if (avoidKeys.indexOf(q.key) === -1) break;
+      }
     }
     game.qIndex = game.total + 1;
     game.locked = false;
@@ -1114,15 +1251,8 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     renderQuestion();
   }
 
-  function setHintUI(on) {
-    var b = $('#btn-hint');
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    $('#hint-label').textContent = on ? '힌트 닫기' : '💡 원리 힌트 보기';
-  }
   function setAwaitingUI(on) {
     $('#prompt').hidden = !on;
-    $('#btn-hint').style.display = on ? 'none' : '';
   }
 
   function renderVisual() {
@@ -1140,34 +1270,50 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
       + (game && game.mode === 'time30' ? ' 그동안 타이머는 멈춰 있어요' : '') + '</span>';
   }
 
-  function applyHintView(startLast) {
-    clearTimeout(game.hintTimer);
+  /* ───────── [원리 보기] 패널: 공식 + 쉬운 예시 (지금 문제의 정답은 노출하지 않음) ───────── */
+  function principleHTML(q) {
+    var pr = prFor(q.subtype, q.prKey);
+    return '<div class="pr-row"><b>' + esc(pr.f) + '</b> ' + esc(pr.r) + '</div>'
+      + '<div class="pr-ex">예: ' + esc(pr.t) + '</div>';
+  }
+  function renderPrinciple() {
+    var q = game && game.current, el = $('#principle'), btn = $('#btn-principle');
+    if (!q) return;
+    var open = !!game.prOpen;
+    el.hidden = !open;
+    btn.classList.toggle('on', open);
+    btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    btn.textContent = open ? '원리 닫기' : '💡 원리 보기';
+    el.innerHTML = open ? principleHTML(q) : '';
+  }
+  function togglePrinciple() {
+    if (!game || game.ended || !game.current || game.away) return;
+    unlockAudio(); sfx.tap();
+    game.prOpen = !game.prOpen;
+    renderPrinciple();
+  }
+  function renderStartPrinciples(stage) {
+    var el = $('#start-principles');
+    if (!el) return;
+    var ids = START_PRINCIPLES[stage] || [];
+    var html = '<div class="pr-head">💡 ' + stage + '단계 · ' + esc(STAGE_NAMES[stage]) + ' — 이렇게 풀어요</div>';
+    for (var i = 0; i < ids.length; i++) {
+      var p = PRINCIPLES[ids[i]];
+      if (!p) continue;
+      html += '<div class="pr-item"><div class="pr-row"><b>' + esc(p.f) + '</b> ' + esc(p.r) + '</div>';
+      var exs = START_EX_ALL[ids[i]] ? p.ex : [p.ex[0]];
+      for (var k = 0; k < exs.length; k++) html += '<div class="pr-ex">예: ' + esc(exs[k].t) + '</div>';
+      html += '</div>';
+    }
+    el.innerHTML = html;
+  }
+
+  /* ───────── 틀렸을 때: 이 문제의 검산·풀이 1줄만 보여 준다 ───────── */
+  function showWorkedHint() {
     var q = game.current, hb = $('#hintbox');
     if (!q) return;
-    if (!game.hintOn) {
-      hb.hidden = true; hb.className = 'hintbox'; hb.innerHTML = '';
-      game.hintPhase = 0;
-      return;
-    }
-    var views = q.hintViews && q.hintViews.length ? q.hintViews : [q.hint];
     hb.hidden = false; hb.className = 'hintbox';
-    var stepMs = q.hintStepMs || 1000;
-    function showView(idx) {
-      hb.innerHTML = esc(views[idx]) + (game.awaiting ? guideHTML() : '');
-      game.hintPhase = idx;
-    }
-    if (startLast || views.length === 1) { showView(views.length - 1); return; }
-    showView(0);
-    var step = 0;
-    var advance = function () {
-      if (!game || game.ended || game.locked || !game.hintOn || game.current !== q || game.away) return;
-      step++;
-      if (step >= views.length) return;
-      showView(step);
-      sfx.tap();
-      if (step < views.length - 1) game.hintTimer = setTimeout(advance, stepMs);
-    };
-    game.hintTimer = setTimeout(advance, stepMs);
+    hb.innerHTML = esc(q.hint) + (game.awaiting ? guideHTML() : '');
   }
 
   /* ───────── 답 입력칸 · 숫자패드 ───────── */
@@ -1194,16 +1340,13 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
 
   function renderQuestion() {
     var q = game.current;
-    game.hintOn = false;
-    game.hintPhase = 0;
     game.away = false;
     game.input = { q: '', r: '' };
     game.activeBox = 'q';
-    clearTimeout(game.hintTimer);
     clearTimeout(game.revealTimer);
     var hb = $('#hintbox'); hb.hidden = true; hb.className = 'hintbox'; hb.innerHTML = '';
     setAwaitingUI(false);
-    setHintUI(false);
+    renderPrinciple();
     $('#q-tag').textContent = q.tag;
     $('#question').innerHTML = promptHTML(q);
     var fx = $('#fx'); fx.className = 'fx'; fx.textContent = '';
@@ -1319,9 +1462,6 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
 
     if (ok) {
       game.locked = true;
-      clearTimeout(game.hintTimer);
-      setHintUI(false);
-      game.hintOn = false;
       game.correct++;
       game.combo++;
       if (game.combo > game.bestCombo) game.bestCombo = game.combo;
@@ -1358,12 +1498,10 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
         setTimerLabel('타이머 멈춤 · 초록 다음을 누르면 계속!');
         $('#timer-num').classList.add('paused');
       }
-      game.hintOn = true;
-      setHintUI(true);
-      applyHintView(true);
+      showWorkedHint();
       setAwaitingUI(true);
       updateAnswerUI();
-      $('#sr-live').textContent = '오답. 힌트를 읽고 초록색 다음 버튼을 눌러 주세요.';
+      $('#sr-live').textContent = '오답. 원리 힌트를 읽고 초록색 다음 버튼을 눌러 주세요.';
       // 잠시 뒤 정답을 초록색으로 보여 준다
       game.revealTimer = setTimeout(function () {
         if (!game || game.ended || !game.awaiting || game.current !== q) return;
@@ -1379,11 +1517,8 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     clearTimeout(game.revealTimer);
     game.awaiting = false;
     game.locked = true;
-    clearTimeout(game.hintTimer);
     resumeTimer('awaiting');
     setAwaitingUI(false);
-    setHintUI(false);
-    game.hintOn = false;
     showCorrectBoxes('correct');
     updateAnswerUI();
     showFx(true);
@@ -1614,6 +1749,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     card.addEventListener('click', function () {
       unlockAudio(); sfx.tap();
       selectedStage = parseInt(card.dataset.stage, 10);
+      renderStartPrinciples(selectedStage);
       $$('.stage-card').forEach(function (c) {
         var on = c === card;
         c.classList.toggle('selected', on);
@@ -1655,13 +1791,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
     game.activeBox = 'r';
     updateAnswerUI();
   });
-  $('#btn-hint').addEventListener('click', function () {
-    if (!game || game.ended || game.locked || game.away || game.awaiting || !game.current) return;
-    unlockAudio(); sfx.tap();
-    game.hintOn = !game.hintOn;
-    setHintUI(game.hintOn);
-    applyHintView(false);
-  });
+  $('#btn-principle').addEventListener('click', togglePrinciple);
   $('#btn-quit').addEventListener('click', function () {
     sfx.tap();
     clearTimeout(awayTimer);
@@ -1703,6 +1833,7 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
   /* ───────── 초기화 ───────── */
   renderMute();
   updateBestLabels();
+  renderStartPrinciples(selectedStage);
 
   // 검수용 훅 (화면·동작에는 영향 없음)
   window.__pf = {
@@ -1723,7 +1854,10 @@ button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
         combo: game.combo, bestCombo: game.bestCombo, bonus: game.bonus,
         ended: game.ended, locked: game.locked,
         awaiting: game.awaiting, away: game.away, paused: isPaused(),
-        hintOn: game.hintOn, hintPhase: game.hintPhase,
+        prOpen: !!game.prOpen,
+        prText: $('#principle').textContent,
+        prHidden: $('#principle').hidden,
+        warmupIdx: game.warmupIdx, warmupLen: game.warmup.length,
         subtype: q ? q.subtype : null,
         d: q ? q.d : null,
         n: q ? q.n : null,
