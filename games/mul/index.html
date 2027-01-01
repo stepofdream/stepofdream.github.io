@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8EE">
+<meta name="description" content="가입 없는 무료 곱셈 1초 암산 게임. 쪼개고 묶는 곱셈 원리 — ×5·×25·×125 1초 곱셈, ×11 암산, 두 자리 × 두 자리 4칸 넓이, 끝자리 5 제곱과 합차 공식 3단계. 연습 5문제 · 30초 도전. 무료 · 가입 없음 · 광고 없음.">
+<title>✖️ 곱셈 1초 암산 (초3~중1 · 쪼개고 묶는 곱셈 원리)</title>
+<style>
+:root{
+  --cream:#FFF8EE;
+  --orange:#EA580C;
+  --orange-d:#C2410C;
+  --orange-text:#B23A06;
+  --orange-l:#FB923C;
+  --orange-soft:#FFEDD5;
+  --yellow:#FACC15;
+  --yellow-d:#EAB308;
+  --yellow-soft:#FEF9C3;
+  --ink:#3B1D0A;
+  --ink2:#7C4A21;
+  --ink3:#9A5B2A;
+  --green:#16A34A;
+  --green-d:#15803D;
+  --red:#DC2626;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{height:100%;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;padding:0;min-height:100%;
+  background-color:var(--cream);
+  background-image:radial-gradient(#FFE3C4 1.3px, transparent 1.4px);
+  background-size:20px 20px;
+  color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-weight:600;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  word-break:keep-all;
+}
+button{
+  font-family:inherit;color:inherit;cursor:pointer;border:none;background:none;
+  padding:0;margin:0;-webkit-appearance:none;appearance:none;touch-action:manipulation;
+}
+button:focus-visible{outline:3px solid var(--orange-l);outline-offset:2px;}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.app{width:100%;max-width:430px;margin:0 auto;position:relative;}
+.screen{
+  display:none;flex-direction:column;
+  min-height:100vh;min-height:100dvh;
+  padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));
+}
+.screen.active{display:flex;}
+
+/* ---------- shared top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;}
+.brand{
+  display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;
+  background:var(--orange-soft);color:var(--orange-text);
+  font-size:13.5px;font-weight:800;letter-spacing:-0.2px;white-space:nowrap;
+}
+.icon-btn{
+  flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:#fff;
+  border:2.5px solid #FDE0C2;box-shadow:0 2px 0 #FDE0C2;color:var(--orange-text);
+  display:flex;align-items:center;justify-content:center;transition:transform .07s, box-shadow .07s;
+}
+.icon-btn:active{transform:translateY(2px);box-shadow:none;}
+.mute-btn .xline{display:none;}
+.mute-btn[aria-pressed="true"] .wave1,
+.mute-btn[aria-pressed="true"] .wave2{display:none;}
+.mute-btn[aria-pressed="true"] .xline{display:block;}
+
+/* ---------- start screen ---------- */
+.hero{margin-top:12px;text-align:center;}
+.hero-icon{font-size:64px;line-height:1;margin-bottom:2px;filter:drop-shadow(0 4px 0 rgba(234,88,12,.14));}
+.hero-title{
+  margin:0;font-size:46px;line-height:1.08;font-weight:900;letter-spacing:-2.2px;color:var(--ink);
+}
+.hero-title .hl{
+  color:var(--orange);
+  background:linear-gradient(180deg,transparent 62%,var(--yellow) 62%,var(--yellow) 90%,transparent 90%);
+  padding:0 4px;
+}
+.hero-sub{margin:8px 0 0;font-size:15.5px;font-weight:800;color:var(--ink2);letter-spacing:-0.3px;}
+.stages{margin-top:18px;display:flex;flex-direction:column;gap:10px;}
+.stage-card{
+  display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:20px;
+  background:#fff;border:3px solid #FDE0C2;box-shadow:0 3px 0 #FDE0C2;text-align:left;
+  transition:transform .08s, border-color .12s, background .12s, box-shadow .12s;
+}
+.stage-card:active{transform:translateY(2px);}
+.stage-card.selected{border-color:var(--orange);background:#FFF4E6;box-shadow:0 3px 0 #FDBA74;}
+.stage-num{
+  flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--orange-soft);
+  color:var(--orange-text);font-size:22px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+.stage-card.selected .stage-num{background:linear-gradient(180deg,var(--orange-l),var(--orange));color:#fff;box-shadow:0 2px 0 var(--orange-d);}
+.stage-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.stage-name{font-size:19px;font-weight:900;letter-spacing:-0.5px;color:var(--ink);line-height:1.25;}
+.stage-desc{font-size:13px;font-weight:700;color:var(--ink3);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stage-best{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--orange);white-space:nowrap;text-align:right;line-height:1.25;}
+.stage-best:empty{display:none;}
+.time-seg{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#FFE7CC;border-radius:20px;}
+.seg-btn{
+  height:50px;border-radius:15px;font-size:17px;font-weight:900;color:#A85308;letter-spacing:-0.3px;
+  display:flex;align-items:center;justify-content:center;transition:background .12s,color .12s,box-shadow .12s;
+}
+.seg-btn.active{background:#fff;color:var(--orange);box-shadow:0 2px 0 #F6C38E;}
+.cta{
+  margin-top:16px;width:100%;height:66px;border-radius:22px;
+  background:linear-gradient(180deg,var(--orange-l),var(--orange));color:#fff;
+  font-size:27px;font-weight:900;letter-spacing:-0.8px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 6px 0 var(--orange-d);transition:transform .07s, box-shadow .07s;
+}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--orange-d);}
+.start-foot{margin-top:auto;padding-top:12px;text-align:center;font-size:13px;font-weight:800;color:#B98A5E;letter-spacing:-0.2px;}
+
+/* ---------- game screen ---------- */
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;}
+.g-pill{
+  padding:8px 14px;border-radius:999px;background:var(--orange-soft);color:var(--orange-text);
+  font-size:14px;font-weight:900;letter-spacing:-0.3px;white-space:nowrap;
+}
+.timer{margin-top:8px;}
+.timer-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.timer-label{font-size:13px;font-weight:800;color:#A85308;letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.timer-num{font-size:20px;font-weight:900;color:var(--orange);font-variant-numeric:tabular-nums;letter-spacing:-0.5px;white-space:nowrap;}
+.timer-num.low{color:var(--red);}
+.timer-num.paused{color:var(--ink3);}
+.timer-bar{margin-top:4px;height:16px;border-radius:999px;background:#FFE2C2;overflow:hidden;box-shadow:inset 0 2px 0 rgba(194,65,12,.08);}
+.timer-fill{
+  width:100%;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--yellow) 0%,var(--orange-l) 35%,var(--orange) 100%);
+  transform-origin:left center;transform:scaleX(1);will-change:transform;
+}
+.timer.practice .timer-fill{transition:transform .3s ease;}
+.timer-fill.low{background:var(--red);}
+.hud{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.chip{
+  position:relative;display:inline-flex;align-items:baseline;gap:6px;padding:7px 16px;border-radius:999px;
+  background:#fff;border:2.5px solid #FDE0C2;font-size:15px;font-weight:800;color:var(--ink2);white-space:nowrap;
+}
+.chip.score{z-index:2;}
+.chip b{font-size:23px;font-weight:900;color:var(--orange);line-height:1;font-variant-numeric:tabular-nums;}
+.chip.combo{transition:background .15s,border-color .15s,color .15s;}
+.chip.combo.hot{background:var(--yellow);border-color:var(--yellow-d);color:#713F12;}
+.chip.combo.hot b{color:#9A3412;}
+.chip.combo.pulse{animation:chipPulse .32s ease-out;}
+@keyframes chipPulse{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.pop{
+  position:absolute;left:calc(100% + 8px);top:8px;font-size:20px;font-weight:900;color:var(--orange);
+  opacity:0;pointer-events:none;white-space:nowrap;text-shadow:0 1px 0 #fff,0 0 4px #fff;
+}
+.pop.show{animation:popUp .75s ease-out forwards;}
+.pop.big{font-size:16px;color:#B45309;top:10px;}
+@keyframes popUp{0%{opacity:0;transform:translateY(8px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:0;transform:translateY(-14px) scale(1)}}
+
+.play-area{position:relative;flex:1;display:flex;flex-direction:column;min-height:0;}
+.qcard{
+  position:relative;margin-top:10px;padding:10px 12px 11px;border-radius:26px;background:#fff;
+  border:3px solid #FFE1C2;box-shadow:0 5px 0 #FFE6CC;
+  display:flex;flex-direction:column;align-items:center;
+}
+.qtag{
+  padding:5px 12px;border-radius:999px;background:var(--orange-soft);color:var(--orange-text);
+  font-size:13px;font-weight:800;letter-spacing:-0.2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+.question{
+  margin-top:5px;width:100%;text-align:center;font-size:24px;line-height:1.28;font-weight:900;
+  color:var(--ink);letter-spacing:-0.6px;word-break:keep-all;
+}
+.question .num{color:var(--orange);font-variant-numeric:tabular-nums;}
+.question sup{font-size:.6em;vertical-align:super;line-height:0;color:var(--orange);font-weight:900;}
+.question .hl{
+  color:var(--orange);font-variant-numeric:tabular-nums;padding:0 2px;
+  background:linear-gradient(180deg,transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);
+}
+.visual{margin-top:6px;width:100%;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+
+/* ---------- 곱셈 전용: 큰 식 · 보기 숫자 크기 ---------- */
+.question .eq{
+  display:inline-block;font-size:54px;line-height:1.1;font-weight:900;color:var(--ink);
+  letter-spacing:-1.5px;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.question .eq.s48{font-size:48px;letter-spacing:-1.2px;}
+.question .eq.s44{font-size:42px;letter-spacing:-1px;}
+.question .eq.s38{font-size:36px;letter-spacing:-0.8px;}
+.question .eq .q{color:var(--orange);}
+.visual:empty{display:none;}
+.opt.opt-num{font-size:52px;}
+.opt.opt-num.len3{font-size:46px;}
+.opt.opt-num.len4{font-size:40px;}
+.opt.opt-num.len5{font-size:32px;}
+
+.hintbox{
+  margin-top:6px;width:100%;padding:7px 10px 8px;border-radius:16px;background:var(--yellow-soft);
+  border:2.5px solid #FDE047;color:#854D0E;font-size:16.5px;font-weight:900;text-align:center;
+  letter-spacing:-0.2px;line-height:1.34;
+}
+.hintbox[hidden]{display:none;}
+.hintbox.good{background:#DCFCE7;border-color:#4ADE80;color:#166534;animation:hintIn .25s ease-out;}
+.hintbox .hguide{display:block;margin-top:4px;padding-top:4px;border-top:2px dashed #FACC15;font-size:12px;font-weight:800;color:#92400E;line-height:1.3;}
+.hintbox .hguide b{color:#B45309;font-weight:900;}
+@keyframes hintIn{0%{transform:scale(.94);opacity:.4}100%{transform:scale(1);opacity:1}}
+.prompt{
+  margin-top:6px;width:100%;padding:6px 10px;border-radius:14px;background:var(--orange-soft);
+  border:2.5px solid #FDBA74;color:#9A3412;font-size:14px;font-weight:900;text-align:center;
+  letter-spacing:-0.2px;line-height:1.3;
+}
+.prompt[hidden]{display:none;}
+.prompt b{color:#C2410C;}
+.prompt.shake{animation:shake .3s;}
+
+.fx{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:116px;font-weight:900;line-height:1;pointer-events:none;opacity:0;border-radius:23px;z-index:5;
+}
+.fx.ok{color:var(--green);text-shadow:0 4px 0 rgba(21,128,61,.25),0 0 0 9px rgba(255,255,255,.78);}
+.fx.no{color:var(--red);text-shadow:0 4px 0 rgba(185,28,28,.25),0 0 0 9px rgba(255,255,255,.78);}
+.fx.show{animation:fxPop .55s ease-out forwards;}
+@keyframes fxPop{0%{opacity:0;transform:scale(.5) rotate(-8deg)}25%{opacity:1;transform:scale(1.08) rotate(0)}65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+
+/* ---------- 도중 이탈 차단 가림막 (문제 영역 전체를 불투명하게 덮음) ---------- */
+.away-mask{
+  position:absolute;left:-4px;right:-4px;top:-6px;bottom:-4px;z-index:30;border-radius:28px;
+  background-color:var(--cream);
+  background-image:radial-gradient(#FFE3C4 1.3px, transparent 1.4px);background-size:20px 20px;
+  border:3px solid #FDBA74;box-shadow:0 5px 0 #FFE6CC;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:26px 20px;text-align:center;
+}
+.away-mask[hidden]{display:none;}
+.away-icon{
+  width:66px;height:66px;border-radius:50%;background:var(--orange-soft);color:var(--orange-text);
+  display:flex;align-items:center;justify-content:center;
+}
+.away-title{font-size:25px;font-weight:900;color:var(--ink);letter-spacing:-0.6px;line-height:1.32;max-width:250px;}
+.away-sub{font-size:14.5px;font-weight:800;color:var(--ink2);letter-spacing:-0.2px;line-height:1.4;max-width:260px;}
+
+.options{
+  margin-top:10px;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  gap:10px;min-height:0;
+}
+.options.list3{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);}
+.opt{
+  position:relative;border-radius:24px;background:#fff;border:3.5px solid #FDBA74;box-shadow:0 5px 0 #FCD9B0;
+  font-size:50px;font-weight:900;color:var(--ink);letter-spacing:-1px;font-variant-numeric:tabular-nums;
+  display:flex;align-items:center;justify-content:center;min-height:72px;
+  transition:transform .07s, box-shadow .07s, background .1s, border-color .1s, color .1s;
+}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 #FCD9B0;background:#FFF4E6;}
+.options.locked .opt{pointer-events:none;}
+.opt.correct{background:var(--green);border-color:var(--green-d);color:#fff;box-shadow:0 5px 0 #166534;}
+.opt.correct::after{content:'✓';position:absolute;right:10px;top:6px;font-size:22px;color:#fff;}
+.opt.wrong{background:var(--red);border-color:#B91C1C;color:#fff;box-shadow:0 5px 0 #991B1B;animation:shake .3s;}
+.opt.wrong::after{content:'✕';position:absolute;right:12px;top:8px;font-size:20px;color:#fff;}
+.opt.reveal{background:#DCFCE7;border-color:var(--green);color:#166534;box-shadow:0 5px 0 #86EFAC;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opt.opt-s1{font-size:27px;letter-spacing:-0.6px;}
+.opt.opt-math{font-size:31px;letter-spacing:-0.4px;line-height:1.15;padding:4px 6px;white-space:normal;}
+.opt.opt-math.m8{font-size:25px;}
+.opt.opt-math.m11{font-size:20px;}
+.opt.opt-num{font-size:48px;}
+.opt.opt-num.len3{font-size:40px;}
+.opt.opt-num.len4{font-size:32px;}
+.hint-btn{
+  margin-top:10px;width:100%;height:52px;border-radius:18px;border:3px solid #FCD34D;background:#FEF3C7;
+  color:#92400E;font-size:17px;font-weight:900;letter-spacing:-0.3px;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:background .12s, transform .07s;
+}
+.hint-btn:active{transform:translateY(2px);}
+.hint-btn.on{background:var(--yellow);border-color:var(--yellow-d);color:#713F12;}
+
+/* ---------- result screen ---------- */
+.result-body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:4px;flex:1;}
+.r-sub{font-size:14.5px;font-weight:800;color:var(--ink3);letter-spacing:-0.2px;text-align:center;}
+.badge{
+  margin-top:9px;padding:10px 24px;border-radius:999px;font-size:28px;font-weight:900;letter-spacing:-0.8px;
+  border:4px solid var(--yellow-d);background:linear-gradient(180deg,#FDE047,var(--yellow));
+  color:#713F12;box-shadow:0 5px 0 #CA8A04;white-space:nowrap;
+}
+.badge.tier-4{background:linear-gradient(180deg,var(--orange-l),var(--orange));border-color:var(--orange-d);color:#fff;box-shadow:0 5px 0 #9A3412;}
+.badge.tier-2{background:var(--orange-soft);border-color:var(--orange-l);color:var(--orange-text);box-shadow:0 5px 0 #FDBA74;}
+.badge.tier-1{background:#fff;border-color:#FDBA74;color:#9A3412;box-shadow:0 4px 0 #FDE0C2;}
+.badge.tier-0{background:#fff;border-color:#FDE0C2;color:var(--ink2);box-shadow:0 4px 0 #FDE0C2;}
+.r-msg{margin-top:8px;font-size:15.5px;font-weight:800;color:var(--ink2);text-align:center;letter-spacing:-0.2px;}
+.score-label{margin-top:12px;font-size:14px;font-weight:800;color:#A85308;}
+.score-big{
+  display:flex;align-items:baseline;justify-content:center;gap:4px;
+  font-size:96px;line-height:1;font-weight:900;color:var(--orange);letter-spacing:-5px;font-variant-numeric:tabular-nums;
+}
+.score-big .unit{font-size:32px;font-weight:900;color:var(--ink);letter-spacing:-1px;margin-left:4px;}
+.stats{margin-top:8px;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.stat{
+  background:#fff;border:3px solid #FFE1C2;border-radius:18px;padding:8px 4px 7px;
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.stat b{font-size:23px;font-weight:900;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-0.5px;}
+.stat span{font-size:12.5px;font-weight:800;color:var(--ink3);}
+.r-bonus{margin-top:7px;font-size:14px;font-weight:800;color:#A16207;letter-spacing:-0.2px;text-align:center;}
+.stamp{
+  margin-top:8px;width:100%;border-radius:18px;padding:8px 11px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+  border:3px solid var(--green);background:#F0FDF4;box-shadow:0 3px 0 #86EFAC;
+}
+.stamp[hidden]{display:none;}
+.stamp-left{min-width:0;display:flex;flex-direction:column;gap:1px;}
+.stamp-title{font-size:12.5px;font-weight:900;color:var(--green-d);letter-spacing:-0.2px;white-space:nowrap;}
+.stamp-line{font-size:15.5px;font-weight:900;color:#14532D;letter-spacing:-0.3px;white-space:nowrap;}
+.stamp-date{font-size:12.5px;font-weight:800;color:#15803D;font-variant-numeric:tabular-nums;letter-spacing:0;}
+.stamp-code{
+  flex:0 0 auto;padding:5px 10px;border-radius:12px;border:2.5px dashed var(--green-d);
+  background:#fff;color:var(--green-d);font-size:25px;font-weight:900;letter-spacing:0.5px;
+  transform:rotate(-3deg);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.stamp.fail{display:block;border:3px dashed #FDBA74;background:#FFF8EE;box-shadow:none;text-align:center;}
+.stamp-fail-msg{font-size:15.5px;font-weight:900;color:#B23A06;letter-spacing:-0.3px;line-height:1.35;}
+.stamp-line2{margin-top:3px;font-size:12.5px;font-weight:800;color:var(--ink2);letter-spacing:-0.2px;font-variant-numeric:tabular-nums;}
+.stamp-sub{margin-top:2px;font-size:12.5px;font-weight:800;color:var(--ink3);letter-spacing:-0.2px;}
+.share-text{
+  margin-top:8px;width:100%;padding:8px 10px;border-radius:14px;background:#FFF8EE;
+  border:2px dashed #FDBA74;font-size:14px;font-weight:800;color:var(--ink2);text-align:center;
+  letter-spacing:-0.2px;user-select:all;-webkit-user-select:all;line-height:1.42;white-space:pre-line;
+}
+.share-btn{
+  margin-top:9px;width:100%;height:52px;border-radius:18px;background:var(--yellow);
+  border:3px solid var(--yellow-d);box-shadow:0 4px 0 #CA8A04;color:#713F12;
+  font-size:18px;font-weight:900;letter-spacing:-0.4px;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .07s, box-shadow .07s;
+}
+.share-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #CA8A04;}
+.share-btn.copied{background:#DCFCE7;border-color:var(--green);color:#166534;box-shadow:0 4px 0 #86EFAC;}
+.result-body .cta{margin-top:10px;height:60px;font-size:24px;}
+.ghost-btn{
+  margin-top:9px;width:100%;height:46px;border-radius:16px;border:2.5px solid #FDBA74;background:#fff;
+  color:var(--orange-text);font-size:16px;font-weight:900;letter-spacing:-0.3px;transition:transform .07s;
+}
+.ghost-btn:active{transform:translateY(2px);}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:800;
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;white-space:nowrap;max-width:92vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+@media (max-width:370px){
+  .hero-title{font-size:42px;}
+  .question{font-size:22px;}
+  .opt.opt-s1{font-size:24px;}
+  .opt.opt-math{font-size:27px;}
+  .opt.opt-math.m8{font-size:22px;}
+  .opt.opt-math.m11{font-size:18px;}
+  .opt.opt-num{font-size:42px;}
+  .sieve-cap{font-size:10.5px;}
+}
+
+@media (max-height:740px){
+  .screen{padding-top:10px;}
+  .hero{margin-top:6px;}
+  .hero-icon{font-size:50px;}
+  .hero-title{font-size:40px;}
+  .stages{margin-top:12px;gap:8px;}
+  .stage-card{padding:10px 12px;}
+  .time-seg{margin-top:12px;}
+  .cta{height:58px;font-size:24px;}
+  .qcard{margin-top:8px;padding:8px 10px 9px;}
+  .question{font-size:21px;}
+  .opt{font-size:42px;min-height:60px;}
+  .opt.opt-num{font-size:42px;}
+  .hint-btn{height:46px;font-size:16px;}
+  .score-big{font-size:80px;}
+  .badge{font-size:25px;padding:9px 20px;}
+  .numcard{width:104px;height:84px;font-size:52px;}
+  .divcard .fac{font-size:32px;}
+  .screen{padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px));}
+  .game-top{min-height:38px;}
+  .icon-btn{flex:0 0 38px;width:38px;height:38px;border-radius:12px;}
+  .g-pill{padding:6px 11px;font-size:13px;}
+  .timer{margin-top:4px;}
+  .timer-bar{height:12px;}
+  .hud{margin-top:6px;}
+  .chip{padding:5px 13px;font-size:13.5px;}
+  .chip b{font-size:20px;}
+  .qcard{padding:7px 10px 8px;}
+  .qtag{padding:4px 10px;font-size:12px;}
+  .question{margin-top:3px;font-size:20px;}
+  .visual{margin-top:3px;min-height:44px;}
+  .tree{height:168px;}
+  .tree.sprout{height:104px;}
+  .sieve{height:116px;}
+  .venn{height:164px;}
+  .hintbox{margin-top:4px;padding:5px 8px 6px;font-size:15px;}
+  .options{margin-top:7px;gap:7px;}
+  .opt{min-height:52px;}
+  .opt.opt-num{font-size:38px;}
+  .hint-btn{margin-top:8px;height:44px;font-size:15.5px;}
+  .divcard{padding:6px 18px 7px;}
+  .dh-term .pow{font-size:22px;}
+  .dh-term .np{font-size:19px;}
+  .dh-eq{font-size:18px;}
+  .venn-eq{font-size:12px;padding:3px 6px;}
+  .sieve-cap{font-size:10.5px;}
+}
+
+/* ---------- 곱셈 전용: 작은 화면 보정 ---------- */
+@media (max-width:370px){
+  .question .eq{font-size:46px;letter-spacing:-1px;}
+  .question .eq.s48{font-size:42px;}
+  .question .eq.s44{font-size:37px;}
+  .question .eq.s38{font-size:32px;}
+  .opt.opt-num{font-size:46px;}
+  .opt.opt-num.len3{font-size:40px;}
+  .opt.opt-num.len4{font-size:35px;}
+  .opt.opt-num.len5{font-size:28px;}
+}
+@media (max-height:740px){
+  .question .eq{font-size:46px;}
+  .question .eq.s48{font-size:42px;}
+  .question .eq.s44{font-size:37px;}
+  .question .eq.s38{font-size:32px;}
+  .opt.opt-num{font-size:44px;}
+  .opt.opt-num.len3{font-size:40px;}
+  .opt.opt-num.len4{font-size:35px;}
+  .opt.opt-num.len5{font-size:28px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══════════ 시작 화면 ══════════ -->
+  <section id="screen-start" class="screen active" aria-label="곱셈 1초 암산 시작">
+    <header class="topbar">
+      <span class="brand">뇌가 속는 수학 · 원리 교구</span>
+      <button type="button" class="icon-btn mute-btn" aria-label="소리 끄기" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9v6h3.5L12 19V5L7.5 9H4z" fill="currentColor" stroke="none"/>
+          <path class="wave1" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path class="wave2" d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
+          <path class="xline" d="M16 9l5 6M21 9l-5 6"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="hero">
+      <div class="hero-icon" aria-hidden="true">✖️</div>
+      <h1 class="hero-title"><span class="hl">곱셈 1초</span><br>암산</h1>
+      <p class="hero-sub">초3~중1 · 쪼개고 묶는 곱셈 원리 — 3단계로 정복!</p>
+    </div>
+
+    <div class="stages" role="group" aria-label="단계 선택">
+      <button type="button" class="stage-card selected" data-stage="1" aria-pressed="true">
+        <span class="stage-num">1</span>
+        <span class="stage-body">
+          <span class="stage-name">1초 곱셈</span>
+          <span class="stage-desc">×5 · ×25 · ×125 · ×11</span>
+        </span>
+        <span class="stage-best" data-best="1"></span>
+      </button>
+      <button type="button" class="stage-card" data-stage="2" aria-pressed="false">
+        <span class="stage-num">2</span>
+        <span class="stage-body">
+          <span class="stage-name">4칸 넓이</span>
+          <span class="stage-desc">쪼개서 네 칸 더하기</span>
+        </span>
+        <span class="stage-best" data-best="2"></span>
+      </button>
+      <button type="button" class="stage-card" data-stage="3" aria-pressed="false">
+        <span class="stage-num">3</span>
+        <span class="stage-body">
+          <span class="stage-name">제곱과 합차</span>
+          <span class="stage-desc">끝자리 5 제곱 · 합차 공식</span>
+        </span>
+        <span class="stage-best" data-best="3"></span>
+      </button>
+    </div>
+
+    <div class="time-seg" role="group" aria-label="도전 방식 선택">
+      <button type="button" class="seg-btn active" data-mode="practice" aria-pressed="true">연습 5문제</button>
+      <button type="button" class="seg-btn" data-mode="time30" aria-pressed="false">30초 도전</button>
+    </div>
+
+    <button type="button" id="btn-start" class="cta">
+      도전 시작!
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="start-foot">무료 · 가입 없음 · 광고 없음</div>
+  </section>
+
+  <!-- ══════════ 게임 화면 ══════════ -->
+  <section id="screen-game" class="screen" aria-label="곱셈 1초 암산 게임 진행">
+    <header class="game-top">
+      <button type="button" id="btn-quit" class="icon-btn" aria-label="그만하기">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="g-pill" id="g-pill">1단계 · 1초 곱셈</div>
+      <button type="button" class="icon-btn mute-btn" aria-label="소리 끄기" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9v6h3.5L12 19V5L7.5 9H4z" fill="currentColor" stroke="none"/>
+          <path class="wave1" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path class="wave2" d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
+          <path class="xline" d="M16 9l5 6M21 9l-5 6"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="timer" id="timer">
+      <div class="timer-row">
+        <span class="timer-label" id="timer-label">연습 문제</span>
+        <span class="timer-num" id="timer-num">1 / 5</span>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+
+    <div class="hud">
+      <div class="chip score">점수 <b id="hud-score">0</b><span class="pop" id="pop" aria-hidden="true"></span></div>
+      <div class="chip combo" id="hud-combo">콤보 <b>0</b></div>
+    </div>
+
+    <div class="play-area" id="play-area">
+      <div class="qcard" id="qcard">
+        <div class="qtag" id="q-tag">1초 곱셈 · ×5</div>
+        <div class="question" id="question"></div>
+        <div class="visual" id="visual"></div>
+        <div class="hintbox" id="hintbox" hidden></div>
+        <div class="prompt" id="prompt" hidden>아쉬워요! 힌트를 읽고 <b>초록색 정답 버튼</b>을 눌러 주세요</div>
+        <div class="fx" id="fx" aria-hidden="true"></div>
+      </div>
+
+      <div class="options" id="options"></div>
+
+      <button type="button" id="btn-hint" class="hint-btn" aria-pressed="false">
+        <span id="hint-label">💡 원리 힌트 보기</span>
+      </button>
+
+      <div class="away-mask" id="away-mask" hidden role="alert" aria-live="assertive">
+        <div class="away-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.6" height="16" rx="2"/><rect x="13.4" y="4" width="4.6" height="16" rx="2"/></svg>
+        </div>
+        <div class="away-title" id="away-title">잠깐 나갔다 왔어요! 새 문제로 이어갑니다</div>
+        <div class="away-sub" id="away-sub">잠시 멈춘 동안 문제도 멈췄어요.<br>돌아오면 보던 문제는 새 문제로 바뀝니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 결과 화면 ══════════ -->
+  <section id="screen-result" class="screen" aria-label="게임 결과">
+    <header class="topbar">
+      <span class="brand">✖️ 곱셈 1초 암산</span>
+      <button type="button" class="icon-btn mute-btn" aria-label="소리 끄기" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9v6h3.5L12 19V5L7.5 9H4z" fill="currentColor" stroke="none"/>
+          <path class="wave1" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path class="wave2" d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
+          <path class="xline" d="M16 9l5 6M21 9l-5 6"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="result-body">
+      <div class="r-sub" id="r-sub"></div>
+      <div class="badge tier-3" id="r-badge">곱셈 고수</div>
+      <div class="r-msg" id="r-msg"></div>
+      <div class="score-label">내 점수</div>
+      <div class="score-big"><span id="r-score">0</span><span class="unit">점</span></div>
+
+      <div class="stats">
+        <div class="stat"><b id="r-correct">0개</b><span>정답</span></div>
+        <div class="stat"><b id="r-acc">0%</b><span>정답률</span></div>
+        <div class="stat"><b id="r-combo">0연속</b><span>최고 콤보</span></div>
+      </div>
+
+      <div class="r-bonus" id="r-bonus"></div>
+      <div class="stamp" id="stamp" data-pass="false" hidden></div>
+      <div class="share-text" id="share-text"></div>
+
+      <button type="button" id="btn-share" class="share-btn">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+        </svg>
+        <span id="share-label">공유 문구 복사</span>
+      </button>
+
+      <button type="button" id="btn-retry" class="cta">다시 도전!</button>
+      <button type="button" id="btn-home" class="ghost-btn">다른 단계 고르기</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  /* ───────── 저장 · 유틸 ───────── */
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ───────── 사운드 (Web Audio, 외부 파일 없음) ───────── */
+  var audioCtx = null;
+  var muted = store.get('mul_muted') === '1';
+  function unlockAudio() {
+    if (muted) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) {}
+  }
+  function tone(freq, at, dur, type, vol) {
+    if (muted || !audioCtx) return;
+    try {
+      var t0 = audioCtx.currentTime + at;
+      var o = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.09, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t0); o.stop(t0 + dur + 0.04);
+    } catch (e) {}
+  }
+  var sfx = {
+    tap: function () { tone(520, 0, 0.045, 'sine', 0.05); },
+    correct: function () {
+      tone(659, 0, 0.09, 'sine', 0.09);
+      tone(880, 0.07, 0.12, 'sine', 0.09);
+      tone(1175, 0.17, 0.2, 'triangle', 0.075);
+    },
+    wrong: function () { tone(220, 0, 0.14, 'square', 0.045); tone(165, 0.1, 0.18, 'square', 0.045); },
+    bonus: function () { tone(880, 0, 0.08, 'triangle', 0.09); tone(1108, 0.07, 0.08, 'triangle', 0.09); tone(1318, 0.14, 0.14, 'triangle', 0.09); },
+    end: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.11, 0.22, 'triangle', 0.08); }); },
+    win: function () { [523, 659, 784, 1047, 1318].forEach(function (f, i) { tone(f, i * 0.09, 0.2, 'triangle', 0.08); }); }
+  };
+
+  /* ───────── 보기 만들기 도우미 ───────── */
+  // traps 중에서 정답과 겹치지 않는 서로 다른 오답 3개를 고른다. 부족하면 answer ± 10·k 로 채움.
+  function pickTraps(answer, traps, step) {
+    var pool = [];
+    for (var i = 0; i < traps.length; i++) {
+      var v = traps[i];
+      if (typeof v === 'number' && v === Math.floor(v) && v > 0 && v <= 9999 && v !== answer && pool.indexOf(v) === -1) pool.push(v);
+    }
+    shuffle(pool);
+    var picks = pool.slice(0, 3);
+    var guard = 0;
+    step = step || 10;
+    while (picks.length < 3 && guard < 600) {
+      var k = randInt(1, 9) * (Math.random() < 0.5 ? -1 : 1);
+      var c = answer + step * k;
+      if (c > 0 && c <= 9999 && c !== answer && picks.indexOf(c) === -1) picks.push(c);
+      guard++;
+    }
+    return shuffle([answer].concat(picks));
+  }
+
+  function eqSize(str) {
+    var len = str.length;
+    if (len >= 12) return 's38';
+    if (len >= 10) return 's44';
+    if (len >= 8) return 's48';
+    return 's54';
+  }
+  /* ═════════ 1단계 · 1초 곱셈 (×5 · ×25 · ×125 · ×11) ═════════ */
+  function genX5() {
+    var n;
+    if (Math.random() < 0.55) n = randInt(6, 49) * 2;       // 짝수 12~98
+    else n = randInt(6, 48) * 2 + 1;                         // 홀수 13~97
+    var ans = n * 5;
+    var options = pickTraps(ans, [ans + 5, ans - 5, ans + 10, ans - 10, ans + 50, ans - 50, n * 10, n * 50, ans + 1, ans - 1], 10);
+    var g = n + ' × 5 → ' + fmtNum(n * 10) + ' ÷ 2 = ? (10배 하고 반으로)';
+    var h = n + ' × 5 = ' + fmtNum(n * 10) + ' ÷ 2 = ' + fmtNum(ans) + ' (×5는 10배 하고 ÷2)';
+    return {
+      stage: 1, subtype: 'x5', a: n,
+      answer: ans, options: options,
+      tag: '1초 곱셈 · ×5',
+      prompt: n + ' × 5는?',
+      eqLeft: n + ' × 5',
+      hintGuide: g, hint: h, explain: h,
+      hintViews: [g, h], hintStepMs: 1000,
+      key: 'M1|5|' + n
+    };
+  }
+
+  function genX25() {
+    var n;
+    if (Math.random() < 0.6) {
+      do { n = 4 * randInt(3, 24); } while (n < 12 || n % 10 === 0);
+    } else {
+      do { n = randInt(12, 96); } while (n % 4 === 0 || n % 10 === 0);
+    }
+    var ans = n * 25;
+    var options = pickTraps(ans, [n * 250, n * 100, ans + 100, ans - 100, ans + 25, ans - 25, ans + 50, ans - 50, n * 10], 25);
+    var g = n + ' × 25 → ' + fmtNum(n * 100) + ' ÷ 4 = ? (100배 하고 ÷4)';
+    var h = n + ' × 25 = ' + fmtNum(n * 100) + ' ÷ 4 = ' + fmtNum(ans) + ' (×25는 100배 하고 ÷4)';
+    return {
+      stage: 1, subtype: 'x25', a: n,
+      answer: ans, options: options,
+      tag: '1초 곱셈 · ×25',
+      prompt: n + ' × 25는?',
+      eqLeft: n + ' × 25',
+      hintGuide: g, hint: h, explain: h,
+      hintViews: [g, h], hintStepMs: 1000,
+      key: 'M1|25|' + n
+    };
+  }
+
+  function genX125() {
+    var pool = [3, 4, 5, 6, 7, 8, 11, 12, 13, 16, 24, 32, 40, 48, 56, 64, 72];
+    var n = pool[randInt(0, pool.length - 1)];
+    var ans = n * 125;
+    var options = pickTraps(ans, [n * 1250, n * 1000, ans + 1000, ans - 1000, ans + 125, ans - 125, ans + 100, ans - 100, ans + 500, ans - 500], 125);
+    var g = n + ' × 125 → ' + fmtNum(n * 1000) + ' ÷ 8 = ? (1,000배 하고 ÷8)';
+    var h = n + ' × 125 = ' + fmtNum(n * 1000) + ' ÷ 8 = ' + fmtNum(ans) + ' (×125는 1,000배 하고 ÷8)';
+    return {
+      stage: 1, subtype: 'x125', a: n,
+      answer: ans, options: options,
+      tag: '1초 곱셈 · ×125',
+      prompt: n + ' × 125는?',
+      eqLeft: n + ' × 125',
+      hintGuide: g, hint: h, explain: h,
+      hintViews: [g, h], hintStepMs: 1000,
+      key: 'M1|125|' + n
+    };
+  }
+
+  function genX11() {
+    var n, carry = Math.random() < 0.5;
+    for (;;) {
+      n = randInt(12, 98);
+      if (n % 10 === 0) continue;
+      var tt = Math.floor(n / 10), oo = n % 10;
+      if ((tt + oo >= 10) !== carry) continue;
+      break;
+    }
+    var t = Math.floor(n / 10), o = n % 10, s = t + o, ans = n * 11;
+    var traps = [n * 10, ans + 11, ans - 11, ans + 10, ans - 10, ans + 100, ans + 110, ans - 110];
+    if (s >= 10) traps.unshift(Number(String(t) + String(s % 10) + String(o)));   // 받아올림을 잊은 수 (57→527)
+    else traps.unshift(Number(String(t) + String(o) + String(t + o)));            // 자리 잘못 (24→244) — 정답이면 자동 제외
+    var options = pickTraps(ans, traps, 11);
+    var g, h;
+    if (s >= 10) {
+      g = n + ' × 11 → ' + t + ' | ' + t + '+' + o + ' | ' + o + ' → ' + t + ' | ' + s + ' | ' + o + ' → ? (받아올림 주의)';
+      h = n + ' × 11 → ' + t + ' | ' + t + '+' + o + ' | ' + o + ' → ' + t + ' | ' + s + ' | ' + o + ' → ' + fmtNum(ans) + ' (받아올림 주의)';
+    } else {
+      g = n + ' × 11 → ' + t + ' | ' + t + '+' + o + ' | ' + o + ' = ? (양옆 벌리고 가운데 더하기)';
+      h = n + ' × 11 → ' + t + ' | ' + t + '+' + o + ' | ' + o + ' = ' + fmtNum(ans) + ' (양옆 벌리고 가운데 더하기)';
+    }
+    return {
+      stage: 1, subtype: 'x11', a: n,
+      answer: ans, options: options,
+      tag: '1초 곱셈 · ×11',
+      prompt: n + ' × 11은?',
+      eqLeft: n + ' × 11',
+      hintGuide: g, hint: h, explain: h,
+      hintViews: [g, h], hintStepMs: 1000,
+      key: 'M1|11|' + n
+    };
+  }
+
+  function gen1() {
+    var r = Math.random();
+    if (r < 0.24) return genX5();
+    if (r < 0.47) return genX25();
+    if (r < 0.63) return genX125();
+    return genX11();
+  }
+
+  /* ═════════ 2단계 · 4칸 넓이 (두 자리 × 두 자리) ═════════ */
+  function genGrid() {
+    var a, b;
+    for (;;) {
+      a = randInt(12, 49);
+      b = randInt(12, 29);
+      if (a % 10 === 0 || b % 10 === 0) continue;
+      if (b === 11) continue;
+      if (a === b && a % 10 === 5) continue;
+      break;
+    }
+    var A = Math.floor(a / 10) * 10, a0 = a % 10, B = Math.floor(b / 10) * 10, b0 = b % 10;
+    var c1 = A * B, c2 = A * b0, c3 = a0 * B, c4 = a0 * b0, ans = a * b;
+    var traps = [c1 + c4, c1 + c2 + c3, c1 + c2 + c4, c1 + c3 + c4, ans + 10, ans - 10, ans + 100, ans - 100, ans + b * 10, ans - a * 10, c1 + c2 + c3 + c4 + 10];
+    var options = pickTraps(ans, traps, 10);
+    var g = a + ' × ' + b + ' → ' + A + '×' + B + ' + ' + A + '×' + b0 + ' + ' + a0 + '×' + B + ' + ' + a0 + '×' + b0 + ' = ?';
+    var h = a + ' × ' + b + ' = ' + fmtNum(c1) + ' + ' + fmtNum(c2) + ' + ' + fmtNum(c3) + ' + ' + fmtNum(c4) + ' = ' + fmtNum(ans) + ' (4칸 넓이)';
+    return {
+      stage: 2, subtype: 'grid', a: a, b: b,
+      answer: ans, options: options,
+      tag: '4칸 넓이 · 쪼개서 더하기',
+      prompt: a + ' × ' + b + '는?',
+      eqLeft: a + ' × ' + b,
+      hintGuide: g, hint: h, explain: h,
+      hintViews: [g, h], hintStepMs: 1000,
+      key: 'M2|' + a + 'x' + b
+    };
+  }
+
+  /* ═════════ 3단계 · 끝자리 5 제곱 & 합차 공식 ═════════ */
+  function genSq5() {
+    var n = randInt(1, 9) * 10 + 5;       // 15~95
+    var f = Math.floor(n / 10);            // 1~9
+    var k = f * (f + 1);
+    var ans = n * n;
+    var traps = [(k - 1) * 100 + 25, (k + 1) * 100 + 25, f * f * 100 + 25, k * 100 + 52, k * 10 + 25,
+      ans + 100, ans - 100, ans + 25, ans - 25, (k + 10) * 100 + 25, ans + 10, ans - 10];
+    var options = pickTraps(ans, traps, 25);
+    var g = n + '² → ' + f + '×' + (f + 1) + ' = ' + k + ', 뒤에 25 → ? (앞자리 × 다음 수, 뒤에 25)';
+    var h = n + '² → ' + f + '×' + (f + 1) + ' = ' + k + ', 뒤에 25 → ' + fmtNum(ans) + ' (앞자리 × 다음 수, 뒤에 25)';
+    return {
+      stage: 3, subtype: 'sq5', a: n,
+      answer: ans, options: options,
+      tag: '끝자리 5 제곱 · 25 붙이기',
+      prompt: n + '²는?',
+      eqLeft: n + '²',
+      hintGuide: g, hint: h, explain: h,
+      hintViews: [g, h], hintStepMs: 1000,
+      key: 'M3|sq|' + n
+    };
+  }
+
+  function genDiff() {
+    var ms = [20, 30, 40, 50, 60, 70, 80, 90, 100];
+    var m, d;
+    if (Math.random() < 0.14) { m = 10; d = randInt(2, 4); }
+    else { m = ms[randInt(0, ms.length - 1)]; d = randInt(1, 4); }
+    var lo = m - d, hi = m + d, ans = lo * hi;
+    var traps = [m * m - d, m * m + d * d, (m - 1) * (m - 1) - d * d, m * m, ans + 10 * d, ans - 10 * d,
+      ans + 100, ans - 100, ans + 2 * d, ans - 2 * d, ans + 10, ans - 10];
+    var options = pickTraps(ans, traps, 10);
+    var g = lo + ' × ' + hi + ' → ' + m + '² − ' + d + '² = ? (가운데 수 제곱 − 거리 제곱)';
+    var h = lo + ' × ' + hi + ' = ' + m + '² − ' + d + '² = ' + fmtNum(m * m) + ' − ' + (d * d) + ' = ' + fmtNum(ans) + ' (가운데 수 제곱 − 거리 제곱)';
+    return {
+      stage: 3, subtype: 'diff', a: lo, b: hi, m: m, d: d,
+      answer: ans, options: options,
+      tag: '합차 공식 · 가운데² − 거리²',
+      prompt: lo + ' × ' + hi + '는?',
+      eqLeft: lo + ' × ' + hi,
+      hintGuide: g, hint: h, explain: h,
+      hintViews: [g, h], hintStepMs: 1000,
+      key: 'M3|diff|' + lo + 'x' + hi
+    };
+  }
+
+  function gen3() {
+    return Math.random() < 0.5 ? genSq5() : genDiff();
+  }
+
+  function genQuestion(stage) {
+    if (stage === 1) return gen1();
+    if (stage === 2) return genGrid();
+    if (stage === 3) return gen3();
+    return gen1();
+  }
+
+  /* ───────── 화면 그리기 ───────── */
+  var GAME_NAME = '곱셈 1초 암산';
+  var STAGE_NAMES = { 1: '1초 곱셈', 2: '4칸 넓이', 3: '제곱과 합차' };
+  var PILL_NAMES = { 1: '1단계 · 1초 곱셈', 2: '2단계 · 4칸 넓이', 3: '3단계 · 제곱과 합차' };
+  var PRACTICE_N = 5;
+  var AWAY_MS = 650;
+
+  function promptHTML(q) {
+    var cls = eqSize(q.eqLeft + ' = ?');
+    return '<span class="eq ' + cls + '">' + esc(q.eqLeft) + ' = <span class="q">?</span></span>';
+  }
+
+  /* ───────── 상태 ───────── */
+  var selectedStage = 1;
+  var selectedMode = 'practice';
+  var game = null;
+  var lastResult = null;
+  var awayTimer = 0;
+
+  function showScreen(name) {
+    ['start', 'game', 'result'].forEach(function (n) {
+      $('#screen-' + n).classList.toggle('active', n === name);
+    });
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function pulseEl(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  /* ───────── 타이머 (30초 도전) · 진행률 (연습) ───────── */
+  function setTimerUI(rem, total) {
+    var ratio = Math.max(0, Math.min(1, rem / total));
+    var fill = $('#timer-fill');
+    fill.style.transform = 'scaleX(' + ratio + ')';
+    var low = rem <= 5000 && rem > 0;
+    fill.classList.toggle('low', low);
+    var num = $('#timer-num');
+    num.classList.toggle('low', low);
+    num.textContent = (rem / 1000).toFixed(1) + '초';
+  }
+  function setTimerLabel(text) { $('#timer-label').textContent = text; }
+  function isPaused() {
+    if (!game || !game.pauseReasons) return false;
+    for (var k in game.pauseReasons) {
+      if (Object.prototype.hasOwnProperty.call(game.pauseReasons, k)) return true;
+    }
+    return false;
+  }
+  function pauseTimer(reason) {
+    if (!game || game.ended) return;
+    if (!game.pauseReasons[reason]) {
+      game.pauseReasons[reason] = true;
+      if (!game.pauseAt) game.pauseAt = performance.now();
+    }
+  }
+  function resumeTimer(reason) {
+    if (!game || !game.pauseReasons || !game.pauseReasons[reason]) return;
+    delete game.pauseReasons[reason];
+    if (!isPaused() && game.pauseAt) {
+      game.deadline += performance.now() - game.pauseAt;
+      game.pauseAt = 0;
+    }
+  }
+  function startTimer() {
+    var totalMs = 30000;
+    game.deadline = performance.now() + totalMs;
+    game.pauseAt = 0;
+    game.pauseReasons = {};
+    setTimerUI(totalMs, totalMs);
+    cancelAnimationFrame(game.raf);
+    game.raf = requestAnimationFrame(tickTimer);
+  }
+  function tickTimer(now) {
+    if (!game || game.ended || game.mode !== 'time30') return;
+    if (isPaused()) { game.raf = requestAnimationFrame(tickTimer); return; }
+    var rem = Math.max(0, game.deadline - now);
+    setTimerUI(rem, 30000);
+    if (rem <= 0) { endGame(); return; }
+    game.raf = requestAnimationFrame(tickTimer);
+  }
+  function paintPracticeProgress() {
+    if (!game) return;
+    var idx = Math.min(game.qIndex, game.qTotal), n = game.qTotal;
+    setTimerLabel('연습 문제');
+    var num = $('#timer-num');
+    num.textContent = idx + ' / ' + n;
+    num.classList.remove('low', 'paused');
+    var fill = $('#timer-fill');
+    fill.classList.remove('low');
+    fill.style.transform = 'scaleX(' + Math.max(0.04, idx / n) + ')';
+  }
+
+  /* ───────── 도중 멈춤·이탈 차단: 불투명 가림막 + 복귀 시 새 문제 교체 ───────── */
+  function hideAwayMask() {
+    var m = $('#away-mask');
+    if (m) m.hidden = true;
+    var num = $('#timer-num');
+    if (num) num.classList.remove('paused');
+  }
+  function triggerAway() {
+    if (!game || game.ended || game.away || !game.current) return;
+    if (!$('#screen-game').classList.contains('active')) return;
+    if (game.locked) return;
+    game.away = true;
+    clearTimeout(game.hintTimer);
+    clearTimeout(awayTimer);
+    pauseTimer('away');
+    $('#away-mask').hidden = false;
+    setTimerLabel('일시정지 — 돌아오면 새 문제!');
+    $('#timer-num').classList.add('paused');
+    $('#sr-live').textContent = '잠깐 나갔다 왔어요! 새 문제로 이어갑니다';
+  }
+  function leaveAway() {
+    if (!game || game.ended || !game.away) return;
+    clearTimeout(awayTimer);
+    awayTimer = setTimeout(function () {
+      if (!game || game.ended || !game.away) return;
+      game.away = false;
+      game.awaiting = false;
+      resumeTimer('awaiting');
+      hideAwayMask();
+      nextQuestion(true);
+      if (game.ended) return;
+      resumeTimer('away');
+      if (game.mode === 'time30' && !isPaused()) {
+        setTimerLabel('남은 시간');
+        $('#timer-num').classList.remove('paused');
+      }
+      toast('새 문제로 바뀌었어요!');
+    }, AWAY_MS);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) triggerAway(); else leaveAway();
+  });
+  window.addEventListener('blur', function () { triggerAway(); });
+  window.addEventListener('focus', function () { leaveAway(); });
+
+  /* ───────── 게임 진행 ───────── */
+  function startGame(stage, mode) {
+    if (game) {
+      cancelAnimationFrame(game.raf);
+      clearTimeout(game.advanceTimer);
+      clearTimeout(game.hintTimer);
+    }
+    clearTimeout(awayTimer);
+    lastResult = null;
+    game = {
+      stage: stage, mode: mode,
+      qTotal: mode === 'practice' ? PRACTICE_N : 0, qIndex: 0,
+      score: 0, correct: 0, wrong: 0, total: 0,
+      combo: 0, bestCombo: 0, bonus: 0,
+      locked: false, ended: false, hintOn: false, hintPhase: 0,
+      awaiting: false, away: false, current: null,
+      recentKeys: [],
+      advanceTimer: null, hintTimer: null, raf: 0, deadline: 0,
+      pauseReasons: {}, pauseAt: 0
+    };
+    $('#g-pill').textContent = PILL_NAMES[stage];
+    $('#timer').classList.toggle('practice', mode === 'practice');
+    setTimerLabel(mode === 'time30' ? '남은 시간' : '연습 문제');
+    var fx = $('#fx'); fx.className = 'fx'; fx.textContent = '';
+    $('#pop').className = 'pop';
+    hideAwayMask();
+    updateHUD();
+    showScreen('game');
+    if (mode === 'time30') startTimer();
+    nextQuestion(false);
+  }
+
+  function nextQuestion(fresh) {
+    if (!game || game.ended) return;
+    if (game.mode === 'practice' && game.total >= game.qTotal) { endGame(); return; }
+    var avoidKeys = [];
+    if (game.current) avoidKeys.push(game.current.key);
+    if (fresh) {
+      for (var i = game.recentKeys.length - 1; i >= 0 && avoidKeys.length < 6; i--) {
+        if (avoidKeys.indexOf(game.recentKeys[i]) === -1) avoidKeys.push(game.recentKeys[i]);
+      }
+    }
+    var q = null;
+    for (var t = 0; t < 120; t++) {
+      q = genQuestion(game.stage);
+      if (avoidKeys.indexOf(q.key) === -1) break;
+    }
+    game.qIndex = game.total + 1;
+    game.locked = false;
+    game.awaiting = false;
+    game.current = q;
+    game.recentKeys.push(q.key);
+    if (game.recentKeys.length > 12) game.recentKeys.shift();
+    renderQuestion();
+  }
+
+  function setHintUI(on) {
+    var b = $('#btn-hint');
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('#hint-label').textContent = on ? '힌트 닫기' : '💡 원리 힌트 보기';
+  }
+  function setAwaitingUI(on) {
+    $('#prompt').hidden = !on;
+    $('#btn-hint').style.display = on ? 'none' : '';
+  }
+
+  function renderVisual() {
+    var v = $('#visual');
+    if (v) v.innerHTML = '';
+  }
+
+  function guideHTML() {
+    return '<span class="hguide">초록색 정답을 한 번 더 누르면 다음 문제로!'
+      + (game && game.mode === 'time30' ? ' <b>그동안 타이머는 멈춰 있어요</b>' : '') + '</span>';
+  }
+
+  function applyHintView(startLast) {
+    clearTimeout(game.hintTimer);
+    var q = game.current, hb = $('#hintbox');
+    if (!q) return;
+    if (!game.hintOn) {
+      hb.hidden = true; hb.className = 'hintbox'; hb.innerHTML = '';
+      game.hintPhase = 0;
+      renderVisual();
+      return;
+    }
+    var views = q.hintViews && q.hintViews.length ? q.hintViews : [q.hint];
+    hb.hidden = false; hb.className = 'hintbox';
+    var stepMs = q.hintStepMs || 1000;
+    function showView(idx) {
+      hb.innerHTML = esc(views[idx]) + (game.awaiting ? guideHTML() : '');
+      game.hintPhase = idx;
+    }
+    if (startLast || views.length === 1) { showView(views.length - 1); return; }
+    showView(0);
+    var step = 0;
+    var advance = function () {
+      if (!game || game.ended || game.locked || !game.hintOn || game.current !== q || game.away) return;
+      step++;
+      if (step >= views.length) return;
+      showView(step);
+      sfx.tap();
+      if (step < views.length - 1) game.hintTimer = setTimeout(advance, stepMs);
+    };
+    game.hintTimer = setTimeout(advance, stepMs);
+  }
+
+  function renderQuestion() {
+    var q = game.current;
+    game.hintOn = false;
+    game.hintPhase = 0;
+    game.away = false;
+    clearTimeout(game.hintTimer);
+    var hb = $('#hintbox'); hb.hidden = true; hb.className = 'hintbox'; hb.innerHTML = '';
+    setAwaitingUI(false);
+    setHintUI(false);
+    $('#q-tag').textContent = q.tag;
+    $('#question').innerHTML = promptHTML(q);
+    renderVisual();
+    var fx = $('#fx'); fx.className = 'fx'; fx.textContent = '';
+    var opts = $('#options');
+    opts.className = 'options';
+    opts.innerHTML = '';
+    q.options.forEach(function (val, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      var str = String(val);
+      var cls = 'opt opt-num';
+      if (str.length >= 5) cls += ' len5';
+      else if (str.length === 4) cls += ' len4';
+      else if (str.length === 3) cls += ' len3';
+      b.className = cls;
+      b.textContent = str;
+      b.setAttribute('aria-label', str + ' 선택');
+      b.addEventListener('click', function () { choose(i, b); });
+      opts.appendChild(b);
+    });
+    if (game.mode === 'practice') paintPracticeProgress();
+    else if (!isPaused()) {
+      setTimerLabel('남은 시간');
+      $('#timer-num').classList.remove('paused');
+    }
+    $('#sr-live').textContent = q.prompt;
+  }
+
+  function updateHUD() {
+    if (!game) return;
+    $('#hud-score').textContent = game.score;
+    var comboChip = $('#hud-combo');
+    comboChip.querySelector('b').textContent = game.combo;
+    comboChip.classList.toggle('hot', game.combo >= 2);
+    if (game.combo >= 2) pulseEl(comboChip, 'pulse');
+  }
+
+  function showFx(ok) {
+    var fx = $('#fx');
+    fx.textContent = ok ? '✓' : '✕';
+    fx.className = 'fx ' + (ok ? 'ok' : 'no');
+    void fx.offsetWidth;
+    fx.classList.add('show');
+  }
+  function popScore(text, big) {
+    var p = $('#pop');
+    p.textContent = text;
+    p.className = 'pop' + (big ? ' big' : '');
+    void p.offsetWidth;
+    p.classList.add('show');
+  }
+  function showExplain(text, cls) {
+    var hb = $('#hintbox');
+    hb.hidden = false;
+    hb.className = 'hintbox ' + cls;
+    hb.textContent = text;
+  }
+
+  function choose(idx, btn) {
+    if (!game || game.ended || game.locked || game.away || !game.current) return;
+    unlockAudio();
+    var q = game.current;
+    var val = q.options[idx];
+    var ok = val === q.answer;
+    var opts = $('#options');
+
+    // ② 오답 뒤: 원리 힌트를 본 학생이 초록 정답 버튼을 직접 눌러야 다음 문제로
+    if (game.awaiting) {
+      if (!ok) {
+        btn.classList.remove('wrong');
+        void btn.offsetWidth;
+        btn.classList.add('wrong');
+        sfx.wrong();
+        pulseEl($('#prompt'), 'shake');
+        toast('초록색 정답을 눌러야 다음 문제로 넘어가요!');
+        $('#sr-live').textContent = '초록색 정답을 눌러 주세요.';
+        return;
+      }
+      game.awaiting = false;
+      game.locked = true;
+      clearTimeout(game.hintTimer);
+      resumeTimer('awaiting');
+      setAwaitingUI(false);
+      setHintUI(false);
+      game.hintOn = false;
+      Array.prototype.forEach.call(opts.children, function (el) { el.classList.remove('reveal', 'wrong'); });
+      btn.classList.add('correct');
+      opts.classList.add('locked');
+      showFx(true);
+      showExplain('✓ ' + q.explain, 'good');
+      sfx.correct();
+      if (game.mode === 'time30') {
+        setTimerLabel('남은 시간');
+        $('#timer-num').classList.remove('paused');
+      }
+      $('#sr-live').textContent = '정답 확인! 다음 문제로 넘어갑니다.';
+      var holdR = game.mode === 'practice' ? 1000 : 600;
+      game.advanceTimer = setTimeout(function () {
+        if (game && !game.ended && !game.away) nextQuestion(false);
+      }, holdR);
+      return;
+    }
+
+    game.total++;
+
+    if (ok) {
+      game.locked = true;
+      clearTimeout(game.hintTimer);
+      setHintUI(false);
+      game.hintOn = false;
+      game.correct++;
+      game.combo++;
+      if (game.combo > game.bestCombo) game.bestCombo = game.combo;
+      var bonusHit = false;
+      if (game.combo % 3 === 0) { game.bonus++; bonusHit = true; }
+      game.score = game.correct + game.bonus;
+      btn.classList.add('correct');
+      opts.classList.add('locked');
+      showFx(true);
+      showExplain('✓ ' + q.explain, 'good');
+      popScore(bonusHit ? '보너스 +1' : '+1', bonusHit);
+      sfx.correct();
+      if (bonusHit) sfx.bonus();
+      updateHUD();
+      $('#sr-live').textContent = '정답! ' + q.explain;
+      var hold = game.mode === 'practice' ? 1250 : 650;
+      game.advanceTimer = setTimeout(function () {
+        if (game && !game.ended && !game.away) { game.locked = false; nextQuestion(false); }
+      }, hold);
+    } else {
+      // ③ 오답 그냥 통과 금지 — 자동으로 다음 문제로 넘어가지 않는다
+      game.wrong++;
+      game.combo = 0;
+      game.score = game.correct + game.bonus;
+      game.awaiting = true;
+      btn.classList.add('wrong');
+      Array.prototype.forEach.call(opts.children, function (el, i) {
+        if (q.options[i] === q.answer) el.classList.add('reveal');
+      });
+      showFx(false);
+      sfx.wrong();
+      updateHUD();
+      pauseTimer('awaiting');
+      if (game.mode === 'time30') {
+        setTimerLabel('타이머 멈춤 · 초록 정답을 누르면 계속!');
+        $('#timer-num').classList.add('paused');
+      }
+      game.hintOn = true;
+      setHintUI(true);
+      applyHintView(true);
+      setAwaitingUI(true);
+      $('#sr-live').textContent = '오답. 힌트를 보고 초록색 정답을 눌러 주세요.';
+    }
+  }
+
+  /* ───────── 등급 · 결과 ───────── */
+  function gradeFor(r) {
+    var c;
+    if (r.mode === 'practice') {
+      c = r.correct;
+      if (c >= 5) return { name: '곱셈 신동', tier: 4, msg: '4칸 넓이부터 합차 공식까지 완벽해요!' };
+      if (c >= 4) return { name: '곱셈 고수', tier: 3, msg: '한 문제만 더 맞히면 신동!' };
+      if (c >= 3) return { name: '1초 곱셈 탐험가', tier: 2, msg: '한 번 더 하면 고수!' };
+      if (c >= 2) return { name: '분해 견습생', tier: 1, msg: '원리 힌트를 켜고 다시 도전!' };
+      return { name: '워밍업 씨앗', tier: 0, msg: '×5는 10배 하고 ÷2부터 차근차근!' };
+    }
+    c = r.score;
+    if (c >= 9) return { name: '곱셈 신동', tier: 4, msg: '4칸 넓이부터 합차 공식까지 완벽해요!' };
+    if (c >= 6) return { name: '곱셈 고수', tier: 3, msg: '한 문제만 더 맞히면 신동!' };
+    if (c >= 3) return { name: '1초 곱셈 탐험가', tier: 2, msg: '한 번 더 하면 고수!' };
+    if (c >= 1) return { name: '분해 견습생', tier: 1, msg: '원리 힌트를 켜고 다시 도전!' };
+    return { name: '워밍업 씨앗', tier: 0, msg: '×5는 10배 하고 ÷2부터 차근차근!' };
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function stampDateStr(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate())
+      + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function hashSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function makeStampCode(r, dateStr) {
+    var seed = [dateStr, r.stage, r.mode, r.score, r.correct, r.total, r.acc].join('|');
+    var h = hashSeed(seed);
+    return '#' + ('000' + (h % 10000)).slice(-4);
+  }
+  // 숙제 인증 미션: 연습 5문제 중 4개↑(정답률 80%↑) 또는 30초 도전 6점↑
+  function missionPassed(r) {
+    if (r.mode === 'practice') return r.correct >= 4 || r.acc >= 80;
+    return r.score >= 6;
+  }
+  function shareText(r) {
+    if (r.passed) {
+      return '✖️ 곱셈 1초 암산 숙제 인증\n'
+        + r.stampDate + ' · ' + r.stage + '단계 ' + STAGE_NAMES[r.stage] + '\n'
+        + r.score + '점 · 정답률 ' + r.acc + '% · 인증코드 ' + r.stampCode;
+    }
+    var base = r.mode === 'practice'
+      ? ('나 곱셈 1초 암산 연습 5문제 ' + r.correct + '개 정답!')
+      : ('나 곱셈 1초 암산 30초 도전 ' + r.score + '점!');
+    return base + ' 너도 도전해 봐!';
+  }
+  function renderStamp(r) {
+    var el = $('#stamp');
+    el.hidden = false;
+    el.setAttribute('data-pass', r.passed ? 'true' : 'false');
+    if (r.passed) {
+      el.className = 'stamp ok';
+      el.innerHTML = '<div class="stamp-left">'
+        + '<div class="stamp-title">🏅 숙제 인증 도장 · 미션 통과</div>'
+        + '<div class="stamp-line">' + r.stage + '단계 · ' + r.score + '점 · 정답률 ' + r.acc + '%</div>'
+        + '<div class="stamp-date">' + esc(r.stampDate) + '</div>'
+        + '</div>'
+        + '<div class="stamp-code">' + esc(r.stampCode) + '</div>';
+    } else {
+      el.className = 'stamp fail';
+      el.innerHTML = '<div class="stamp-fail-msg">미션 미통과 — 다시 도전하면 인증 도장이 열려요!</div>'
+        + '<div class="stamp-line2">' + esc(r.stampDate) + ' · ' + r.stage + '단계 · ' + r.score + '점 · 정답률 ' + r.acc + '%</div>'
+        + '<div class="stamp-sub">통과 기준 · 연습 4문제↑(정답률 80%↑) · 30초 6점↑</div>';
+    }
+  }
+
+  function endGame() {
+    if (!game || game.ended) return;
+    game.ended = true;
+    game.locked = true;
+    cancelAnimationFrame(game.raf);
+    clearTimeout(game.advanceTimer);
+    clearTimeout(game.hintTimer);
+    clearTimeout(awayTimer);
+    hideAwayMask();
+    setAwaitingUI(false);
+    var hb = $('#hintbox'); hb.hidden = true; hb.className = 'hintbox'; hb.innerHTML = '';
+    game.pauseReasons = {};
+    game.pauseAt = 0;
+    game.away = false;
+    game.awaiting = false;
+    game.score = game.correct + game.bonus;
+    if (game.mode === 'time30') setTimerUI(0, 30000);
+    var acc = game.total > 0 ? Math.round(game.correct / game.total * 100) : 0;
+    var r = {
+      stage: game.stage, mode: game.mode, score: game.score,
+      correct: game.correct, wrong: game.wrong, total: game.total, acc: acc,
+      combo: game.bestCombo, bonus: game.bonus
+    };
+    var g = gradeFor(r);
+    r.grade = g.name; r.tier = g.tier;
+    r.passed = missionPassed(r);
+    r.stampDate = stampDateStr(new Date());
+    r.stampCode = r.passed ? makeStampCode(r, r.stampDate) : null;
+    lastResult = r;
+
+    var key = 'mul_best_' + r.stage + '_' + r.mode;
+    var prev = parseInt(store.get(key) || '0', 10) || 0;
+    if (r.score > prev) store.set(key, String(r.score));
+
+    $('#r-sub').textContent = (r.mode === 'practice' ? '연습 5문제' : '30초 도전') + ' · ' + r.stage + '단계 ' + STAGE_NAMES[r.stage];
+    var badge = $('#r-badge');
+    badge.textContent = g.name;
+    badge.className = 'badge tier-' + g.tier;
+    $('#r-msg').textContent = g.msg;
+    $('#r-score').textContent = r.score;
+    $('#r-correct').textContent = r.correct + '개';
+    $('#r-acc').textContent = r.acc + '%';
+    $('#r-combo').textContent = r.combo + '연속';
+    $('#r-bonus').textContent = '정답 ' + r.correct + '개 + 콤보 보너스 ' + r.bonus + '점 = ' + r.score + '점';
+    renderStamp(r);
+    $('#share-text').textContent = shareText(r);
+    var sb = $('#btn-share'); sb.classList.remove('copied');
+    $('#share-label').textContent = '공유 문구 복사';
+
+    showScreen('result');
+    if (g.tier >= 3) sfx.win(); else sfx.end();
+  }
+
+  /* ───────── 복사 · 토스트 ───────── */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }).catch(function () { resolve(legacyCopy(text)); });
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+  function onShare() {
+    if (!lastResult) return;
+    unlockAudio(); sfx.tap();
+    var text = shareText(lastResult);
+    copyText(text).then(function (ok) {
+      var btn = $('#btn-share');
+      if (ok) {
+        btn.classList.add('copied');
+        $('#share-label').textContent = '복사 완료!';
+        toast('공유 문구를 복사했어요!');
+        sfx.bonus();
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          $('#share-label').textContent = '공유 문구 복사';
+        }, 1800);
+      } else {
+        toast('복사가 안 됐어요. 문구를 길게 눌러 복사해 주세요.');
+      }
+    });
+  }
+
+  /* ───────── 최고 기록 ───────── */
+  function updateBestLabels() {
+    for (var s = 1; s <= 3; s++) {
+      var el = document.querySelector('[data-best="' + s + '"]');
+      if (!el) continue;
+      var v = parseInt(store.get('mul_best_' + s + '_' + selectedMode) || '0', 10) || 0;
+      el.textContent = v > 0 ? '최고 ' + v + '점' : '';
+    }
+  }
+
+  /* ───────── 음소거 ───────── */
+  function renderMute() {
+    $$('.mute-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', muted ? 'true' : 'false');
+      b.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기');
+    });
+  }
+  $$('.mute-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      muted = !muted;
+      store.set('mul_muted', muted ? '1' : '0');
+      renderMute();
+      if (!muted) { unlockAudio(); sfx.tap(); }
+    });
+  });
+
+  /* ───────── 시작 화면 조작 ───────── */
+  $$('.stage-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      unlockAudio(); sfx.tap();
+      selectedStage = parseInt(card.dataset.stage, 10);
+      $$('.stage-card').forEach(function (c) {
+        var on = c === card;
+        c.classList.toggle('selected', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  });
+  $$('.seg-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      unlockAudio(); sfx.tap();
+      selectedMode = btn.dataset.mode;
+      $$('.seg-btn').forEach(function (x) {
+        var on = x === btn;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      updateBestLabels();
+    });
+  });
+  $('#btn-start').addEventListener('click', function () {
+    unlockAudio(); sfx.tap();
+    startGame(selectedStage, selectedMode);
+  });
+
+  /* ───────── 게임 · 결과 화면 조작 ───────── */
+  $('#btn-hint').addEventListener('click', function () {
+    if (!game || game.ended || game.locked || game.away || game.awaiting || !game.current) return;
+    unlockAudio(); sfx.tap();
+    game.hintOn = !game.hintOn;
+    setHintUI(game.hintOn);
+    applyHintView(false);
+  });
+  $('#btn-quit').addEventListener('click', function () {
+    sfx.tap();
+    clearTimeout(awayTimer);
+    if (game) {
+      cancelAnimationFrame(game.raf);
+      clearTimeout(game.advanceTimer);
+      clearTimeout(game.hintTimer);
+      game.ended = true;
+      game = null;
+    }
+    hideAwayMask();
+    setAwaitingUI(false);
+    updateBestLabels();
+    showScreen('start');
+  });
+  $('#btn-share').addEventListener('click', onShare);
+  $('#btn-retry').addEventListener('click', function () {
+    if (!lastResult) return;
+    unlockAudio(); sfx.tap();
+    startGame(lastResult.stage, lastResult.mode);
+  });
+  $('#btn-home').addEventListener('click', function () {
+    unlockAudio(); sfx.tap();
+    clearTimeout(awayTimer);
+    if (game) {
+      cancelAnimationFrame(game.raf);
+      clearTimeout(game.advanceTimer);
+      clearTimeout(game.hintTimer);
+      game = null;
+    }
+    hideAwayMask();
+    setAwaitingUI(false);
+    updateBestLabels();
+    showScreen('start');
+  });
+
+  /* ───────── 초기화 ───────── */
+  renderMute();
+  updateBestLabels();
+
+  // 검수용 훅 (화면·동작에는 영향 없음)
+  window.__pf = {
+    genQuestion: function (stage) {
+      return genQuestion(stage);
+    },
+    missionPassed: function (r) { return missionPassed(r); },
+    makeStampCode: function (r, dateStr) { return makeStampCode(r, dateStr); },
+    shareText: function (r) { return shareText(r); },
+    state: function () {
+      if (!game) return null;
+      var q = game.current;
+      return {
+        stage: game.stage, mode: game.mode,
+        qIndex: game.qIndex, qTotal: game.qTotal,
+        score: game.score, correct: game.correct, wrong: game.wrong, total: game.total,
+        combo: game.combo, bestCombo: game.bestCombo, bonus: game.bonus,
+        ended: game.ended, locked: game.locked,
+        awaiting: game.awaiting, away: game.away, paused: isPaused(),
+        hintOn: game.hintOn, hintPhase: game.hintPhase,
+        subtype: q ? q.subtype : null,
+        answer: q ? q.answer : null,
+        options: q ? q.options.slice() : null,
+        prompt: q ? q.prompt : null,
+        eqLeft: q ? q.eqLeft : null,
+        hintGuide: q ? q.hintGuide : null,
+        hint: q ? q.hint : null,
+        explain: q ? q.explain : null,
+        key: q ? q.key : null,
+        hints: q && q.hintViews ? q.hintViews.length : 0,
+        hintHidden: $('#hintbox').hidden,
+        hintText: $('#hintbox').textContent,
+        timerLabel: $('#timer-label').textContent,
+        timerNum: $('#timer-num').textContent,
+        maskHidden: $('#away-mask').hidden,
+        awaitingUI: !$('#prompt').hidden,
+        timerPausedUI: $('#timer-num').classList.contains('paused'),
+        pill: $('#g-pill').textContent
+      };
+    },
+    last: function () { return lastResult; }
+  };
+})();
+</script>
+</body>
+</html>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="가입 없는 무료 수학 미니게임 20종. 초1~고1 1학기 단원별 수학 게임을 골라 바로 시작해요. 무료 · 가입 없음 · 광고 없음.">
-<title>🧩 수학 미니게임 20종</title>
+<meta name="description" content="가입 없는 무료 수학 미니게임 22종. 초1~고1 1학기 단원별 수학 게임과 1초 곱셈·나눗셈 연산 게임을 골라 바로 시작해요. 무료 · 가입 없음 · 광고 없음.">
+<title>🧩 수학 미니게임 22종</title>
 <style>
 :root{
   --orange:#EA580C;
@@ -281,24 +281,26 @@ main{
 <header class="hero">
   <div class="hero-in">
     <span class="kicker">무료 · 가입 없음 · 광고 없음</span>
-    <h1>🧩 수학 미니게임 <em>20종</em></h1>
+    <h1>🧩 수학 미니게임 <em>22종</em></h1>
     <p>초1~고1 · 1학기 단원별로 골라서 1초 만에 시작!</p>
     <div class="hero-stats" aria-label="게임 수 요약">
       <span class="stat">초등 9종</span>
       <span class="stat">중등 6종</span>
       <span class="stat">고1 2종</span>
       <span class="stat">보너스 3종</span>
+      <span class="stat">연산 2종</span>
     </div>
   </div>
 </header>
 
 <nav class="filters" aria-label="학년별 골라보기">
   <div class="filters-in" id="filters">
-    <button type="button" class="chip" data-filter="all" aria-pressed="true">전체<b>20</b></button>
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">전체<b>22</b></button>
     <button type="button" class="chip" data-filter="elementary" aria-pressed="false">초1~초6<b>9</b></button>
     <button type="button" class="chip" data-filter="middle" aria-pressed="false">중1~중3<b>6</b></button>
     <button type="button" class="chip" data-filter="high" aria-pressed="false">고1<b>2</b></button>
     <button type="button" class="chip" data-filter="bonus" aria-pressed="false">보너스<b>3</b></button>
+    <button type="button" class="chip" data-filter="calc" aria-pressed="false">연산<b>2</b></button>
   </div>
 </nav>
 
@@ -563,12 +565,37 @@ main{
     </div>
   </section>
 
+  <section class="grade" data-group="calc" data-grade="연산">
+    <div class="grade-head">
+      <h2 class="grade-name">연산</h2>
+      <span class="grade-sub">어느 학년이든 · 2개</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="mul/">
+        <span class="ico" aria-hidden="true">✖️</span>
+        <span class="txt">
+          <span class="name">곱셈 1초 암산</span>
+          <span class="sub"><span class="badge">연산</span>×5·×25·×125·×11 · 4칸 넓이 · 합차</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="div/">
+        <span class="ico" aria-hidden="true">➗</span>
+        <span class="txt">
+          <span class="name">나눗셈 몫·나머지</span>
+          <span class="sub"><span class="badge">연산</span>곱셈 빈칸 · 검산식 · ÷5·÷25·÷125</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
   <p class="empty" id="empty">이 학년 게임이 없어요.</p>
 
 </main>
 
 <footer class="foot">
-  <strong>20종</strong> 모두 무료 · 가입 없음 · 광고 없음<br>
+  <strong>22종</strong> 모두 무료 · 가입 없음 · 광고 없음<br>
   게임을 마치면 나오는 인증 문구를 그대로 보내면 숙제 인증 끝!
 </footer>
 
